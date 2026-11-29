@@ -1,0 +1,7 @@
+pyserini
+numpy
+pandas
+scipy
+lightgbm
+pyyaml
+tqdm

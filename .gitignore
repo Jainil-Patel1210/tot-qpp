@@ -1,0 +1,33 @@
+# data, indexes and big outputs live on Kaggle / Zenodo, not in git
+data/
+indexes/
+runs/
+*.run
+*.gz
+*.jsonl
+!results/**/*.jsonl
+*.parquet
+*.pkl
+
+# models / caches
+models/
+.cache/
+hf_cache/
+
+# secrets
+kaggle.json
+access_token
+.env
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

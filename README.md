@@ -1,0 +1,71 @@
+# QPP-Based Query Variant Selection for Tip-of-the-Tongue Retrieval
+
+IT550 Information Retrieval course project — Dhirubhai Ambani University (Prof. Sandip Modha), 2026-27.
+Author: Jainil Patel.
+
+## Problem
+
+In **Tip-of-the-Tongue (ToT) retrieval**, a user remembers something about an item (a movie, book, game, place…)
+but not its name, and writes a long, vague, partly wrong description. The system must find the single correct
+Wikipedia page among millions.
+
+**Query Performance Prediction (QPP)** estimates how well a query will perform without relevance judgments.
+
+This project generates several reformulations (*variants*) of each ToT query and uses QPP to pick the variant most
+likely to retrieve the correct item. It extends *Can QPP Choose the Right Query Variant?* (Arabzadeh et al.,
+SIGIR 2026, [arXiv:2604.22661](https://arxiv.org/abs/2604.22661)) from RAG on TREC data to the
+**NTCIR-19 ToT** task, and adds a **supervised selector**.
+
+## Research questions
+
+- **RQ1:** Do reformulated variants of ToT queries beat the original query, and how big is the oracle gap?
+- **RQ2:** Can unsupervised pre-/post-retrieval QPP pick the best variant per query? Do the SIGIR '26 findings transfer?
+- **RQ3:** Does a supervised selector (LightGBM ranker over QPP features + variant type) close more of the oracle gap?
+- **RQ4:** Selection vs. fusion of top variants (RRF); transfer to other languages.
+
+## Data
+
+NTCIR-19 Tip-of-the-Tongue, English subset: 6,407,814 Wikipedia pages; 4,000 train + 500 dev queries with qrels.
+Results are reported on **dev**.
+
+- Guidelines: https://ntcir-tot.github.io/guidelines
+- Data: https://zenodo.org/records/18777084
+
+Data, indexes and run files are **not** stored in this repo (see `.gitignore`).
+
+## Compute
+
+Experiments run on Kaggle notebooks (CPU for indexing/retrieval/QPP, GPU only for LLM variant generation).
+The BM25 index is built once by `notebooks/01_build_index.ipynb` and stored as a private Kaggle Dataset
+that later notebooks attach.
+
+## Reproducing
+
+| Step | Notebook | Hardware | Output |
+|---|---|---|---|
+| 0 | `00_download_data.ipynb` | Kaggle CPU (commit run) | Corpus, queries, qrels (about 7.5 GB) as notebook output |
+| 1 | `01_build_index.ipynb` | Kaggle CPU (commit run) | BM25 index dataset, BM25 dev baseline |
+| 2 | `02_bm25_rm3_baselines.ipynb` | Kaggle CPU | BM25 / RM3 runs + error analysis |
+| 3 | `03_generate_variants_llm.ipynb` | Kaggle GPU | cached query variants (JSONL) |
+| … | | | |
+
+## Results (dev, 500 queries)
+
+| Run | DCG | RR | S@10 | S@100 |
+|---|---|---|---|---|
+| BM25 (original query) | | | | |
+
+## Full project record
+
+`docs/PROJECT_RECORD.pdf` (source: `docs/PROJECT_RECORD.md`) documents the topic choice, plan, compute per step,
+progress log, problems and fixes, files, formulas, timeline and next steps.
+
+## Repository layout
+
+```
+configs/        paths and dataset names
+notebooks/      Kaggle notebooks, numbered in run order
+src/totqpp/     reusable code (data loading, retrieval, QPP, selection, evaluation)
+results/        small outputs only: metrics JSON, tables, plots
+docs/           experiment log and error analysis
+```

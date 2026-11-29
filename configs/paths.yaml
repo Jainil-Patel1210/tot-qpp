@@ -1,0 +1,14 @@
+# Kaggle: attached datasets appear read-only under /kaggle/input/<dataset-slug>/
+kaggle:
+  index_dataset: "your-kaggle-username/tot-en-bm25-index"   # EDIT
+  index_dir: "/kaggle/input/tot-en-bm25-index"
+  queries_dev: "/kaggle/input/tot-en-bm25-index/queries-dev-en.jsonl"
+  qrels_dev: "/kaggle/input/tot-en-bm25-index/qrels-dev-en.txt"
+  queries_train: "/kaggle/input/tot-en-bm25-index/queries-train-en.jsonl"
+  qrels_train: "/kaggle/input/tot-en-bm25-index/qrels-train-en.txt"
+  output_dir: "/kaggle/working"
+
+bm25:
+  k1: 0.9
+  b: 0.4
+  depth: 1000
