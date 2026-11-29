@@ -53,7 +53,7 @@ that later notebooks attach.
 
 | Run | DCG | RR | S@10 | S@100 |
 |---|---|---|---|---|
-| BM25 (original query) | | | | |
+| BM25 (original query) | 0.0728 | 0.0371 | 0.064 | 0.134 |
 
 ## Full project record
 

@@ -16,7 +16,7 @@ Prepared: 22 November 2026, covering work done between 1 October and 5 November 
 
 **One-sentence summary.** For a long, vague "tip-of-the-tongue" query, we generate several rewritten versions (variants) and use query performance prediction (QPP) to choose the variant most likely to retrieve the one correct Wikipedia page, without running every variant first. We test this on the NTCIR-19 Tip-of-the-Tongue data and add a supervised selector on top of the unsupervised QPP methods from a SIGIR 2026 paper.
 
-**Status as of the last confirmed log (5 November 2026).**
+**Status updated 30 November 2026 from the exported Kaggle notebooks and dataset screenshots.**
 
 | Item | Status |
 |---|---|
@@ -26,7 +26,7 @@ Prepared: 22 November 2026, covering work done between 1 October and 5 November 
 | NTCIR-19 English data downloaded and checksum-verified on Kaggle | Done |
 | Index pipeline tested end to end on a 200k-page sample | Done (passed) |
 | Full index: all 6,407,814 pages indexed | Done (0 errors, 30 min 34 s) |
-| Full-run steps after indexing: segment merge, dataset upload, BM25 dev baseline | **Not confirmed in this conversation.** See the checklist in section 8.4 |
+| Full-run steps after indexing: segment merge, dataset upload, BM25 dev baseline | Done; see section 8.4 |
 | GitHub repository structure and starter code | Done (files in the zip) |
 | Variants, QPP features, selector, experiments RQ1 to RQ4, report | Not started in this conversation |
 
@@ -182,7 +182,7 @@ The Kaggle dataset limit was 200 GB in Kaggle's own documentation summary; an ol
 | 5 Nov | Notebook 0 succeeded: 7.47 GB downloaded in about 10.5 minutes, all MD5 checks passed. |
 | 5 Nov | Notebook 1 test run hit a Java out-of-memory error during search; fixed (section 8.3). Test then passed. |
 | 5 Nov | Full run started. Conversion of 6.4 M pages, then indexing: **6,407,814 pages indexed, 0 errors, 30 min 34 s; index size 25 GB.** |
-| 5 Nov | Remaining steps of the full run (merge, upload, baseline) were running; the final outcome was not reported back in this conversation. |
+| 5 Nov | Full run completed: merge to 20 files, 6,407,814 documents checked, 25 files uploaded to a private Kaggle dataset, and BM25 evaluated on 500 dev queries. Verified from the exported notebook and dataset screenshots on 30 Nov. |
 
 ### 8.2 Decisions and the reasons
 
@@ -229,18 +229,18 @@ These numbers are **not a baseline**. The test index holds only 200,000 of 6,407
 | Conversion to Pyserini JSONL | Roughly 10 min for 6.4 M pages (about 600 K pages per minute; the log showed 4.0 M pages at 8.2 min and 6.0 M at 11.9 min into the run) |
 | Indexing | **6,407,814 indexed, 0 unindexable, 0 empty, 0 skipped, 0 errors**, 30 min 34 s on 4 threads |
 | Index size | 25 GB; about 940 GB of scratch disk still free |
-| Merge, sanity check, upload, BM25 baseline | **Unconfirmed here**; see the checklist below |
+| Merge, sanity check, upload, BM25 baseline | Confirmed from the exported full-run notebook and Kaggle dataset screenshots; see below |
 
-**Checklist to close the full run.** Open the committed version's Logs and Output, and fill in the last column:
+**Full-run verification.** The exported full-run notebook has `TEST_MODE=False`, saved outputs through the final metrics cell, and no recorded cell errors. The screenshots show the private Kaggle dataset and its files.
 
 | Check | Expected | Your result |
 |---|---|---|
-| `files after merge:` | about 10 to 20 | |
-| `docs in index:` | 6407814 | |
-| `files to upload:` | 49 or fewer | |
-| Dataset `tot-en-bm25-index` under Your Work, Datasets (private) | Exists | |
-| Run status | Successful | |
-| **BM25 dev baseline** (`bm25-dev-metrics.json`) | DCG, RR, S@1, S@10, S@100, S@1000 | |
+| `files after merge:` | about 10 to 20 | 20 (135 before merge) |
+| `docs in index:` | 6407814 | 6407814 |
+| `files to upload:` | 49 or fewer | 25 |
+| Dataset `tot-en-bm25-index` under Your Work, Datasets (private) | Exists | Version 1, 26.49 GB, private |
+| Run completion | Final metrics cell ran without recorded errors | Completed; Kaggle status badge not shown in the supplied screenshots |
+| **BM25 dev baseline** (`bm25-dev-metrics.json`) | DCG, RR, S@1, S@10, S@100, S@1000 | 0.0728, 0.0371, 0.026, 0.064, 0.134, 0.288 |
 
 If the run failed after indexing, the index in `/tmp` is lost when the session ends. Re-running should cost roughly 1 to 1.5 hours (an estimate), because the download is no longer needed and the conversion plus indexing took about 44 minutes of notebook time.
 
@@ -348,7 +348,7 @@ $$p_{\mathrm{adj}}=\min(1,\;m\,p)$$
 
 | Week | Work | Status |
 |---|---|---|
-| 1 | Setup: read the paper and ToT papers, download data, build index, first baseline | Mostly done; baseline number to confirm (section 8.4) |
+| 1 | Setup: read the paper and ToT papers, download data, build index, first baseline | Done; BM25 dev baseline confirmed (section 8.4) |
 | 2 | BM25 and BM25+RM3 baselines; error analysis | Next |
 | 3 | Generate and cache variants (rule-based, then LLM) | Not started |
 | 4 | RQ1: oracle analysis | Not started |
@@ -375,7 +375,7 @@ $$p_{\mathrm{adj}}=\min(1,\;m\,p)$$
 
 ## 14. Next steps
 
-1. **Close the full run:** fill in the checklist in section 8.4 and note the baseline numbers in `docs/notes.md` and the README results table. Commit.
+1. **Preserve the full-run outputs:** download `bm25-dev-metrics.json` and the small per-query results from Kaggle for reproducibility; the large index stays in the private Kaggle dataset.
 2. **Literature novelty check** (1 to 2 hours): search for "query performance prediction" together with "tip of the tongue", "query reformulation" or "query variant selection".
 3. **Read about 20 dev queries by hand**; record hedging, negations and false details in `docs/error_analysis.md`.
 4. **Notebook 2:** attach the index dataset; run BM25 and BM25+RM3 on dev (and on a training subset for the selector); save per-query results.
