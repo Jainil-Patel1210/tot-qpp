@@ -54,6 +54,7 @@ that later notebooks attach.
 | Run | DCG | RR | S@10 | S@100 |
 |---|---|---|---|---|
 | BM25 (original query) | 0.0728 | 0.0371 | 0.064 | 0.134 |
+| BM25 + RM3 (10 terms, 10 docs, weight 0.5) | 0.0338 | 0.0175 | 0.028 | 0.064 |
 
 ## Full project record
 
