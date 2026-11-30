@@ -36,3 +36,9 @@ One entry per run: date, what ran, where, main number, anything odd.
 ## 2026-11-30 — Early GPU pilot preparation
 - Prepared `05_llm_variants_dev.ipynb` so a GPU run can enter Kaggle's queue while the CPU oracle run proceeds. It uses the 500 dev queries only, no qrels, and generates two deterministic LLM rewrites per query with Qwen2.5-3B-Instruct. It records the model revision and prompt version. No GPU run has been reported yet.
 - This pilot is for output quality and feasibility. Full train generation and LLM-variant retrieval remain separate later steps.
+
+## 2026-11-30 — Rule-variant retrieval and oracle (RQ1)
+- `tot-04-rule-variant-oracle` completed on Kaggle CPU in about 170 minutes with no recorded cell errors. It attached the private 25-file index and Notebook 03's dev variants, then searched 500 queries for each of four types with BM25 (`k1=0.9`, `b=0.4`, depth 1,000).
+- DCG: original 0.072795, clean 0.128524, keywords 0.216977, salient sentences 0.082214, per-query oracle 0.239521. The original reproduced the prior BM25 baseline exactly. Full metrics and 500 per-query rows are in `results/variants/`; four TREC runs are saved locally and excluded from Git.
+- Keywords improved DCG over original for 281 queries and worsened it for 26. Its aggregate gain was 0.144182 DCG, closing 86.5% of the 0.166726 original-to-oracle gap. The oracle exceeds keywords by only 0.022544 DCG; QPP selection must beat keywords to add value beyond a fixed rewrite.
+- Paired Wilcoxon for keywords versus original per-query DCG: statistic 1692.5, two-sided uncorrected p = 3.84e-45. This supports an improvement on this dev set; it does not imply that the rule transfers to human-authored ToT queries.

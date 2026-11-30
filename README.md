@@ -57,6 +57,10 @@ that later notebooks attach.
 |---|---|---|---|---|
 | BM25 (original query) | 0.0728 | 0.0371 | 0.064 | 0.134 |
 | BM25 + RM3 (10 terms, 10 docs, weight 0.5) | 0.0338 | 0.0175 | 0.028 | 0.064 |
+| BM25 + clean variant | 0.1285 | 0.0755 | 0.108 | 0.228 |
+| BM25 + keywords variant | 0.2170 | 0.1400 | 0.220 | 0.416 |
+| BM25 + salient sentences variant | 0.0822 | 0.0368 | 0.054 | 0.170 |
+| Rule-variant oracle (per-query best DCG) | 0.2395 | 0.1570 | 0.238 | 0.470 |
 
 ## Full project record
 
