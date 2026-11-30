@@ -62,6 +62,7 @@ that later notebooks attach.
 
 `docs/PROJECT_RECORD.pdf` (source: `docs/PROJECT_RECORD.md`) documents the topic choice, plan, compute per step,
 progress log, problems and fixes, files, formulas, timeline and next steps.
+`docs/related_work.md` records the literature check and the project's contribution relative to prior ToT rewriting work.
 
 ## Repository layout
 
