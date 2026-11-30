@@ -48,3 +48,22 @@ One entry per run: date, what ran, where, main number, anything odd.
 - This is an exploratory negative result for these predefined score-only predictors, not a claim about all QPP methods. The methods require retrieval scores and have different inference cost from pre-retrieval predictors. Exact formulas, tie handling, and the evaluation protocol are in `docs/qpp_methods.md`.
 - Prepared `07_pre_qpp_selection.ipynb` for IDF, ICTF, SCQ, and SCS using the private Lucene index. It has not run yet. Predictor choice and supervised fitting must not be tuned on the dev labels used here.
 - Added `06_score_qpp_selection.ipynb` as a local notebook entry point for the already completed score-only experiment. It runs the same versioned Python implementation and uses the four saved Notebook 04 `.run` files; no Kaggle run is needed for Step 06.
+
+## 2026-11-30 — Pre-retrieval QPP on rule variants (RQ2)
+
+- Kaggle notebook `tot-07-pre-qpp-selection` completed in about 100 seconds (user report). Its exported code exactly matches the prepared notebook; all five code cells executed with no notebook error outputs. Inputs were the private BM25 index, Notebook 03 dev variants, and Notebook 04 per-query relevance outcomes. Index statistics: 6,407,814 documents, 2,256,161,037 total terms.
+- Saved the executed notebook as `notebooks/07_pre_qpp_selection.ipynb` and all three output files under `results/variants/`. Validation found 2,000 unique query-variant feature rows, 3,000 unique query-method selections, and 500 queries. Each selection matches the predictor argmax, its recorded feature value and relevance outcome, and the recomputed aggregate DCG.
+
+| Selector | Dev DCG | Choices different from fixed keywords |
+|---|---:|---:|
+| Original | 0.072795 | — |
+| Fixed keywords | 0.216977 | — |
+| Oracle | 0.239521 | — |
+| IDF average | 0.215606 | 8 |
+| IDF maximum | 0.072795 | 500 |
+| IDF sum | 0.072795 | 500 |
+| ICTF average | 0.215372 | 5 |
+| SCQ average | 0.216915 | 3 |
+| SCS full | 0.195456 | 61 |
+
+- The best of these six pre-retrieval selectors, SCQ average, is 0.000062 DCG below fixed keywords. It chose keywords for 497/500 queries. Its three changes included one gain, one loss, and one tie; the net difference was negative. IDF maximum and sum always selected the original long query, consistent with length/rare-term preference in these formulas. This result is limited to the six specified predictors and the current four rule variants. Selecting SCQ as a tuned method from dev would overstate generalization; show all methods, and evaluate any later model on separate data.

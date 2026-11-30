@@ -17,7 +17,7 @@ Candidate order is `original`, `clean`, `keywords`, `salient_sentences`. Score t
 
 These features require retrieved scores and therefore are **post-retrieval** predictors. The code records each selection and aggregate metrics. No parameter was fitted on dev.
 
-## Index-statistics predictors prepared for Kaggle
+## Index-statistics predictors completed on Kaggle
 
 `07_pre_qpp_selection.ipynb` uses Pyserini's [Lucene Index Reader API](https://github.com/castorini/pyserini/blob/master/docs/usage-indexreader.md) to analyze each variant and fetch document frequency $df_t$ and collection frequency $cf_t$. Let $N$ be the indexed document count and $T$ the collection token count. It excludes out-of-vocabulary terms, then calculates:
 
@@ -26,4 +26,4 @@ These features require retrieved scores and therefore are **post-retrieval** pre
 - `scq_avg` from $(1+\log cf_t)\,\mathrm{IDF}_t$.
 - `scs_full` as $\sum_t p(t\mid q)\log[p(t\mid q)/p(t\mid C)]$, with $p(t\mid q)$ from analyzed query counts and $p(t\mid C)=cf_t/T$.
 
-These are label-free **pre-retrieval** features. They do not require candidate result lists at decision time. Their exact formulas are recorded here because names such as SCQ and normalized NQC have multiple implementations in the literature. Notebook 07 has not yet run on Kaggle.
+These are label-free **pre-retrieval** features. They do not require candidate result lists at decision time. Their exact formulas are recorded here because names such as SCQ and normalized NQC have multiple implementations in the literature. Notebook 07 completed on Kaggle CPU using the 6,407,814-document index. Exact output is in `results/variants/pre-qpp-dev-*.json*`.

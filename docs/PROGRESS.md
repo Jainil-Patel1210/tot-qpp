@@ -11,12 +11,12 @@ Current snapshot: 30 November 2026. This file is the quick status view. `docs/no
 | 04 — Variant oracle | Test each variant with BM25 and measure the headroom for selection | Completed on Kaggle in about 170 minutes; exact metrics and 500 per-query rows saved under `results/variants/` | Original DCG 0.0728; best fixed type (keywords) 0.2170; oracle 0.2395. QPP must be compared with keywords, not just original |
 | 05 — LLM dev variants | Queue independent GPU work early and test two rewrite prompts before scaling to train | Pilot notebook prepared; no Kaggle run result yet | Run on Kaggle GPU, inspect 1,000 cached rewrites and manifest |
 | 06 — Score-only QPP | Test label-free post-retrieval selectors using the saved rule-variant runs | Completed locally on dev; exploratory predictors and selections saved under `results/variants/` | Best of these predetermined methods: DCG 0.1924, below fixed keywords 0.2170 |
-| 07 — Pre-retrieval QPP | Test IDF, ICTF, SCQ, and SCS using Lucene index statistics | Kaggle CPU notebook prepared; no run result yet | Attach index, Notebook 03 output, and Notebook 04 output; report all predictors |
+| 07 — Pre-retrieval QPP | Test IDF, ICTF, SCQ, and SCS using Lucene index statistics | Completed on Kaggle CPU in about 100 seconds (reported); executed notebook and all outputs saved | Best: SCQ average DCG 0.216915, just below fixed keywords 0.216977; no tested predictor beats the fixed rewrite |
 
 ## Current research status
 
 - **RQ1 (variants and oracle):** Rule-based candidate experiment complete. Keywords closed 86.5% of the original-to-oracle DCG gap; only 0.0225 DCG remains between the best fixed type and the oracle. LLM variants are still pending.
-- **RQ2 (unsupervised QPP):** First score-only post-retrieval predictors completed; none beats the fixed keywords rule. Pre-retrieval index-statistics predictors are prepared for Kaggle and not yet run.
+- **RQ2 (unsupervised QPP):** Score-only post-retrieval and index-statistics pre-retrieval predictors completed on rule variants; none beats the fixed keywords rule. Average SCQ selects keywords on 497 of 500 dev queries and nearly ties the fixed baseline.
 - **RQ3 (supervised selector):** Not run. Train-only labels and feature extraction are needed before fitting a model; dev remains the evaluation set.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.

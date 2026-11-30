@@ -1,0 +1,100 @@
+{
+  "index_documents": 6407814,
+  "index_total_terms": 2256161037,
+  "candidates": [
+    "original",
+    "clean",
+    "keywords",
+    "salient_sentences"
+  ],
+  "tie_order": [
+    "original",
+    "clean",
+    "keywords",
+    "salient_sentences"
+  ],
+  "original_DCG": 0.07279502466432528,
+  "fixed_keywords_DCG": 0.21697739971226068,
+  "oracle_DCG": 0.2395209618427343,
+  "methods": {
+    "idf_avg": {
+      "DCG": 0.21560589251456536,
+      "RR": 0.139327974718933,
+      "S@1": 0.098,
+      "S@10": 0.218,
+      "S@100": 0.412,
+      "S@1000": 0.622,
+      "gap_closed_vs_original": 0.8565605943928325,
+      "chosen_types": {
+        "keywords": 492,
+        "original": 1,
+        "salient_sentences": 7
+      }
+    },
+    "idf_max": {
+      "DCG": 0.07279502466432528,
+      "RR": 0.03706237544868347,
+      "S@1": 0.026,
+      "S@10": 0.064,
+      "S@100": 0.134,
+      "S@1000": 0.288,
+      "gap_closed_vs_original": 0.0,
+      "chosen_types": {
+        "original": 500
+      }
+    },
+    "idf_sum": {
+      "DCG": 0.07279502466432528,
+      "RR": 0.03706237544868347,
+      "S@1": 0.026,
+      "S@10": 0.064,
+      "S@100": 0.134,
+      "S@1000": 0.288,
+      "gap_closed_vs_original": 0.0,
+      "chosen_types": {
+        "original": 500
+      }
+    },
+    "ictf_avg": {
+      "DCG": 0.21537157810555255,
+      "RR": 0.1393220197611923,
+      "S@1": 0.098,
+      "S@10": 0.218,
+      "S@100": 0.412,
+      "S@1000": 0.62,
+      "gap_closed_vs_original": 0.855155207726677,
+      "chosen_types": {
+        "keywords": 495,
+        "original": 1,
+        "salient_sentences": 4
+      }
+    },
+    "scq_avg": {
+      "DCG": 0.21691546927707353,
+      "RR": 0.14001089863649263,
+      "S@1": 0.098,
+      "S@10": 0.22,
+      "S@100": 0.414,
+      "S@1000": 0.626,
+      "gap_closed_vs_original": 0.8644152616669881,
+      "chosen_types": {
+        "keywords": 497,
+        "original": 1,
+        "salient_sentences": 2
+      }
+    },
+    "scs_full": {
+      "DCG": 0.19545615926223764,
+      "RR": 0.12366669199539963,
+      "S@1": 0.086,
+      "S@10": 0.196,
+      "S@100": 0.38,
+      "S@1000": 0.58,
+      "gap_closed_vs_original": 0.735705173854599,
+      "chosen_types": {
+        "salient_sentences": 61,
+        "keywords": 439
+      }
+    }
+  }
+}

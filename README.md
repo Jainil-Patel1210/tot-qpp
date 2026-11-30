@@ -64,6 +64,7 @@ that later notebooks attach.
 | BM25 + salient sentences variant | 0.0822 | 0.0368 | 0.054 | 0.170 |
 | Rule-variant oracle (per-query best DCG) | 0.2395 | 0.1570 | 0.238 | 0.470 |
 | Score-only QPP: top-100 score spread / mean | 0.1924 | 0.1230 | 0.198 | 0.372 |
+| Pre-retrieval QPP: average SCQ | 0.2169 | 0.1400 | 0.220 | 0.414 |
 
 ## Full project record
 

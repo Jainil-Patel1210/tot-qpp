@@ -4,6 +4,10 @@
 
 On the 500-query dev set, the fixed keyword variant improved per-query DCG for 281 queries, harmed 26, and tied 193 compared with the original. It retrieved the relevant page in the top 1,000 for 313 queries versus 144 for the original. The best fixed keywords variant reached DCG 0.2170; an oracle selecting among all four types per query reached 0.2395. Selection has limited headroom until additional variant types, such as LLM rewrites, are added. Inspect the 26 keyword losses before explaining their cause.
 
+## Pre-retrieval QPP selection
+
+Notebook 07 tested six label-free index-statistics predictors on the four rule variants. The closest to fixed keywords was average SCQ: DCG 0.216915 versus 0.216977. It selected keywords for 497/500 dev queries. Its only deviations were qid 4006 (original tied keywords at DCG 1), qid 4331 (salient sentences gained 0.122325 DCG over keywords), and qid 4372 (salient sentences lost 0.153290 DCG). The net effect was −0.000062 DCG averaged over 500 queries. These cases demonstrate that nearly matching the fixed baseline came from choosing keywords almost everywhere; the predictor did not find a consistent improvement. The complete selections and features are in `results/variants/pre-qpp-dev-*.jsonl`.
+
 ## BM25 versus RM3
 
 The first dev run (500 queries) gave DCG 0.0728 for BM25 and 0.0338 for RM3 with 10 terms, 10 feedback documents, and original-query weight 0.5. Exact metrics and per-query files are in `results/baselines/`; TREC run files are saved locally and excluded from Git.
