@@ -14,17 +14,17 @@ BM25 found the relevant page in the top 1,000 for 144 queries; RM3 found it for 
 
 Examples to inspect with the original query text and retrieved pages:
 
-| qid | BM25 rank | RM3 rank | Direction |
-|---|---:|---:|---|
-| 4006 | 1 | 725 | large loss |
-| 4410 | 1 | 661 | large loss |
-| 4289 | 1 | 424 | large loss |
-| 4475 | 7 | outside top 1,000 | lost hit |
-| 4138 | 9 | 1 | large gain |
-| 4099 | 4 | 1 | large gain |
-| 4235 | outside top 1,000 | 76 | recovered hit |
+| qid | Query clues (paraphrased) | BM25 rank | RM3 rank | Direction |
+|---|---|---:|---:|---|
+| 4006 | Punk film; road trip, revenge, spiky-haired character, tow truck | 1 | 725 | large loss |
+| 4410 | Duo's upbeat song; outdoor roller-skating music video | 1 | 661 | large loss |
+| 4289 | Unusual four-wheeled machine with a large engine; Art Deco styling | 1 | 424 | large loss |
+| 4475 | Old island railway carriages with paired cars and wooden frames | 7 | outside top 1,000 | lost hit |
+| 4138 | Philosophical book on faith and love, connected to a larger work | 9 | 1 | large gain |
+| 4099 | Pianist who moved across countries during twentieth-century upheaval | 4 | 1 | large gain |
+| 4235 | Fictional son drawn back into his father's criminal family | outside top 1,000 | 76 | recovered hit |
 
-The rank changes establish that RM3 harms this configuration, but do not identify why. Inspect query wording, feedback terms, and the top retrieved pages for these cases before attributing the effect to false details, topic drift, or another cause.
+The 500 dev queries average about 216 words. Mean lengths for RM3 gains, losses, and ties are about 222, 216, and 216 words respectively, so query length alone does not explain the differences. The rank changes establish that RM3 harms this configuration, but do not identify why. Inspect feedback terms and the top retrieved pages for these cases before attributing the effect to false details, topic drift, or another cause. The dev query JSONL is saved locally under `data/` and excluded from Git.
 
 Notes from reading queries and failed retrievals.
 
