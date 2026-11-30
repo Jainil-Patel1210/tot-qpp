@@ -46,7 +46,8 @@ that later notebooks attach.
 | 0 | `00_download_data.ipynb` | Kaggle CPU (commit run) | Corpus, queries, qrels (about 7.5 GB) as notebook output |
 | 1 | `01_build_index.ipynb` | Kaggle CPU (commit run) | BM25 index dataset, BM25 dev baseline |
 | 2 | `02_bm25_rm3_baselines.ipynb` | Kaggle CPU | BM25 / RM3 runs and per-query metrics |
-| 3 | `03_generate_variants_llm.ipynb` | Kaggle GPU | cached query variants (JSONL) |
+| 3 | `03_rule_variants.ipynb` | Kaggle CPU | four deterministic variants per train/dev query (JSONL) |
+| 4 | LLM variant notebook (planned) | Kaggle GPU | cached LLM variants (JSONL) |
 | … | | | |
 
 ## Results (dev, 500 queries)

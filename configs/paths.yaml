@@ -1,11 +1,12 @@
-# Kaggle: attached datasets appear read-only under /kaggle/input/<dataset-slug>/
+# Kaggle may mount an attached dataset under /kaggle/input/datasets/<owner>/<slug>/.
+# Notebooks discover the path from queries-dev-en.jsonl at runtime.
 kaggle:
   index_dataset: "jainilpatel12/tot-en-bm25-index"
-  index_dir: "/kaggle/input/tot-en-bm25-index"
-  queries_dev: "/kaggle/input/tot-en-bm25-index/queries-dev-en.jsonl"
-  qrels_dev: "/kaggle/input/tot-en-bm25-index/qrels-dev-en.txt"
-  queries_train: "/kaggle/input/tot-en-bm25-index/queries-train-en.jsonl"
-  qrels_train: "/kaggle/input/tot-en-bm25-index/qrels-train-en.txt"
+  index_dir: "/kaggle/input/datasets/jainilpatel12/tot-en-bm25-index"
+  queries_dev: "/kaggle/input/datasets/jainilpatel12/tot-en-bm25-index/queries-dev-en.jsonl"
+  qrels_dev: "/kaggle/input/datasets/jainilpatel12/tot-en-bm25-index/qrels-dev-en.txt"
+  queries_train: "/kaggle/input/datasets/jainilpatel12/tot-en-bm25-index/queries-train-en.jsonl"
+  qrels_train: "/kaggle/input/datasets/jainilpatel12/tot-en-bm25-index/qrels-train-en.txt"
   output_dir: "/kaggle/working"
 
 bm25:

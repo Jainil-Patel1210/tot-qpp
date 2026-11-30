@@ -26,3 +26,7 @@ One entry per run: date, what ran, where, main number, anything odd.
 - BM25 reproduced the earlier full-index baseline exactly to four decimals.
 - RM3 (10 feedback terms, 10 feedback documents, original weight 0.5): DCG 0.03375556696803956, RR 0.017507939623048294, S@1 0.012, S@10 0.028, S@100 0.064, S@1000 0.132. Exact metrics and 500 per-query rows are saved in `results/baselines/`; the TREC run is saved locally and excluded from Git.
 - RM3 is worse than BM25 by 0.03903945769628572 DCG on this dev set. Paired Wilcoxon on per-query DCG: statistic 1409, two-sided p = 8.84e-16 (uncorrected). This confirms a difference for this configuration, not its cause. The pip dependency messages did not stop the run.
+
+## 2026-11-30 — Rule-based variant preparation
+- Added four label-free variants per query: original, conversational-hedge removal, distinctive keywords, and clue-dense sentences. The same deterministic rules apply to train and dev; no qrels or dev metrics influence generation.
+- Local check on all 500 dev queries produced 2,000 nonempty variants with no duplicate text within a query. Kaggle notebook `03_rule_variants.ipynb` will generate both train and dev JSONL files and record the source Git commit. Retrieval and oracle evaluation have not yet run.
