@@ -2,6 +2,15 @@
 
 Checked 30 November 2026. This is a targeted literature check, not a claim that every relevant paper has been found.
 
+## Papers cited in the pre-finalization presentation
+
+The presentation in `docs/pre-finalization-presentation.pptx` names these as the two main anchors:
+
+1. [Arabzadeh et al., *Can QPP Choose the Right Query Variant? Evaluating Query Variant Selection for RAG Pipelines*](https://arxiv.org/abs/2604.22661) (arXiv:2604.22661). It studies selecting among variants of the **same information need** using pre- and post-retrieval QPP signals, across ad-hoc retrieval and RAG. Our RQ2 should reproduce the variant-selection framing, and RQ3 adds a supervised selector on ToT. A pre-retrieval predictor can choose without running retrieval for every variant; a post-retrieval predictor needs at least preliminary result lists and has a different cost.
+2. [Mukhopadhyay et al., *Single-Turn LLM Reformulation Powered Multi-Stage Hybrid Re-Ranking for Tip-of-the-Tongue Known-Item Retrieval*](https://arxiv.org/abs/2602.10321) (arXiv:2602.10321). It applies one LLM rewrite per ToT query before BM25 and successive rerankers on TREC 2025 data. Our fixed-rewrite baselines should reflect that motivation, while our question is whether choosing among several candidates per query helps on NTCIR-19.
+
+The presentation's reported figures come from different tasks and metric definitions. Do not compare those numbers directly with our NTCIR-19 DCG values; compare systems within our own dev set.
+
 | Work | What it covers | Implication for this project |
 |---|---|---|
 | [Arabzadeh et al., *Can QPP Choose the Right Query Variant?* (SIGIR 2026)](https://arxiv.org/abs/2604.22661) | QPP-based variant selection for ad-hoc retrieval and RAG | Methodological starting point. Test transfer to ToT and add a supervised selector. |
