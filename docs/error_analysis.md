@@ -12,6 +12,10 @@ Notebook 07 tested six label-free index-statistics predictors on the four rule v
 
 Notebook 05 produced complete, nonempty outputs, but 148 of 500 keyword rewrites contain no whitespace. Many are joined with hyphens or underscores, which may change Lucene analysis and ranking. Four repeat a word at least five times; qid 4161 repeats “Marseille” until the generation limit. These are format and repetition observations, not retrieval outcomes or a judged hallucination rate. Notebook 09 compares the raw keyword strings with a label-free normalized copy and leaves descriptions intact. Its retrieval results are pending.
 
+## Supervised rule selector pilot
+
+The first score-and-type model was chosen by train-qid cross-validation and reached dev DCG 0.198719, below fixed keywords 0.216977. It chose a non-keyword variant on 115/500 dev queries. Compared with always selecting keywords, those decisions yielded 14 gains, 47 losses, and 54 ties; the other 385 unchanged keyword decisions also tied. The aggregate loss was 0.018258 DCG. This is evidence about this feature set and model pilot, not a conclusion that supervised selection cannot help with additional LLM variants or stronger features.
+
 ## BM25 versus RM3
 
 The first dev run (500 queries) gave DCG 0.0728 for BM25 and 0.0338 for RM3 with 10 terms, 10 feedback documents, and original-query weight 0.5. Exact metrics and per-query files are in `results/baselines/`; TREC run files are saved locally and excluded from Git.

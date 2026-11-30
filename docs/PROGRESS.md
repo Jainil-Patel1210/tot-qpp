@@ -1,6 +1,6 @@
 # Project progress
 
-Current snapshot: 30 November 2026. This file is the quick status view. `docs/notes.md` is the dated experiment log; `docs/error_analysis.md` records query-level findings. The PDF project record is an earlier snapshot, so use the Markdown files for current status.
+Current snapshot: 1 December 2026. This file is the quick status view. `docs/notes.md` is the dated experiment log; `docs/error_analysis.md` records query-level findings. The PDF project record is an earlier snapshot, so use the Markdown files for current status.
 
 | Step | Why we ran or prepared it | Status and evidence | Result or next action |
 |---|---|---|---|
@@ -14,12 +14,13 @@ Current snapshot: 30 November 2026. This file is the quick status view. `docs/no
 | 07 — Pre-retrieval QPP | Test IDF, ICTF, SCQ, and SCS using Lucene index statistics | Completed on Kaggle CPU in about 100 seconds (reported); executed notebook and all outputs saved | Best: SCQ average DCG 0.216915, just below fixed keywords 0.216977; no tested predictor beats the fixed rewrite |
 | 08 — Train retrieval batch | Obtain train-only relevance outcomes and post-retrieval features for RQ3 | Batch 0 completed; executed notebook, 2,000 rows, and manifest saved under `results/train/` | Train batch 0 DCG: original 0.1083, keywords 0.2890, oracle 0.3208; next fit a train-only selector |
 | 09 — LLM variant evaluation | Measure whether LLM rewrites help retrieval and whether keyword normalization helps | Kaggle CPU notebook prepared; no run result yet | Attach index and Notebook 05 output; compare raw keywords, normalized keywords, and descriptions |
+| 10 — Supervised rule selector pilot | Test whether a model trained on 500 train qids can choose among four rule variants | Completed locally; five-fold train-qid CV chose ridge over forest; code and dev selections saved | Dev DCG 0.1987, below fixed keywords 0.2170; revisit after LLM retrieval creates new candidates |
 
 ## Current research status
 
 - **RQ1 (variants and oracle):** Rule-based candidate experiment complete. Keywords closed 86.5% of the original-to-oracle DCG gap; only 0.0225 DCG remains between the best fixed type and the oracle. LLM rewrites are generated; their retrieval outcomes remain pending.
 - **RQ2 (unsupervised QPP):** Score-only post-retrieval and index-statistics pre-retrieval predictors completed on rule variants; none beats the fixed keywords rule. Average SCQ selects keywords on 497 of 500 dev queries and nearly ties the fixed baseline.
-- **RQ3 (supervised selector):** First 500 train queries have relevance outcomes and score features for all four rule variants. A train-only selector can now be fitted; dev remains the evaluation set. Additional train batches may be useful after the pilot.
+- **RQ3 (supervised selector):** First 500 train queries have relevance outcomes and score features. A score-and-type pilot selected its model on train folds and reached dev DCG 0.1987, below fixed keywords 0.2170. More candidates and training features remain to be tested; this is not the final LightGBM experiment.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
 

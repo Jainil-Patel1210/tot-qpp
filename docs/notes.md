@@ -95,3 +95,10 @@ One entry per run: date, what ran, where, main number, anything odd.
 | Per-query oracle | 0.320784 | 0.232360 | 0.342 | 0.528 |
 
 - Keywords improved over the original on 316 train queries, worsened on 42, and tied on 142. The train-batch oracle exceeds fixed keywords by 0.031758 DCG. These are training-set results, not a held-out estimate; compare models on the 500 dev queries only after fitting on train. One batch is sufficient to start a pilot selector, with seven further 500-query batches available if needed.
+- The executed Notebook 08 timestamps show about 1 hour 48 minutes from first to last cell. Seven more similar batches would require roughly 12–14 hours of CPU execution before setup or queue time; first assess whether the pilot benefits from more labels.
+
+## 2026-12-01 — Local supervised selector pilot (RQ3)
+
+- Used the 500 train qids from batch 0 and four rule variants per qid. Features available without qrels at decision time were variant type, five top-100 BM25 score features, and variant word counts. Model choice used five-fold `GroupKFold` by train qid, comparing a ridge regressor (alpha 10) with a shallow random forest (200 trees, depth 5, minimum leaf 10). Neither model saw dev labels during fitting or selection. The implementation and a local notebook entry point are in `notebooks/`.
+- Train cross-validated DCG: ridge 0.273837; forest 0.269751; fixed keywords 0.289025. Ridge was chosen using train folds, refit on all 500 train qids, and evaluated on dev once. Dev DCG: selected 0.198719, fixed keywords 0.216977, original 0.072795, oracle 0.239521. It switched from keywords for 115/500 queries, gaining DCG on 14, losing on 47, and tying on 439; aggregate loss versus fixed keywords was 0.018258 DCG.
+- This is an exploratory score-and-type supervised pilot, not the planned final LightGBM ranker. The result reinforces that current rule candidates have little useful selection headroom; Notebook 09 will test whether LLM variants expand the candidate set. More train batches and pre-retrieval features can then be considered without selecting methods on dev.
