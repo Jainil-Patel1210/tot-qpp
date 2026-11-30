@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "prompt_version": 1,
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 96
+  },
+  "queries": 500,
+  "rows": 1000,
+  "variant_types": [
+    "llm_keywords",
+    "llm_description"
+  ],
+  "elapsed_minutes": 37.7
+}

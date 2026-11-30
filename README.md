@@ -52,6 +52,7 @@ that later notebooks attach.
 | 6 | `06_score_qpp_selection.ipynb` | Local CPU | exploratory score-only QPP selectors on saved dev runs; implementation in `py_sources/06_score_qpp_selection.py` |
 | 7 | `07_pre_qpp_selection.ipynb` | Kaggle CPU | index-statistics QPP selectors on rule variants |
 | 8 | `08_train_rule_retrieval.ipynb` | Kaggle CPU | first 500 train-query retrieval labels and score features for supervised selection |
+| 9 | `09_llm_variant_eval.ipynb` | Kaggle CPU | compare raw and normalized LLM keywords with LLM descriptions |
 | … | | | |
 
 ## Results (dev, 500 queries)

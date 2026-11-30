@@ -1,0 +1,19 @@
+{
+  "queries": 500,
+  "rows": 1000,
+  "variant_counts": {
+    "llm_keywords": 500,
+    "llm_description": 500
+  },
+  "nonempty": true,
+  "duplicate_pair_queries": 0,
+  "distinct_texts": 1000,
+  "keyword_one_whitespace_token": 148,
+  "keyword_contains_underscore": 50,
+  "keyword_contains_hyphen": 247,
+  "keyword_over_35_whitespace_words": 7,
+  "description_over_50_whitespace_words": 9,
+  "keyword_mean_whitespace_words": 14.486,
+  "description_mean_whitespace_words": 30.798,
+  "keyword_repeated_term_5_plus": 4
+}
