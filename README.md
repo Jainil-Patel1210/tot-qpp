@@ -76,6 +76,8 @@ For the current status, start with `docs/PROGRESS.md`; the PDF is an earlier pro
 `docs/related_work.md` records the literature check and the project's contribution relative to prior ToT rewriting work.
 `docs/qpp_methods.md` defines the current QPP predictors and evaluation protocol.
 
+The first 500-query **train** batch is separate from the dev table above. On that batch, fixed keywords reached DCG 0.2890 and the four-variant oracle 0.3208; labels and score features are in `results/train/` for supervised modeling.
+
 ## Repository layout
 
 ```

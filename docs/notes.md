@@ -79,4 +79,19 @@ One entry per run: date, what ran, where, main number, anything odd.
 - All 1,000 rewrites are nonempty and distinct, with exactly two types for each of 500 dev qids. Mean whitespace lengths are 14.5 words for keywords and 30.8 for descriptions, versus 216.5 words for originals. The prompt's 35/50-word limits were exceeded by 7 keyword and 9 description outputs.
 - Quality issue: 148/500 keyword rewrites are one whitespace token, commonly a long hyphenated or underscored string; 50 contain underscores and 247 contain hyphens. Four keyword rewrites repeat a token at least five times. Notebook 05 also logged an attention-mask warning because padding and end-of-sequence IDs coincide; the output exists, but the warning should be addressed if generation is rerun. These observations use no qrels.
 - Prepared `09_llm_variant_eval.ipynb` for Kaggle CPU. It evaluates three candidates: raw keywords, a deterministic lexical normalization (split underscores/dashes, deduplicate tokens, cap at 35), and raw descriptions. The raw output is preserved. Local validation found normalization changes 369/500 keyword strings and leaves no single-token normalized keyword queries. Retrieval will determine whether the normalization improves BM25; do not assume it does based on formatting alone.
-- User also reports that Notebook 08 batch 0 completed; its files have not yet been provided, so train outcomes are not recorded or interpreted here.
+- At this point the user also reported Notebook 08 batch 0 complete; its outputs were subsequently received and checked below.
+
+## 2026-12-01 — First supervised train-label batch completed (RQ3)
+
+- Received the exported `tot-08-train-rule-batch-00` notebook and both outputs. Its six code cells exactly match the prepared source, executed without notebook error outputs, and used the private index, Notebook 03 train variants, and train qrels. It covered numeric train qids `0001`–`0500`, exactly 500 positive qrels, with BM25 `k1=0.9`, `b=0.4`, depth 1,000 and no fallback searches.
+- Saved 2,000 unique query-variant rows and manifest under `results/train/`. Validation matched the local train-variant qid list and manifest SHA-256, confirmed all four variants per qid, finite score features, all relevant-rank metrics, and every recomputed aggregate and oracle DCG. Each search returned 1,000 hits.
+
+| Train batch 0 variant | DCG | RR | S@10 | S@100 |
+|---|---:|---:|---:|---:|
+| Original | 0.108254 | 0.045933 | 0.096 | 0.230 |
+| Clean | 0.171225 | 0.098753 | 0.146 | 0.324 |
+| Keywords | 0.289025 | 0.205379 | 0.308 | 0.488 |
+| Salient sentences | 0.125723 | 0.063818 | 0.114 | 0.274 |
+| Per-query oracle | 0.320784 | 0.232360 | 0.342 | 0.528 |
+
+- Keywords improved over the original on 316 train queries, worsened on 42, and tied on 142. The train-batch oracle exceeds fixed keywords by 0.031758 DCG. These are training-set results, not a held-out estimate; compare models on the 500 dev queries only after fitting on train. One batch is sufficient to start a pilot selector, with seven further 500-query batches available if needed.

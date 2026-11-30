@@ -12,14 +12,14 @@ Current snapshot: 30 November 2026. This file is the quick status view. `docs/no
 | 05 — LLM dev variants | Queue independent GPU work early and test two rewrite prompts before scaling to train | Completed on T4 GPU; executed notebook and raw variants saved | 1,000 nonempty rewrites in 37.7 minutes; 148/500 keyword rewrites are one whitespace token, so evaluate normalization |
 | 06 — Score-only QPP | Test label-free post-retrieval selectors using the saved rule-variant runs | Completed locally on dev; exploratory predictors and selections saved under `results/variants/` | Best of these predetermined methods: DCG 0.1924, below fixed keywords 0.2170 |
 | 07 — Pre-retrieval QPP | Test IDF, ICTF, SCQ, and SCS using Lucene index statistics | Completed on Kaggle CPU in about 100 seconds (reported); executed notebook and all outputs saved | Best: SCQ average DCG 0.216915, just below fixed keywords 0.216977; no tested predictor beats the fixed rewrite |
-| 08 — Train retrieval batch | Obtain train-only relevance outcomes and post-retrieval features for RQ3 | User reports batch 0 completed; files not received yet | Validate the exported notebook, per-variant JSONL, and manifest when supplied |
+| 08 — Train retrieval batch | Obtain train-only relevance outcomes and post-retrieval features for RQ3 | Batch 0 completed; executed notebook, 2,000 rows, and manifest saved under `results/train/` | Train batch 0 DCG: original 0.1083, keywords 0.2890, oracle 0.3208; next fit a train-only selector |
 | 09 — LLM variant evaluation | Measure whether LLM rewrites help retrieval and whether keyword normalization helps | Kaggle CPU notebook prepared; no run result yet | Attach index and Notebook 05 output; compare raw keywords, normalized keywords, and descriptions |
 
 ## Current research status
 
 - **RQ1 (variants and oracle):** Rule-based candidate experiment complete. Keywords closed 86.5% of the original-to-oracle DCG gap; only 0.0225 DCG remains between the best fixed type and the oracle. LLM rewrites are generated; their retrieval outcomes remain pending.
 - **RQ2 (unsupervised QPP):** Score-only post-retrieval and index-statistics pre-retrieval predictors completed on rule variants; none beats the fixed keywords rule. Average SCQ selects keywords on 497 of 500 dev queries and nearly ties the fixed baseline.
-- **RQ3 (supervised selector):** Train-only retrieval batch notebook prepared but not run. It produces relevance outcomes and score features for 500 train queries per batch; dev remains the evaluation set.
+- **RQ3 (supervised selector):** First 500 train queries have relevance outcomes and score features for all four rule variants. A train-only selector can now be fitted; dev remains the evaluation set. Additional train batches may be useful after the pilot.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
 
