@@ -32,3 +32,7 @@ One entry per run: date, what ran, where, main number, anything odd.
 - Local check on all 500 dev queries produced 2,000 nonempty variants with no duplicate text within a query. Kaggle notebook `03_rule_variants.ipynb` generates both train and dev JSONL files and records the source Git commit.
 - Kaggle notebook `tot-03-rule-variants` completed without cell errors in about 16 seconds. Manifest records source commit `ebacd61`, 16,000 train rows and 2,000 dev rows, four types per query, and zero duplicate texts. The generated JSONL files are saved locally under `data/variants/` (ignored by Git); the small manifest is in `results/variants/`.
 - Added `04_rule_variant_oracle.ipynb` to attach both the index dataset and Notebook 03 output, retrieve each dev variant with BM25, and compute the per-query best-variant oracle. Its completed Kaggle output has not yet been received or recorded here.
+
+## 2026-11-30 — Early GPU pilot preparation
+- Prepared `05_llm_variants_dev.ipynb` so a GPU run can enter Kaggle's queue while the CPU oracle run proceeds. It uses the 500 dev queries only, no qrels, and generates two deterministic LLM rewrites per query with Qwen2.5-3B-Instruct. It records the model revision and prompt version. No GPU run has been reported yet.
+- This pilot is for output quality and feasibility. Full train generation and LLM-variant retrieval remain separate later steps.

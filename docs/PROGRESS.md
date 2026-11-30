@@ -9,6 +9,7 @@ Current snapshot: 30 November 2026. This file is the quick status view. `docs/no
 | 02 — Baselines | Compare BM25 with pseudo-relevance feedback | Completed; exact metrics and 500 per-query rows saved under `results/baselines/` | BM25 DCG 0.0728; RM3 DCG 0.0338. RM3 helped 19 queries and harmed 132; see `docs/error_analysis.md` |
 | 03 — Rule variants | Create a fixed candidate set without using qrels | Completed; manifest under `results/variants/` records rule commit `ebacd61` | Four types per query; 16,000 train and 2,000 dev rows, no duplicate text within a query |
 | 04 — Variant oracle | Test each variant with BM25 and measure the headroom for selection | Notebook prepared and pushed; Kaggle result not yet received | Await `rule-variant-dev-metrics.json` and `rule-variant-dev-perquery.jsonl` |
+| 05 — LLM dev variants | Queue independent GPU work early and test two rewrite prompts before scaling to train | Pilot notebook prepared; no Kaggle run result yet | Run on Kaggle GPU, inspect 1,000 cached rewrites and manifest |
 
 ## Current research status
 
