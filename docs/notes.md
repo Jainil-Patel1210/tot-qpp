@@ -29,4 +29,6 @@ One entry per run: date, what ran, where, main number, anything odd.
 
 ## 2026-11-30 — Rule-based variant preparation
 - Added four label-free variants per query: original, conversational-hedge removal, distinctive keywords, and clue-dense sentences. The same deterministic rules apply to train and dev; no qrels or dev metrics influence generation.
-- Local check on all 500 dev queries produced 2,000 nonempty variants with no duplicate text within a query. Kaggle notebook `03_rule_variants.ipynb` will generate both train and dev JSONL files and record the source Git commit. Retrieval and oracle evaluation have not yet run.
+- Local check on all 500 dev queries produced 2,000 nonempty variants with no duplicate text within a query. Kaggle notebook `03_rule_variants.ipynb` generates both train and dev JSONL files and records the source Git commit.
+- Kaggle notebook `tot-03-rule-variants` completed without cell errors in about 16 seconds. Manifest records source commit `ebacd61`, 16,000 train rows and 2,000 dev rows, four types per query, and zero duplicate texts. The generated JSONL files are saved locally under `data/variants/` (ignored by Git); the small manifest is in `results/variants/`.
+- Added `04_rule_variant_oracle.ipynb` to attach both the index dataset and Notebook 03 output, retrieve each dev variant with BM25, and compute the per-query best-variant oracle. It has not run yet.

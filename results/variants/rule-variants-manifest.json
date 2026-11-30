@@ -1,0 +1,25 @@
+{
+  "git_commit": "ebacd6146d768b0d252ffd630ab85cfa0a4efb6e",
+  "train": {
+    "queries": 4000,
+    "rows": 16000,
+    "duplicate_texts": 0,
+    "variant_counts": {
+      "original": 4000,
+      "clean": 4000,
+      "keywords": 4000,
+      "salient_sentences": 4000
+    }
+  },
+  "dev": {
+    "queries": 500,
+    "rows": 2000,
+    "duplicate_texts": 0,
+    "variant_counts": {
+      "original": 500,
+      "clean": 500,
+      "keywords": 500,
+      "salient_sentences": 500
+    }
+  }
+}

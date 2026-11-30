@@ -47,7 +47,8 @@ that later notebooks attach.
 | 1 | `01_build_index.ipynb` | Kaggle CPU (commit run) | BM25 index dataset, BM25 dev baseline |
 | 2 | `02_bm25_rm3_baselines.ipynb` | Kaggle CPU | BM25 / RM3 runs and per-query metrics |
 | 3 | `03_rule_variants.ipynb` | Kaggle CPU | four deterministic variants per train/dev query (JSONL) |
-| 4 | LLM variant notebook (planned) | Kaggle GPU | cached LLM variants (JSONL) |
+| 4 | `04_rule_variant_oracle.ipynb` | Kaggle CPU | BM25 runs for dev variants; oracle and per-query comparison |
+| 5 | LLM variant notebook (planned) | Kaggle GPU | cached LLM variants (JSONL) |
 | … | | | |
 
 ## Results (dev, 500 queries)
