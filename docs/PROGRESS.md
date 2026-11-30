@@ -10,11 +10,13 @@ Current snapshot: 30 November 2026. This file is the quick status view. `docs/no
 | 03 — Rule variants | Create a fixed candidate set without using qrels | Completed; manifest under `results/variants/` records rule commit `ebacd61` | Four types per query; 16,000 train and 2,000 dev rows, no duplicate text within a query |
 | 04 — Variant oracle | Test each variant with BM25 and measure the headroom for selection | Completed on Kaggle in about 170 minutes; exact metrics and 500 per-query rows saved under `results/variants/` | Original DCG 0.0728; best fixed type (keywords) 0.2170; oracle 0.2395. QPP must be compared with keywords, not just original |
 | 05 — LLM dev variants | Queue independent GPU work early and test two rewrite prompts before scaling to train | Pilot notebook prepared; no Kaggle run result yet | Run on Kaggle GPU, inspect 1,000 cached rewrites and manifest |
+| 06 — Score-only QPP | Test label-free post-retrieval selectors using the saved rule-variant runs | Completed locally on dev; exploratory predictors and selections saved under `results/variants/` | Best of these predetermined methods: DCG 0.1924, below fixed keywords 0.2170 |
+| 07 — Pre-retrieval QPP | Test IDF, ICTF, SCQ, and SCS using Lucene index statistics | Kaggle CPU notebook prepared; no run result yet | Attach index, Notebook 03 output, and Notebook 04 output; report all predictors |
 
 ## Current research status
 
 - **RQ1 (variants and oracle):** Rule-based candidate experiment complete. Keywords closed 86.5% of the original-to-oracle DCG gap; only 0.0225 DCG remains between the best fixed type and the oracle. LLM variants are still pending.
-- **RQ2 (unsupervised QPP):** Not run. Predictor implementation and selection evaluation follow the oracle output.
+- **RQ2 (unsupervised QPP):** First score-only post-retrieval predictors completed; none beats the fixed keywords rule. Pre-retrieval index-statistics predictors are prepared for Kaggle and not yet run.
 - **RQ3 (supervised selector):** Not run. Train-only labels and feature extraction are needed before fitting a model; dev remains the evaluation set.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.

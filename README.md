@@ -49,6 +49,8 @@ that later notebooks attach.
 | 3 | `03_rule_variants.ipynb` | Kaggle CPU | four deterministic variants per train/dev query (JSONL) |
 | 4 | `04_rule_variant_oracle.ipynb` | Kaggle CPU | BM25 runs for dev variants; oracle and per-query comparison |
 | 5 | `05_llm_variants_dev.ipynb` | Kaggle GPU | two cached LLM variants for each dev query (pilot) |
+| 6 | `06_score_qpp_selection.py` | Local CPU | exploratory score-only QPP selectors on saved dev runs |
+| 7 | `07_pre_qpp_selection.ipynb` | Kaggle CPU | index-statistics QPP selectors on rule variants |
 | … | | | |
 
 ## Results (dev, 500 queries)
@@ -61,6 +63,7 @@ that later notebooks attach.
 | BM25 + keywords variant | 0.2170 | 0.1400 | 0.220 | 0.416 |
 | BM25 + salient sentences variant | 0.0822 | 0.0368 | 0.054 | 0.170 |
 | Rule-variant oracle (per-query best DCG) | 0.2395 | 0.1570 | 0.238 | 0.470 |
+| Score-only QPP: top-100 score spread / mean | 0.1924 | 0.1230 | 0.198 | 0.372 |
 
 ## Full project record
 
@@ -68,6 +71,7 @@ that later notebooks attach.
 progress log, problems and fixes, files, formulas, timeline and next steps.
 For the current status, start with `docs/PROGRESS.md`; the PDF is an earlier project snapshot.
 `docs/related_work.md` records the literature check and the project's contribution relative to prior ToT rewriting work.
+`docs/qpp_methods.md` defines the current QPP predictors and evaluation protocol.
 
 ## Repository layout
 
