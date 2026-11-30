@@ -67,3 +67,8 @@ One entry per run: date, what ran, where, main number, anything odd.
 | SCS full | 0.195456 | 61 |
 
 - The best of these six pre-retrieval selectors, SCQ average, is 0.000062 DCG below fixed keywords. It chose keywords for 497/500 queries. Its three changes included one gain, one loss, and one tie; the net difference was negative. IDF maximum and sum always selected the original long query, consistent with length/rare-term preference in these formulas. This result is limited to the six specified predictors and the current four rule variants. Selecting SCQ as a tuned method from dev would overstate generalization; show all methods, and evaluate any later model on separate data.
+
+## 2026-11-30 — Prepared CPU training retrieval while GPU pilot waits
+
+- User reports Notebook 05 is still queued for a Kaggle GPU. Prepared `08_train_rule_retrieval.ipynb` independently for Kaggle CPU. It attaches the existing index and Notebook 03 train variants, processes numeric qids in 500-query batches, and uses train qrels only. `BATCH_ID = 0` is the first run; later batches 1–7 cover all 4,000 train queries without changing the candidate set.
+- The notebook uses the same BM25 settings and depth as Notebook 04. For each of 2,000 variants in a batch, it saves the relevant rank, six retrieval metrics, and five top-100 score features in a compact JSONL file. A manifest records the batch/qid hash, settings, aggregate metrics, and any fallback searches. It does not write large TREC run files. Batch 0 has not run yet. Expect a retrieval workload closer to Notebook 04 than to the 100-second Notebook 07 term-statistics run; actual time depends on Kaggle CPU conditions.

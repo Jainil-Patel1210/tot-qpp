@@ -51,6 +51,7 @@ that later notebooks attach.
 | 5 | `05_llm_variants_dev.ipynb` | Kaggle GPU | two cached LLM variants for each dev query (pilot) |
 | 6 | `06_score_qpp_selection.ipynb` | Local CPU | exploratory score-only QPP selectors on saved dev runs; implementation in `py_sources/06_score_qpp_selection.py` |
 | 7 | `07_pre_qpp_selection.ipynb` | Kaggle CPU | index-statistics QPP selectors on rule variants |
+| 8 | `08_train_rule_retrieval.ipynb` | Kaggle CPU | first 500 train-query retrieval labels and score features for supervised selection |
 | … | | | |
 
 ## Results (dev, 500 queries)
