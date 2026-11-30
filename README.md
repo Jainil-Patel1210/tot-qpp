@@ -49,7 +49,7 @@ that later notebooks attach.
 | 3 | `03_rule_variants.ipynb` | Kaggle CPU | four deterministic variants per train/dev query (JSONL) |
 | 4 | `04_rule_variant_oracle.ipynb` | Kaggle CPU | BM25 runs for dev variants; oracle and per-query comparison |
 | 5 | `05_llm_variants_dev.ipynb` | Kaggle GPU | two cached LLM variants for each dev query (pilot) |
-| 6 | `06_score_qpp_selection.py` | Local CPU | exploratory score-only QPP selectors on saved dev runs |
+| 6 | `06_score_qpp_selection.ipynb` | Local CPU | exploratory score-only QPP selectors on saved dev runs; implementation in `py_sources/06_score_qpp_selection.py` |
 | 7 | `07_pre_qpp_selection.ipynb` | Kaggle CPU | index-statistics QPP selectors on rule variants |
 | … | | | |
 
