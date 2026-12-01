@@ -10,7 +10,7 @@ runs/
 *.pkl
 
 # models / caches
-models/
+/models/
 .cache/
 hf_cache/
 

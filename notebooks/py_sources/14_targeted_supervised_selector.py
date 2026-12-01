@@ -6,12 +6,14 @@ Only after that choice does this script load dev outcomes and evaluate it.
 The best learned model is also reported separately for error analysis.
 """
 
+import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+import sklearn
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupKFold
@@ -127,6 +129,42 @@ print('Train CV DCG:', {name: round(value['DCG'], 4)
                         for name, value in cv_results.items()},
       'fixed description:', round(fixed_train['DCG'], 4))
 print('Selected strategy before dev evaluation:', selected_strategy)
+
+# Save the fitted, train-only ridge as transparent JSON. A future inference
+# run can reproduce predictions without relying on a Python pickle artifact.
+if selected_strategy == 'ridge_10':
+    scaler = model.named_steps['standardscaler']
+    ridge = model.named_steps['ridge']
+    base_names = SCORE_NAMES + ['word_count', 'distinct_word_count']
+    feature_names = ([f'variant_is_{kind}' for kind in ORDER] +
+                     base_names + [f'centered_{name}' for name in base_names])
+    assert len(feature_names) == X_train.shape[1] == len(ridge.coef_)
+    reconstructed = ((X_train - scaler.mean_) / scaler.scale_) @ ridge.coef_ + ridge.intercept_
+    assert np.allclose(reconstructed, model.predict(X_train), atol=1e-12)
+    weights = {
+        'selected_strategy': selected_strategy,
+        'candidate_order': ORDER,
+        'feature_names': feature_names,
+        'training_qid_sha256': rule_manifest['qid_sha256'],
+        'train_rule_outcomes_sha256': hashlib.sha256(
+            (TRAIN / 'train-rule-batch-00-pervariant.jsonl').read_bytes()).hexdigest(),
+        'train_llm_outcomes_sha256': hashlib.sha256(
+            (TRAIN / 'train-llm-batch-00-pervariant.jsonl').read_bytes()).hexdigest(),
+        'scikit_learn_version': sklearn.__version__,
+        'prediction_formula': 'intercept + sum(coefficient * (feature - mean) / scale)',
+        'standard_scaler_mean': scaler.mean_.tolist(),
+        'standard_scaler_scale': scaler.scale_.tolist(),
+        'ridge_alpha': 10.0,
+        'ridge_coefficients': ridge.coef_.tolist(),
+        'ridge_intercept': float(ridge.intercept_),
+        'train_prediction_max_abs_difference': float(np.max(np.abs(
+            reconstructed - model.predict(X_train)))),
+    }
+    model_dir = ROOT / 'results' / 'models'
+    model_dir.mkdir(exist_ok=True)
+    (model_dir / 'targeted-ridge-weights.json').write_text(
+        json.dumps(weights, indent=2), encoding='utf-8')
+    print('Saved fitted ridge weights:', model_dir / 'targeted-ridge-weights.json')
 
 # Dev outcomes are loaded only after the train-only strategy is fixed.
 dev_rule = {row['qid']: row for row in jsonl(DEV / 'rule-variant-dev-perquery.jsonl')}

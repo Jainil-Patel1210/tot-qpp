@@ -25,13 +25,14 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 - **RQ1 (variants and oracle):** LLM description raises dev DCG to 0.2882 from rule-keyword 0.2170. A targeted oracle over rule keywords, normalized LLM keywords, and LLM descriptions reaches 0.3891, leaving 0.1009 DCG of selection headroom. All seven tested candidates yield oracle DCG 0.3964.
 - **RQ2 (unsupervised QPP):** Rule-only score and index-statistics predictors did not beat fixed rule keywords. On the targeted rule/LLM candidate set, five predetermined score predictors also failed to beat fixed LLM description (best 0.2849 versus 0.2882). This remains a negative result for these methods, not all possible QPP.
 - **RQ3 (supervised selector):** The rule-only pilot reached dev DCG 0.1987, below fixed keywords 0.2170. The targeted three-candidate selector chose ridge using train-only grouped CV (0.4065 versus fixed description 0.3940), then reached dev DCG 0.3008 versus fixed description 0.2882 and oracle 0.3891. The dev gain is 0.0126 DCG; its paired 95% bootstrap interval is [-0.0044, 0.0301], so the result is promising but uncertain. Dev S@100 and S@1000 declined by 0.020 and 0.024.
+- **Model artifact:** The selected ridge model's 17 coefficients, intercept, feature order, and scaling parameters are saved in `results/models/targeted-ridge-weights.json`. Reconstructed predictions matched all 1,500 saved dev predictions to numerical precision, with no selection mismatches.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
 
 ## Next decisions
 
-1. Review the 77 dev gains and 77 losses of the targeted selector, especially cases where it changes a relevant top-100 or top-1000 hit. This will guide any feature or calibration change without treating this dev set as a fresh test.
-2. For a stronger RQ3 claim, obtain more train qids or a separate held-out evaluation. Report the current 500-query dev comparison with its uncertainty and all retrieval-cutoff tradeoffs.
+1. Run local nested cross-validation on the existing 500 train qids to estimate how the train-only model-selection procedure generalizes. This uses saved files and CPU; it needs no new Kaggle run. Inspect the recorded dev gains and losses, especially cases where a top-100 or top-1000 hit disappears.
+2. For a stronger RQ3 claim beyond nested CV, obtain more train qids or a separate held-out evaluation. Report the current 500-query dev comparison with its uncertainty and all retrieval-cutoff tradeoffs.
 3. RQ4 (rank fusion and language transfer) remains optional scope. Rank fusion requires complete per-query ranked lists for the LLM variants; Notebook 12's compact relevance ranks alone cannot evaluate it.
 
 ## Recording rule for each next run
