@@ -20,6 +20,7 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 13 — Targeted score-only QPP | Recheck five predetermined score predictors on rule keywords and the two LLM candidates | Completed locally using saved dev scores; all methods reported | Best DCG 0.2849, below fixed LLM description 0.2882 |
 | 14 — Targeted supervised selector | Choose among rule keywords and two LLM variants using train-only labels | Completed locally on 500 train and 500 dev qids | Train CV chose ridge; dev DCG 0.3008 versus fixed LLM description 0.2882; paired 95% bootstrap interval for gain crosses zero |
 | 15 — Nested selector validation | Test the complete model-selection procedure on held-out train folds | Completed locally; five outer qid-group folds, four inner qid-group folds, 500 unique held-out decisions validated | Nested DCG 0.3990 versus fixed LLM description 0.3940; gain 0.0049 with 95% bootstrap interval [-0.0136, 0.0235] |
+| 16 — Independent LLM rewrites | Generate the same pinned rewrites for untouched train qids 0501–1000 | Kaggle GPU notebook prepared; awaiting user run | Provides 1,000 rewrites for a new held-out test of the frozen selector |
 
 ## Current research status
 
@@ -33,7 +34,7 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 ## Next decisions
 
 1. Write the report around the strong, reproducible variant-generation result and the qualified QPP/selection findings. Include paired uncertainty and the success-cutoff tradeoffs; do not present the 0.0126 dev DCG gain as established.
-2. If a stronger RQ3 claim is needed, collect a new held-out query batch with LLM generation and CPU retrieval. The existing nested CV reuses the 500 train qids and cannot replace an independent test.
+2. Run Notebook 16 on Kaggle GPU with the existing private index Dataset. Then retrieve only the three targeted candidates on qids 0501–1000 and apply the frozen model weights locally. Do not tune on this new batch before recording its held-out result.
 3. RQ4 (rank fusion and language transfer) remains optional scope. Rank fusion requires complete per-query ranked lists for the LLM variants; the saved compact relevance ranks alone cannot evaluate it.
 
 ## Recording rule for each next run

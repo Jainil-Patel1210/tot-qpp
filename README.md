@@ -59,6 +59,7 @@ that later notebooks attach.
 | 13 | `13_targeted_score_qpp.ipynb` | Local CPU | exploratory score-only QPP on rule keywords and the two LLM candidates |
 | 14 | `14_targeted_supervised_selector.ipynb` | Local CPU | train-only model choice among three targeted candidates; completed after Notebook 12 |
 | 15 | `15_nested_cv_validation.ipynb` | Local CPU | five outer and four inner query-group folds validate the full selection procedure on train only |
+| 16 | `16_heldout_llm_variants.ipynb` | Kaggle GPU | generate pinned LLM rewrites for independent train qids 0501–1000; prepared, not yet run |
 | … | | | |
 
 ## Results (dev, 500 queries)
