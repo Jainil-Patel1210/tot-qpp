@@ -1,0 +1,29 @@
+{
+  "queries": 100,
+  "rows": 300,
+  "code_matches_prepared": true,
+  "notebook_errors": 0,
+  "variants_sha256": "098797a4b504c5cfec00de592b589c4f5da5a1a56e660403b63fa6dcb846aa26",
+  "quality": {
+    "qwen3b_fp16_description": {
+      "over_50_words": 1,
+      "hit_token_cap": 0
+    },
+    "qwen3b_int8_description": {
+      "over_50_words": 4,
+      "hit_token_cap": 0
+    },
+    "qwen7b_int8_description": {
+      "over_50_words": 0,
+      "hit_token_cap": 0
+    }
+  },
+  "exact_text_matches": {
+    "3b_fp16_vs_3b_int8": 2,
+    "3b_int8_vs_7b_int8": 0,
+    "new_3b_fp16_vs_notebook11": 100
+  },
+  "unique_qid_text_searches": 298,
+  "archive_sha256": "bc3f743d5eb695ae4e93a64b2adce5f580ce5f0a93b83184eaceade2540b0d35",
+  "executed_notebook_sha256": "582d6bd6f6f4758d885fcc6d629bf6c4d8211dd0f777ae7e2d05914787aaef33"
+}

@@ -1,0 +1,37 @@
+{
+  "config_sha256": "db0fe1139f133cb71b4e94bc0f3674177884172879939417cf43bcce8c4ed1fa",
+  "qid_sha256": "fa669c0493e80a1b16bb26f83d500b27a588953ec8feb4b335af516c1fa154f6",
+  "variants_sha256": "098797a4b504c5cfec00de592b589c4f5da5a1a56e660403b63fa6dcb846aa26",
+  "queries": 100,
+  "rows": 300,
+  "recovered_rows": 0,
+  "elapsed_minutes_this_run": 29.35,
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "variant_counts": {
+    "qwen3b_fp16_description": 100,
+    "qwen3b_int8_description": 100,
+    "qwen7b_int8_description": 100
+  },
+  "quality": {
+    "qwen3b_fp16_description": {
+      "over_50_words": 1,
+      "hit_token_cap": 0
+    },
+    "qwen3b_int8_description": {
+      "over_50_words": 4,
+      "hit_token_cap": 0
+    },
+    "qwen7b_int8_description": {
+      "over_50_words": 0,
+      "hit_token_cap": 0
+    }
+  },
+  "evaluation": "No qrels read; paired CPU retrieval required before any improvement claim"
+}

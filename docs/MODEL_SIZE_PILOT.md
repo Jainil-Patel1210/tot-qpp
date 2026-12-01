@@ -2,6 +2,22 @@
 
 Prepared 1 December 2026. This GPU experiment can run alongside Notebook 17's CPU retrieval. It uses no qrels and no held-out batch-01 queries. It does not change the frozen selector test.
 
+## Generation result — 2 December 2026
+
+Notebook 19 completed all three conditions on Tesla T4 in 29.35 minutes (reported generation loop including model loads; installation excluded). Archive integrity, 300 unique qid/condition keys, nonempty outputs, config/data hashes, expected sample, pinned revisions, executed code equality, and all four executed code cells passed validation. No notebook errors, output token-cap hits, or recovered rows occurred.
+
+All 100 3B FP16 descriptions exactly reproduce Notebook 11's corresponding descriptions. The 3B INT8 descriptions match FP16 on only 2/100 qids, and 7B INT8 matches 3B INT8 on none. Text changes alone imply neither retrieval gain nor loss. Word-limit exceedances: 3B FP16 1, 3B INT8 4, 7B INT8 0. Raw texts are saved in ignored `data/variants/`; config, manifest and validation record are in `results/train/`.
+
+## Next execution — Notebook 20 (CPU)
+
+1. Import `notebooks/20_model_size_retrieval.ipynb` and name it `tot-20-model-size-retrieval`.
+2. Attach two inputs: private Dataset `jainilpatel12/tot-en-bm25-index` and the completed Notebook 19 output. The latter must contain its variants JSONL, config JSON and manifest JSON.
+3. Select CPU / Accelerator None, enable Internet, then Save Version → Save & Run All. It can run independently of Notebook 17 if Kaggle permits another concurrent CPU run.
+4. Preparation should report 100 qids, 300 condition rows and 298 unique qid/text searches. Exact duplicate descriptions for the same qid reuse their result; descriptions are not trimmed or normalized. BM25 remains `k1=0.9`, `b=0.4`, depth 1,000. Progress/checkpoints appear every 16 queries per condition.
+5. Download the entire output ZIP and executed notebook. Required outputs: `model-size-pilot-retrieval-pervariant.jsonl` (300 outcomes with full docid lists) and `model-size-pilot-retrieval-metrics.json` (paired metrics and uncertainty).
+
+For interruption recovery, attach the previous version's output as another Input to the unchanged notebook. Checkpoint rows validate the retrieval config/source/qrels hashes and their ranked target positions. Local synthetic verification passed for 298 searches producing 300 outcomes, metric aggregation, and complete recovery without repeated searches. Actual Lucene retrieval awaits Kaggle execution.
+
 ## Run on Kaggle
 
 1. Import the latest `notebooks/19_model_size_pilot.ipynb`.

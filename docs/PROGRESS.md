@@ -1,6 +1,6 @@
 # Project progress
 
-Current snapshot: 1 December 2026. This file is the quick status view. `docs/notes.md` is the dated experiment log; `docs/error_analysis.md` records query-level findings. The PDF project record is an earlier snapshot, so use the Markdown files for current status.
+Current snapshot: 2 December 2026. This file is the quick status view. `docs/notes.md` is the dated experiment log; `docs/error_analysis.md` records query-level findings. The PDF project record is an earlier snapshot, so use the Markdown files for current status.
 
 | Step | Why we ran or prepared it | Status and evidence | Result or next action |
 |---|---|---|---|
@@ -23,7 +23,8 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 16 — Independent LLM rewrites | Generate the same pinned rewrites for untouched train qids 0501–1000 | Completed and validated; 1,000 distinct nonempty rewrites in 40.2 minutes, no notebook errors | Ready for Notebook 17 CPU retrieval; generation alone supplies no new retrieval metrics |
 | 17 — Independent targeted retrieval | Search only rule keywords, normalized LLM keywords, and LLM descriptions on those 500 qids | User reports Kaggle CPU run is active; 16-query outcome and ranked-list checkpoints | Await output: 1,500 rank/score-feature rows and top-1,000 page IDs for an untouched test and fixed fusion analysis |
 | 18 — Frozen-selector test | Apply the previously fitted batch-00 ridge to batch-01 features | Local CPU notebook prepared; depends on Notebook 17 output | Compare with fixed LLM description, paired uncertainty, and oracle without retraining |
-| 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | GPU notebook prepared; independent of running Notebook 17; 100 train qids from 0001–0500 | Generates 300 descriptions for later paired CPU retrieval; no quality result yet; see `docs/MODEL_SIZE_PILOT.md` |
+| 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | Completed and validated; 300 outputs on 100 train qids in 29.35 minutes on T4 | All 100 FP16 outputs reproduce the previous baseline; retrieval quality still unknown |
+| 20 — Model-size retrieval | Measure paired BM25 outcomes for the three generation conditions | CPU notebook prepared; attach private index and Notebook 19 output | 298 unique searches yield 300 outcomes, paired uncertainty, and ranked lists; see `docs/MODEL_SIZE_PILOT.md` |
 
 ## Current research status
 
