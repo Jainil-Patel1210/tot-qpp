@@ -1,0 +1,91 @@
+{
+  "purpose": "exploratory train-only margin pilot; frozen ridge remains primary",
+  "candidate_margins": [
+    0,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "train_oof_screen_DCG": {
+    "0": 0.4065096771532659,
+    "0.01": 0.40019517807023014,
+    "0.02": 0.40430096254630676,
+    "0.03": 0.4057321160557099,
+    "0.05": 0.40711552543230367,
+    "0.08": 0.40848285191132216,
+    "0.1": 0.40532987119944497,
+    "0.15": 0.4022266592104182,
+    "0.2": 0.39315389907020293
+  },
+  "nested_folds": [
+    {
+      "fold": 1,
+      "margin": 0.02,
+      "inner_selected_DCG": 0.4171372558891621,
+      "inner_fixed_DCG": 0.3998754760024033,
+      "outer_selected_DCG": 0.3809930082225533
+    },
+    {
+      "fold": 2,
+      "margin": 0.08,
+      "inner_selected_DCG": 0.419845200756276,
+      "inner_fixed_DCG": 0.40210038822974975,
+      "outer_selected_DCG": 0.3672141643001579
+    },
+    {
+      "fold": 3,
+      "margin": 0.03,
+      "inner_selected_DCG": 0.40405863170206574,
+      "inner_fixed_DCG": 0.38981427460659895,
+      "outer_selected_DCG": 0.44052292245548313
+    },
+    {
+      "fold": 4,
+      "margin": 0,
+      "inner_selected_DCG": 0.4096841232322028,
+      "inner_fixed_DCG": 0.38757663414893473,
+      "outer_selected_DCG": 0.4253850445970604
+    },
+    {
+      "fold": 5,
+      "margin": 0.03,
+      "inner_selected_DCG": 0.41013325997456085,
+      "inner_fixed_DCG": 0.39087456322999936,
+      "outer_selected_DCG": 0.38878325696043875
+    }
+  ],
+  "nested_selected": {
+    "DCG": 0.40057967930713867,
+    "RR": 0.3141213836067503,
+    "S@1": 0.258,
+    "S@10": 0.436,
+    "S@100": 0.624,
+    "S@1000": 0.842
+  },
+  "fixed_description": {
+    "DCG": 0.3940482672435372,
+    "RR": 0.29989598370920806,
+    "S@1": 0.234,
+    "S@10": 0.448,
+    "S@100": 0.654,
+    "S@1000": 0.858
+  },
+  "nested_switches": 140,
+  "paired_vs_fixed_description": {
+    "mean_DCG_difference": 0.006531412063601474,
+    "wins": 47,
+    "losses": 58,
+    "ties": 395,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "bootstrap_95_percentile": [
+      -0.007650981508466097,
+      0.020839265148845706
+    ]
+  }
+}
