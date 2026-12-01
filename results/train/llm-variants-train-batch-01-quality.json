@@ -1,0 +1,21 @@
+{
+  "queries": 500,
+  "rows": 1000,
+  "nonempty": true,
+  "distinct_texts": 1000,
+  "variant_counts": {
+    "llm_keywords": 500,
+    "llm_description": 500
+  },
+  "keyword_one_whitespace_token": 179,
+  "keyword_contains_underscore": 73,
+  "keyword_contains_hyphen": 251,
+  "keyword_over_35_whitespace_words": 8,
+  "description_over_50_whitespace_words": 9,
+  "variants_sha256": "fd56f19ea6033d228ff9ee0136b7fbe293085900d268f886f7178496df2a7986",
+  "archive_sha256": "dca72eaec4029cba707172644fc8216616ef8d3ee6bdec17984027eea9eed14d",
+  "executed_notebook_sha256": "880565ce0ebe16690f03eb6edb27390d754ab3c6f9c2fb3d666096e0c6cc9d51",
+  "code_matches_prepared": true,
+  "notebook_errors": 0,
+  "elapsed_minutes": 40.2
+}

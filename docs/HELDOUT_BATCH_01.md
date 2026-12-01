@@ -4,6 +4,8 @@ Purpose: test the ridge selector already fitted on train qids `0001`–`0500` us
 
 ## 1. Generate LLM rewrites on Kaggle GPU
 
+Completed and validated on 1 December 2026: 1,000 distinct nonempty rewrites for qids 0501–1000, generation time 40.2 minutes, all four code cells executed without notebook errors. Model revision and code match the prepared recipe. The executed notebook, manifest, and quality checks are saved; continue with Step 2.
+
 1. Import `notebooks/16_heldout_llm_variants.ipynb` as a new Kaggle notebook, preferably named `tot-16-heldout-llm-variants`.
 2. Attach the existing private Dataset `jainilpatel12/tot-en-bm25-index`. Select a GPU, enable Internet, then **Save & Run All**.
 3. The first cell should print batch `1`, 500 queries, and qids `0501` through `1000`. The final output should include `variants-llm-train-batch-01-en.jsonl` (1,000 rewrites) and `llm-variants-train-batch-01-manifest.json`.

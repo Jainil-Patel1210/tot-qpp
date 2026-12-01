@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "prompt_version": 1,
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 96
+  },
+  "batch_id": 1,
+  "batch_size": 500,
+  "first_qid": "0501",
+  "last_qid": "1000",
+  "qid_sha256": "f741918543427d38e146b07c402f30cadba7ad62a52667e592bbdb2e6fcf8451",
+  "queries": 500,
+  "rows": 1000,
+  "variant_types": [
+    "llm_keywords",
+    "llm_description"
+  ],
+  "elapsed_minutes": 40.2
+}
