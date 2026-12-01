@@ -1,5 +1,13 @@
 # Error analysis
 
+## Dev oracle attribution and common-miss review
+
+On 1 December 2026, `scripts/audit_dev_headroom.py` audited the three targeted candidates with description preferred whenever it ties for best. Oracle DCG remains **0.389094**: tie handling changes attribution, not the metric. An alternate strictly improves 220 queries; description is tied for best or better on 280. All three candidates have identical DCG on 102. The oracle chooses description 280 times, normalized LLM keywords 131 times, and rule keywords 89 times under this tie rule.
+
+The supervised selector gains 0.012602 DCG over fixed description, with 77 gains, 77 losses, and 346 ties. It captures 12.49% of the observed oracle gap. A paired bootstrap resampling both the gain and the oracle gap together gives a 95% percentile interval of **[-4.85%, 27.22%]** for that fraction (10,000 resamples, seed 42). This includes zero and is conditional on the fixed candidate pool and fitted selector. It is distinct from dividing the gain interval by a fixed denominator. Exact results are saved in `results/variants/dev-headroom-audit.json`.
+
+The script also reproduced 118 description misses and 77 common misses at depth 1,000, and prepared a fixed-seed uniform sample of 25 common misses in ignored `data/analysis/common-misses-dev-review.md`. Original queries and both LLM rewrites accompany rule keywords for manual review. Tags remain pending; target-page mismatch and false-memory explanations require target-page inspection. No batch-01 outcomes were read.
+
 ## Rule-based variants
 
 On the 500-query dev set, the fixed keyword variant improved per-query DCG for 281 queries, harmed 26, and tied 193 compared with the original. It retrieved the relevant page in the top 1,000 for 313 queries versus 144 for the original. The best fixed keywords variant reached DCG 0.2170; an oracle selecting among all four types per query reached 0.2395. Selection has limited headroom until additional variant types, such as LLM rewrites, are added. Inspect the 26 keyword losses before explaining their cause.
