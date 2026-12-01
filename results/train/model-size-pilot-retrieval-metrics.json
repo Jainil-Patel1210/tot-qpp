@@ -1,0 +1,341 @@
+{
+  "retrieval_config": {
+    "variants_sha256": "098797a4b504c5cfec00de592b589c4f5da5a1a56e660403b63fa6dcb846aa26",
+    "generation_config_sha256": "db0fe1139f133cb71b4e94bc0f3674177884172879939417cf43bcce8c4ed1fa",
+    "qrels_sha256": "d8a025748edd44ac943bb3f3dc4571f672ac3150db7fac663523b9cd19f3f1b0",
+    "bm25": {
+      "k1": 0.9,
+      "b": 0.4,
+      "depth": 1000
+    },
+    "index_documents": 6407814
+  },
+  "retrieval_config_sha256": "57db2ea4894d3ffb07c463b972b988107ae51ea55eb6585fec8e6bf4ab85fa71",
+  "qid_sha256": "fa669c0493e80a1b16bb26f83d500b27a588953ec8feb4b335af516c1fa154f6",
+  "qids": [
+    "0004",
+    "0013",
+    "0014",
+    "0016",
+    "0017",
+    "0023",
+    "0024",
+    "0036",
+    "0037",
+    "0041",
+    "0045",
+    "0048",
+    "0050",
+    "0052",
+    "0053",
+    "0058",
+    "0064",
+    "0072",
+    "0080",
+    "0082",
+    "0084",
+    "0099",
+    "0102",
+    "0108",
+    "0111",
+    "0112",
+    "0113",
+    "0115",
+    "0117",
+    "0120",
+    "0126",
+    "0136",
+    "0137",
+    "0141",
+    "0143",
+    "0149",
+    "0151",
+    "0173",
+    "0175",
+    "0177",
+    "0182",
+    "0184",
+    "0186",
+    "0187",
+    "0190",
+    "0194",
+    "0195",
+    "0215",
+    "0217",
+    "0230",
+    "0233",
+    "0236",
+    "0259",
+    "0275",
+    "0280",
+    "0283",
+    "0288",
+    "0296",
+    "0302",
+    "0303",
+    "0309",
+    "0310",
+    "0317",
+    "0322",
+    "0326",
+    "0328",
+    "0332",
+    "0333",
+    "0339",
+    "0344",
+    "0347",
+    "0350",
+    "0358",
+    "0360",
+    "0361",
+    "0367",
+    "0374",
+    "0378",
+    "0380",
+    "0389",
+    "0391",
+    "0396",
+    "0413",
+    "0414",
+    "0415",
+    "0425",
+    "0434",
+    "0445",
+    "0446",
+    "0448",
+    "0455",
+    "0457",
+    "0465",
+    "0471",
+    "0479",
+    "0481",
+    "0484",
+    "0487",
+    "0491",
+    "0497"
+  ],
+  "queries": 100,
+  "rows": 300,
+  "recovered_rows": 0,
+  "fallbacks": [],
+  "metrics": {
+    "qwen3b_fp16_description": {
+      "DCG": 0.39639785745223777,
+      "RR": 0.29862040023243996,
+      "S@1": 0.23,
+      "S@10": 0.44,
+      "S@100": 0.68,
+      "S@1000": 0.89
+    },
+    "qwen3b_int8_description": {
+      "DCG": 0.40919605025435674,
+      "RR": 0.32347296428461675,
+      "S@1": 0.26,
+      "S@10": 0.41,
+      "S@100": 0.66,
+      "S@1000": 0.84
+    },
+    "qwen7b_int8_description": {
+      "DCG": 0.41935868948133065,
+      "RR": 0.32452389478634625,
+      "S@1": 0.26,
+      "S@10": 0.46,
+      "S@100": 0.7,
+      "S@1000": 0.87
+    }
+  },
+  "paired_comparisons": {
+    "primary_7b_int8_vs_3b_int8": {
+      "DCG": {
+        "mean_difference": 0.010162639226973878,
+        "paired_bootstrap_95pct_CI": [
+          -0.055897078473169076,
+          0.0760221229692302
+        ],
+        "better": 42,
+        "worse": 33,
+        "tie": 25
+      },
+      "RR": {
+        "mean_difference": 0.0010509305017295163,
+        "paired_bootstrap_95pct_CI": [
+          -0.07707916753737815,
+          0.08025937690355744
+        ],
+        "better": 42,
+        "worse": 33,
+        "tie": 25
+      },
+      "S@1": {
+        "mean_difference": 0.0,
+        "paired_bootstrap_95pct_CI": [
+          -0.1,
+          0.1
+        ],
+        "better": 12,
+        "worse": 12,
+        "tie": 76
+      },
+      "S@10": {
+        "mean_difference": 0.05,
+        "paired_bootstrap_95pct_CI": [
+          -0.03,
+          0.13
+        ],
+        "better": 11,
+        "worse": 6,
+        "tie": 83
+      },
+      "S@100": {
+        "mean_difference": 0.04,
+        "paired_bootstrap_95pct_CI": [
+          -0.04,
+          0.12
+        ],
+        "better": 10,
+        "worse": 6,
+        "tie": 84
+      },
+      "S@1000": {
+        "mean_difference": 0.03,
+        "paired_bootstrap_95pct_CI": [
+          -0.03,
+          0.09
+        ],
+        "better": 7,
+        "worse": 4,
+        "tie": 89
+      }
+    },
+    "practical_7b_int8_vs_3b_fp16": {
+      "DCG": {
+        "mean_difference": 0.022960832029092822,
+        "paired_bootstrap_95pct_CI": [
+          -0.03757577487841516,
+          0.08225804204413885
+        ],
+        "better": 48,
+        "worse": 33,
+        "tie": 19
+      },
+      "RR": {
+        "mean_difference": 0.025903494553906236,
+        "paired_bootstrap_95pct_CI": [
+          -0.047467493226631574,
+          0.09896032820257253
+        ],
+        "better": 48,
+        "worse": 33,
+        "tie": 19
+      },
+      "S@1": {
+        "mean_difference": 0.03,
+        "paired_bootstrap_95pct_CI": [
+          -0.06,
+          0.12
+        ],
+        "better": 12,
+        "worse": 9,
+        "tie": 79
+      },
+      "S@10": {
+        "mean_difference": 0.02,
+        "paired_bootstrap_95pct_CI": [
+          -0.06,
+          0.1
+        ],
+        "better": 10,
+        "worse": 8,
+        "tie": 82
+      },
+      "S@100": {
+        "mean_difference": 0.02,
+        "paired_bootstrap_95pct_CI": [
+          -0.06,
+          0.1
+        ],
+        "better": 10,
+        "worse": 8,
+        "tie": 82
+      },
+      "S@1000": {
+        "mean_difference": -0.02,
+        "paired_bootstrap_95pct_CI": [
+          -0.09,
+          0.05
+        ],
+        "better": 6,
+        "worse": 8,
+        "tie": 86
+      }
+    },
+    "precision_3b_int8_vs_3b_fp16": {
+      "DCG": {
+        "mean_difference": 0.012798192802118953,
+        "paired_bootstrap_95pct_CI": [
+          -0.038884404092672506,
+          0.06549937003705088
+        ],
+        "better": 38,
+        "worse": 34,
+        "tie": 28
+      },
+      "RR": {
+        "mean_difference": 0.024852564052176725,
+        "paired_bootstrap_95pct_CI": [
+          -0.036907489177771056,
+          0.08807231072271866
+        ],
+        "better": 38,
+        "worse": 34,
+        "tie": 28
+      },
+      "S@1": {
+        "mean_difference": 0.03,
+        "paired_bootstrap_95pct_CI": [
+          -0.05,
+          0.11
+        ],
+        "better": 10,
+        "worse": 7,
+        "tie": 83
+      },
+      "S@10": {
+        "mean_difference": -0.03,
+        "paired_bootstrap_95pct_CI": [
+          -0.1,
+          0.04
+        ],
+        "better": 5,
+        "worse": 8,
+        "tie": 87
+      },
+      "S@100": {
+        "mean_difference": -0.02,
+        "paired_bootstrap_95pct_CI": [
+          -0.1,
+          0.06
+        ],
+        "better": 7,
+        "worse": 9,
+        "tie": 84
+      },
+      "S@1000": {
+        "mean_difference": -0.05,
+        "paired_bootstrap_95pct_CI": [
+          -0.12,
+          0.01
+        ],
+        "better": 3,
+        "worse": 8,
+        "tie": 89
+      }
+    }
+  },
+  "bootstrap": {
+    "seed": 42,
+    "resamples": 10000,
+    "unit": "query"
+  },
+  "interpretation": "Exploratory train pilot; confirm any chosen upgrade on untouched queries"
+}

@@ -45,6 +45,28 @@ Both INT8 runs use the documented [BitsAndBytesConfig loading interface](https:/
 
 ## Evaluation after generation
 
+### Completed pilot retrieval — 2 December 2026
+
+Notebook 20 completed without notebook errors or fallback searches. Validated all 300 rows, source/config hashes, sample membership, unique ranked IDs, rank-to-metric formulas, aggregate metrics and all 18 paired metric comparisons including their 10,000-resample intervals. All 100 FP16 ranks reproduce Notebook 12. Full qrels are not available locally; target IDs are mutually consistent across the retrieved lists for the 95 qids where at least one condition found the target. Full ranked rows are stored locally in ignored `runs/model-size-pilot/`; compact outcomes, metrics and validation/hash record are tracked in `results/train/`.
+
+| Condition | DCG | RR | S@1 | S@10 | S@100 | S@1000 |
+|---|---:|---:|---:|---:|---:|---:|
+| 3B FP16 (existing baseline) | 0.3964 | 0.2986 | 0.23 | 0.44 | 0.68 | 0.89 |
+| 3B INT8 | 0.4092 | 0.3235 | 0.26 | 0.41 | 0.66 | 0.84 |
+| 7B INT8 | 0.4194 | 0.3245 | 0.26 | 0.46 | 0.70 | 0.87 |
+
+| Paired DCG comparison | Mean difference | 95% bootstrap interval | Gains / losses / ties |
+|---|---:|---|---|
+| Primary: 7B INT8 minus 3B INT8 | +0.01016 | [-0.05590, 0.07602] | 42 / 33 / 25 |
+| Practical: 7B INT8 minus 3B FP16 | +0.02296 | [-0.03758, 0.08226] | 48 / 33 / 19 |
+| Precision: 3B INT8 minus 3B FP16 | +0.01280 | [-0.03888, 0.06550] | 38 / 34 / 28 |
+
+The 7B condition has the highest observed mean DCG, but all three DCG-difference intervals include zero. This is an inconclusive 100-query training pilot, not a demonstrated model-size gain or a general equivalence result. The current FP16 baseline found 89 targets in the top 1,000 versus 87 for 7B INT8: 7B recovered 6 baseline misses and lost 8 baseline hits. Their union contains 95 targets, showing complementarity without proving that a deployable fusion/reranker can exploit it. Do not compare this table's training sample directly to the 500-query dev DCG of 0.2882.
+
+Retain the current 3B FP16 pipeline for the frozen evaluation. Prioritize Notebook 17 → frozen Notebook 18 and the already specified fixed RRF comparison. If larger-model work continues, freeze the 7B recipe and evaluate a larger independent training-validation sample with both DCG and success cutoffs before adopting it. Reusing these same 100 labels to choose a new prompt would make its next result exploratory on this sample.
+
+### Predeclared protocol (retained for provenance)
+
 Validate the 300 outputs and run a separate CPU retrieval evaluation under the existing BM25 settings (`k1=0.9`, `b=0.4`, depth 1,000). Primary pilot comparison: 7B INT8 versus 3B INT8. Report 7B INT8 versus 3B FP16 as the practical upgrade comparison, and 3B INT8 versus FP16 as the precision check. Compare paired DCG, RR and S@k, confidence intervals, win/loss/tie counts and output-fidelity observations. These are 100-query pilot results; a promising change needs confirmation on untouched queries. Do not feed these new variants into the old ridge and claim it remains validated.
 
-Local preparation checks passed: Python/cell compilation, prompt equality with Notebook 16, fixed sample membership, and checkpoint recovery with a truncated final line. GPU loading/generation requires the Kaggle execution and has not been tested locally. No GPU runtime or quality result is claimed yet.
+At preparation, local checks passed for Python/cell compilation, prompt equality with Notebook 16, fixed sample membership, and checkpoint recovery with a truncated final line. GPU loading/generation was subsequently verified by the completed Kaggle run described above.

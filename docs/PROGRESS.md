@@ -23,8 +23,8 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 | 16 — Independent LLM rewrites | Generate the same pinned rewrites for untouched train qids 0501–1000 | Completed and validated; 1,000 distinct nonempty rewrites in 40.2 minutes, no notebook errors | Ready for Notebook 17 CPU retrieval; generation alone supplies no new retrieval metrics |
 | 17 — Independent targeted retrieval | Search only rule keywords, normalized LLM keywords, and LLM descriptions on those 500 qids | User reports Kaggle CPU run is active; 16-query outcome and ranked-list checkpoints | Await output: 1,500 rank/score-feature rows and top-1,000 page IDs for an untouched test and fixed fusion analysis |
 | 18 — Frozen-selector test | Apply the previously fitted batch-00 ridge to batch-01 features | Local CPU notebook prepared; depends on Notebook 17 output | Compare with fixed LLM description, paired uncertainty, and oracle without retraining |
-| 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | Completed and validated; 300 outputs on 100 train qids in 29.35 minutes on T4 | All 100 FP16 outputs reproduce the previous baseline; retrieval quality still unknown |
-| 20 — Model-size retrieval | Measure paired BM25 outcomes for the three generation conditions | CPU notebook prepared; attach private index and Notebook 19 output | 298 unique searches yield 300 outcomes, paired uncertainty, and ranked lists; see `docs/MODEL_SIZE_PILOT.md` |
+| 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | Completed and validated; 300 outputs on 100 train qids in 29.35 minutes on T4 | All 100 FP16 outputs reproduce the previous baseline; retrieval evaluated in Notebook 20 |
+| 20 — Model-size retrieval | Measure paired BM25 outcomes for the three generation conditions | Completed and validated; 300 outcomes, no fallbacks, all paired intervals recomputed | 7B INT8 DCG 0.4194 vs 3B FP16 0.3964, gain CI [-0.0376, 0.0823]; S@1000 0.87 vs 0.89. Upgrade not established; see `docs/MODEL_SIZE_PILOT.md` |
 
 ## Current research status
 
@@ -36,6 +36,7 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
 - **Improvement plan:** `docs/IMPROVEMENT_ROADMAP.md` separates candidate coverage, ranking, selection, and compute cost; it prioritizes the frozen held-out test, fixed rank fusion, and a controlled rewrite/model pilot.
+- **Model-size pilot:** On 100 sampled train qids, 7B INT8 had DCG 0.4194 versus 3B INT8 0.4092 and existing 3B FP16 0.3964. Primary same-precision gain +0.0102 has 95% interval [-0.0559, 0.0760]; neither it nor the practical FP16 comparison establishes an upgrade. Retain the existing pipeline for the frozen test; these train-sample metrics are not comparable to the dev table.
 
 ## Next decisions
 

@@ -1,0 +1,20 @@
+{
+  "queries": 100,
+  "rows": 300,
+  "code_matches_prepared": true,
+  "notebook_errors": 0,
+  "rankings_and_metrics_consistent": true,
+  "paired_bootstrap_recomputed": true,
+  "fp16_ranks_matching_notebook12": 100,
+  "target_ids_consistent_where_observed": 95,
+  "baseline_3b_fp16_vs_7b_int8": {
+    "both_hit": 81,
+    "7b_recovers_fp16_miss": 6,
+    "7b_loses_fp16_hit": 8,
+    "neither_hit": 5
+  },
+  "archive_sha256": "1797125e94acda621454b6f3486f63962c7b61d714769b99f509ff6a2175d03b",
+  "ranked_rows_sha256": "0b33f6761c7b5d1b583baece3eaecfd377f76c0314a60076b563fdc3ea9b7b2b",
+  "executed_notebook_sha256": "de2629d2f341028f741796b871873f6a097ece723f6c965a860aed3263bbe119",
+  "limitation": "Full qrels file is not stored locally; ranks checked against known FP16 baseline and consistent target IDs across lists where observed."
+}
