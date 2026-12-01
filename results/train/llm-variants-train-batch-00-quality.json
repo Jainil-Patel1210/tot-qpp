@@ -1,0 +1,15 @@
+{
+  "queries": 500,
+  "rows": 1000,
+  "distinct_texts": 1000,
+  "nonempty": true,
+  "keyword_one_whitespace_token": 136,
+  "keyword_contains_underscore": 47,
+  "keyword_contains_hyphen": 260,
+  "keyword_over_35_whitespace_words": 9,
+  "description_over_50_whitespace_words": 7,
+  "keyword_mean_whitespace_words": 15.116,
+  "description_mean_whitespace_words": 31.488,
+  "keyword_normalized_changes": 367,
+  "keyword_one_whitespace_token_after_normalization": 0
+}
