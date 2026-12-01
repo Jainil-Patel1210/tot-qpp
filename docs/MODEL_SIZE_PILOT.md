@@ -1,0 +1,34 @@
+# Model-size pilot — Notebook 19
+
+Prepared 1 December 2026. This GPU experiment can run alongside Notebook 17's CPU retrieval. It uses no qrels and no held-out batch-01 queries. It does not change the frozen selector test.
+
+## Run on Kaggle
+
+1. Import the latest `notebooks/19_model_size_pilot.ipynb`.
+2. Rename it `tot-19-model-size-pilot`.
+3. Attach only the private Dataset `jainilpatel12/tot-en-bm25-index`, which supplies `queries-train-en.jsonl`. Do not attach Notebook 16 or 17 outputs.
+4. Enable Internet and select GPU T4 (T4 x2 is fine; the notebook uses GPU 0, loading models sequentially).
+5. Choose Save Version → Save & Run All. The first cell should print 100 train queries and 300 descriptions. Downloads/loading appear before generation; generation reports the first item then every ten items per condition.
+6. Download the entire output archive and executed notebook. Required outputs: `variants-model-size-pilot-train-en.jsonl` (300 rows), `model-size-pilot-config.json`, and `model-size-pilot-manifest.json`.
+
+Each completed description is flushed and synced. For an interrupted run, attach the previous version's complete output as an extra Input and run the unchanged notebook. Source/config hashes and keys are validated before recovery.
+
+## Comparison fixed before generation
+
+Uniform random sample of 100 train qids from 0001–0500, Python seed 42, sorted by numeric qid. Expected qid hash: `fa669c0493e80a1b16bb26f83d500b27a588953ec8feb4b335af516c1fa154f6`. This sample is for exploratory model comparison; it is not an independent evaluation of the selector trained on these qids.
+
+| Condition | Model revision | Purpose |
+|---|---|---|
+| Qwen2.5-3B-Instruct FP16 | `aa8e72537993ba99e69dfaafa59ed015b17504d1` | Match the existing baseline recipe |
+| Qwen2.5-3B-Instruct INT8 | Same 3B revision | Measure precision sensitivity |
+| Qwen2.5-7B-Instruct INT8 | `a09a35458c702b33eeacc393d103063234e8bc28` | Compare model size under the same loading precision |
+
+All three use the existing description prompt, the same system prompt, greedy decoding and a 96-token output cap. No keyword prompt change, trimming, or additional sampling is introduced. Token-cap and word-limit observations are recorded, not repaired selectively. Model size here also bundles architectural/training differences; it is not a causal parameter-count-only experiment.
+
+Both INT8 runs use the documented [BitsAndBytesConfig loading interface](https://huggingface.co/docs/transformers/quantization/bitsandbytes); the [official 7B metadata](https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct) supplied its revision. INT8 reduces memory requirements and may alter outputs, which is why the 3B precision control is included. No claim of identical FP16/INT8 quality is assumed.
+
+## Evaluation after generation
+
+Validate the 300 outputs and run a separate CPU retrieval evaluation under the existing BM25 settings (`k1=0.9`, `b=0.4`, depth 1,000). Primary pilot comparison: 7B INT8 versus 3B INT8. Report 7B INT8 versus 3B FP16 as the practical upgrade comparison, and 3B INT8 versus FP16 as the precision check. Compare paired DCG, RR and S@k, confidence intervals, win/loss/tie counts and output-fidelity observations. These are 100-query pilot results; a promising change needs confirmation on untouched queries. Do not feed these new variants into the old ridge and claim it remains validated.
+
+Local preparation checks passed: Python/cell compilation, prompt equality with Notebook 16, fixed sample membership, and checkpoint recovery with a truncated final line. GPU loading/generation requires the Kaggle execution and has not been tested locally. No GPU runtime or quality result is claimed yet.

@@ -23,6 +23,7 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 16 — Independent LLM rewrites | Generate the same pinned rewrites for untouched train qids 0501–1000 | Completed and validated; 1,000 distinct nonempty rewrites in 40.2 minutes, no notebook errors | Ready for Notebook 17 CPU retrieval; generation alone supplies no new retrieval metrics |
 | 17 — Independent targeted retrieval | Search only rule keywords, normalized LLM keywords, and LLM descriptions on those 500 qids | User reports Kaggle CPU run is active; 16-query outcome and ranked-list checkpoints | Await output: 1,500 rank/score-feature rows and top-1,000 page IDs for an untouched test and fixed fusion analysis |
 | 18 — Frozen-selector test | Apply the previously fitted batch-00 ridge to batch-01 features | Local CPU notebook prepared; depends on Notebook 17 output | Compare with fixed LLM description, paired uncertainty, and oracle without retraining |
+| 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | GPU notebook prepared; independent of running Notebook 17; 100 train qids from 0001–0500 | Generates 300 descriptions for later paired CPU retrieval; no quality result yet; see `docs/MODEL_SIZE_PILOT.md` |
 
 ## Current research status
 
