@@ -10,7 +10,9 @@ Notebook 07 tested six label-free index-statistics predictors on the four rule v
 
 ## LLM generation quality before retrieval
 
-Notebook 05 produced complete, nonempty outputs, but 148 of 500 keyword rewrites contain no whitespace. Many are joined with hyphens or underscores, which may change Lucene analysis and ranking. Four repeat a word at least five times; qid 4161 repeats “Marseille” until the generation limit. These are format and repetition observations, not retrieval outcomes or a judged hallucination rate. Notebook 09 compares the raw keyword strings with a label-free normalized copy and leaves descriptions intact. Its retrieval results are pending.
+Notebook 05 produced complete, nonempty outputs, but 148 of 500 keyword rewrites contain no whitespace. Many are joined with hyphens or underscores, which may change Lucene analysis and ranking. Four repeat a word at least five times; qid 4161 repeats “Marseille” until the generation limit. These are format and repetition observations, not a judged hallucination rate. Notebook 09 compared the raw keyword strings with a label-free normalized copy and left descriptions intact.
+
+Notebook 09 confirmed a retrieval failure associated with this formatting: 31 raw keyword queries returned zero pages. All 500 normalized keyword queries returned 1,000 pages, and 20 of those 31 failures recovered the relevant page within the top 1,000. Normalization improved 68 queries and harmed 36 by DCG. Descriptions beat the rule-keyword baseline on 254 queries and lost on 121, so the aggregate gain is broad but not universal. Three-candidate oracle DCG 0.3891 versus fixed description 0.2882 shows substantial remaining room for selection; the oracle uses qrels and is only a ceiling.
 
 ## Supervised rule selector pilot
 

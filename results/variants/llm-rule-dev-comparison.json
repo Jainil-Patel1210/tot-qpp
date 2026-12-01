@@ -1,0 +1,150 @@
+{
+  "queries": 500,
+  "tie_order": [
+    "original",
+    "clean",
+    "keywords",
+    "salient_sentences",
+    "llm_keywords_raw",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "fixed": {
+    "original": {
+      "DCG": 0.07279502466432528,
+      "RR": 0.03706237544868347,
+      "S@1": 0.026,
+      "S@10": 0.064,
+      "S@100": 0.134,
+      "S@1000": 0.288
+    },
+    "clean": {
+      "DCG": 0.12852402750883293,
+      "RR": 0.07554521576675312,
+      "S@1": 0.056,
+      "S@10": 0.108,
+      "S@100": 0.228,
+      "S@1000": 0.438
+    },
+    "keywords": {
+      "DCG": 0.21697739971226068,
+      "RR": 0.14002593221402623,
+      "S@1": 0.098,
+      "S@10": 0.22,
+      "S@100": 0.416,
+      "S@1000": 0.626
+    },
+    "salient_sentences": {
+      "DCG": 0.08221443127865913,
+      "RR": 0.03680757750852841,
+      "S@1": 0.024,
+      "S@10": 0.054,
+      "S@100": 0.17,
+      "S@1000": 0.354
+    },
+    "llm_keywords_raw": {
+      "DCG": 0.25606492031132216,
+      "RR": 0.17873153928414012,
+      "S@1": 0.13,
+      "S@10": 0.268,
+      "S@100": 0.462,
+      "S@1000": 0.646
+    },
+    "llm_keywords_normalized": {
+      "DCG": 0.27531560318537346,
+      "RR": 0.19180872901160623,
+      "S@1": 0.142,
+      "S@10": 0.286,
+      "S@100": 0.486,
+      "S@1000": 0.704
+    },
+    "llm_description": {
+      "DCG": 0.2882226958859853,
+      "RR": 0.19257254054657197,
+      "S@1": 0.136,
+      "S@10": 0.308,
+      "S@100": 0.556,
+      "S@1000": 0.764
+    }
+  },
+  "retrieved_fewer_than_1000": {
+    "llm_keywords_raw": 31,
+    "llm_keywords_normalized": 0,
+    "llm_description": 0
+  },
+  "llm_only_oracle": {
+    "DCG": 0.359515630652643,
+    "RR": 0.2638284385877205,
+    "S@1": 0.198,
+    "S@10": 0.406,
+    "S@100": 0.63,
+    "S@1000": 0.824
+  },
+  "targeted_candidates": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "targeted_oracle": {
+    "DCG": 0.38909436907877987,
+    "RR": 0.2931909502337766,
+    "S@1": 0.224,
+    "S@10": 0.434,
+    "S@100": 0.672,
+    "S@1000": 0.846
+  },
+  "targeted_oracle_chosen_types": {
+    "llm_keywords_normalized": 154,
+    "keywords": 198,
+    "llm_description": 148
+  },
+  "combined_oracle": {
+    "DCG": 0.39636176855798,
+    "RR": 0.2996112740029306,
+    "S@1": 0.23,
+    "S@10": 0.444,
+    "S@100": 0.694,
+    "S@1000": 0.852
+  },
+  "combined_oracle_chosen_types": {
+    "llm_keywords_raw": 116,
+    "keywords": 85,
+    "original": 90,
+    "llm_description": 137,
+    "llm_keywords_normalized": 31,
+    "clean": 31,
+    "salient_sentences": 10
+  },
+  "paired_comparisons": {
+    "llm_description_vs_rule_keywords": {
+      "mean_DCG_difference": 0.07124529617372467,
+      "better_queries": 254,
+      "worse_queries": 121,
+      "tied_queries": 125,
+      "paired_bootstrap_95pct_CI": [
+        0.04733434810672793,
+        0.09518505504270804
+      ]
+    },
+    "normalized_vs_raw_llm_keywords": {
+      "mean_DCG_difference": 0.01925068287405125,
+      "better_queries": 68,
+      "worse_queries": 36,
+      "tied_queries": 396,
+      "paired_bootstrap_95pct_CI": [
+        0.010594820347365183,
+        0.029181636929379026
+      ]
+    },
+    "llm_description_vs_normalized_keywords": {
+      "mean_DCG_difference": 0.012907092700611918,
+      "better_queries": 197,
+      "worse_queries": 165,
+      "tied_queries": 138,
+      "paired_bootstrap_95pct_CI": [
+        -0.010251387530947006,
+        0.03653675755353802
+      ]
+    }
+  }
+}

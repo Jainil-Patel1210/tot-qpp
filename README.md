@@ -54,6 +54,7 @@ that later notebooks attach.
 | 8 | `08_train_rule_retrieval.ipynb` | Kaggle CPU | first 500 train-query retrieval labels and score features for supervised selection |
 | 9 | `09_llm_variant_eval.ipynb` | Kaggle CPU | compare raw and normalized LLM keywords with LLM descriptions |
 | 10 | `10_supervised_rule_selector.ipynb` | Local CPU | pilot selector trained on 500 train queries, evaluated on dev |
+| 11 | `11_llm_variants_train_batch.ipynb` | Kaggle GPU | same two LLM rewrites for train qids 0001–0500, aligned with Notebook 08 |
 | … | | | |
 
 ## Results (dev, 500 queries)
@@ -69,6 +70,10 @@ that later notebooks attach.
 | Score-only QPP: top-100 score spread / mean | 0.1924 | 0.1230 | 0.198 | 0.372 |
 | Pre-retrieval QPP: average SCQ | 0.2169 | 0.1400 | 0.220 | 0.414 |
 | Supervised score-and-type pilot | 0.1987 | 0.1268 | 0.206 | 0.376 |
+| LLM keywords (raw) | 0.2561 | 0.1787 | 0.268 | 0.462 |
+| LLM keywords (normalized) | 0.2753 | 0.1918 | 0.286 | 0.486 |
+| LLM description | **0.2882** | 0.1926 | **0.308** | **0.556** |
+| Targeted three-variant oracle (rule keywords + two LLM variants) | 0.3891 | 0.2932 | 0.434 | 0.672 |
 
 ## Full project record
 

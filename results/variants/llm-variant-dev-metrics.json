@@ -1,0 +1,51 @@
+{
+  "queries": 500,
+  "candidate_order": [
+    "llm_keywords_raw",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "bm25": {
+    "k1": 0.9,
+    "b": 0.4,
+    "depth": 1000
+  },
+  "index_documents": 6407814,
+  "normalization": "split underscores and dashes; deduplicate lexical tokens; cap at 35",
+  "normalization_uses_qrels": false,
+  "fallbacks": [],
+  "metrics": {
+    "llm_keywords_raw": {
+      "DCG": 0.25606492031132216,
+      "RR": 0.17873153928414012,
+      "S@1": 0.13,
+      "S@10": 0.268,
+      "S@100": 0.462,
+      "S@1000": 0.646
+    },
+    "llm_keywords_normalized": {
+      "DCG": 0.27531560318537346,
+      "RR": 0.19180872901160623,
+      "S@1": 0.142,
+      "S@10": 0.286,
+      "S@100": 0.486,
+      "S@1000": 0.704
+    },
+    "llm_description": {
+      "DCG": 0.2882226958859853,
+      "RR": 0.19257254054657197,
+      "S@1": 0.136,
+      "S@10": 0.308,
+      "S@100": 0.556,
+      "S@1000": 0.764
+    },
+    "llm_oracle": {
+      "DCG": 0.359515630652643,
+      "RR": 0.2638284385877205,
+      "S@1": 0.198,
+      "S@10": 0.406,
+      "S@100": 0.63,
+      "S@1000": 0.824
+    }
+  }
+}
