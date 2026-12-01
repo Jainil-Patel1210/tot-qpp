@@ -37,6 +37,10 @@ Of the 157 normalized-LLM-keyword choices, 58 gained DCG, 51 lost, and 48 tied v
 
 These ranks identify decisions to inspect, but do not establish whether query wording, score calibration, or retrieval noise caused them.
 
+## Nested validation of model choice
+
+Notebook 15 nested the model-choice step inside five train-query holdout folds. The full procedure reached DCG 0.398961 on those 500 held-out predictions versus fixed LLM description 0.394048, a difference of 0.004913. It improved 85 queries, harmed 91, and tied 324. Its paired 95% bootstrap interval for mean DCG difference was [-0.0136, 0.0235]. Ridge won the inner comparison in two outer folds and forest in three. S@100 fell from 0.654 to 0.618, so the same cutoff tradeoff appeared on train holdouts. These folds reuse the current train batch; independent new queries are needed to confirm a generalization gain.
+
 ## BM25 versus RM3
 
 The first dev run (500 queries) gave DCG 0.0728 for BM25 and 0.0338 for RM3 with 10 terms, 10 feedback documents, and original-query weight 0.5. Exact metrics and per-query files are in `results/baselines/`; TREC run files are saved locally and excluded from Git.

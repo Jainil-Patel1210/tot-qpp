@@ -58,6 +58,7 @@ that later notebooks attach.
 | 12 | `12_train_llm_retrieval.ipynb` | Kaggle CPU | retrieve normalized LLM keywords and descriptions; checkpoint every 16 queries |
 | 13 | `13_targeted_score_qpp.ipynb` | Local CPU | exploratory score-only QPP on rule keywords and the two LLM candidates |
 | 14 | `14_targeted_supervised_selector.ipynb` | Local CPU | train-only model choice among three targeted candidates; completed after Notebook 12 |
+| 15 | `15_nested_cv_validation.ipynb` | Local CPU | five outer and four inner query-group folds validate the full selection procedure on train only |
 | … | | | |
 
 ## Results (dev, 500 queries)
@@ -91,6 +92,7 @@ For the current status, start with `docs/PROGRESS.md`; the PDF is an earlier pro
 The first 500-query **train** batch is separate from the dev table above. On that batch, fixed keywords reached DCG 0.2890 and the four-variant oracle 0.3208; labels and score features are in `results/train/` for supervised modeling.
 On the same train qids, normalized LLM keywords reached DCG 0.3482 and LLM descriptions 0.3940. Five-fold grouped train CV selected ridge for the three-candidate selector. Its dev gain over fixed LLM description is 0.0126 DCG; a paired bootstrap 95% interval is [-0.0044, 0.0301]. See `docs/PROGRESS.md` for the cutoff tradeoffs and next decisions.
 The fitted ridge coefficients, intercept, feature order, and scaling parameters are saved as JSON in `results/models/targeted-ridge-weights.json`. The local Notebook 14 script regenerates this file from the saved train rows.
+Nested cross-validation on the same 500 train qids reached DCG 0.3990 versus fixed LLM description 0.3940; its paired 95% bootstrap interval for the difference is [-0.0136, 0.0235]. This is further evidence that the selector's small gain is uncertain, not an independent external test.
 
 ## Repository layout
 

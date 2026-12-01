@@ -1,0 +1,226 @@
+{
+  "protocol": "five outer GroupKFold folds; four inner GroupKFold folds on each outer training split",
+  "selection_rule": "inner mean DCG; fixed description wins ties",
+  "candidate_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "train_qids": 500,
+  "qid_sha256": "a2f100e62e0da20025a26ddf23b40914ada15dacde3e48ab300c26b95515e9d0",
+  "rule_outcomes_sha256": "fab9ccb91f3aee10a8583494312067eb3ec26e65c7b5619c1d0b9c51823b98a5",
+  "llm_outcomes_sha256": "08c45a2149f068f9768f77a008eb462fb18e15ab23a8a464df118b29c7e09712",
+  "feature_count": 17,
+  "folds": [
+    {
+      "fold": 1,
+      "fit_qids": 400,
+      "heldout_qids": 100,
+      "inner_fixed_description_DCG": 0.3998754760024033,
+      "inner_model_DCG": {
+        "ridge_10": 0.40823420835192387,
+        "forest_5": 0.3913399091128335,
+        "hist_gbdt_15": 0.40207814213425036
+      },
+      "selected_strategy": "ridge_10",
+      "heldout_selected_metrics": {
+        "DCG": 0.3797809664867308,
+        "RR": 0.29314954875886645,
+        "S@1": 0.25,
+        "S@10": 0.41,
+        "S@100": 0.59,
+        "S@1000": 0.84
+      },
+      "heldout_fixed_description_metrics": {
+        "DCG": 0.3707394322080727,
+        "RR": 0.273132585104583,
+        "S@1": 0.21,
+        "S@10": 0.42,
+        "S@100": 0.63,
+        "S@1000": 0.86
+      },
+      "heldout_chosen_types": {
+        "keywords": 9,
+        "llm_description": 66,
+        "llm_keywords_normalized": 25
+      }
+    },
+    {
+      "fold": 2,
+      "fit_qids": 400,
+      "heldout_qids": 100,
+      "inner_fixed_description_DCG": 0.40210038822974975,
+      "inner_model_DCG": {
+        "ridge_10": 0.40480807174907774,
+        "forest_5": 0.42268809945578484,
+        "hist_gbdt_15": 0.40300616078823437
+      },
+      "selected_strategy": "forest_5",
+      "heldout_selected_metrics": {
+        "DCG": 0.38573915195428554,
+        "RR": 0.2932573543391243,
+        "S@1": 0.22,
+        "S@10": 0.43,
+        "S@100": 0.62,
+        "S@1000": 0.85
+      },
+      "heldout_fixed_description_metrics": {
+        "DCG": 0.3618397832986872,
+        "RR": 0.2631220386170783,
+        "S@1": 0.18,
+        "S@10": 0.43,
+        "S@100": 0.61,
+        "S@1000": 0.84
+      },
+      "heldout_chosen_types": {
+        "keywords": 13,
+        "llm_keywords_normalized": 34,
+        "llm_description": 53
+      }
+    },
+    {
+      "fold": 3,
+      "fit_qids": 400,
+      "heldout_qids": 100,
+      "inner_fixed_description_DCG": 0.38981427460659895,
+      "inner_model_DCG": {
+        "ridge_10": 0.39504676630460106,
+        "forest_5": 0.3978570802298773,
+        "hist_gbdt_15": 0.3874804983287736
+      },
+      "selected_strategy": "forest_5",
+      "heldout_selected_metrics": {
+        "DCG": 0.41898529641537385,
+        "RR": 0.3400020491893832,
+        "S@1": 0.28,
+        "S@10": 0.47,
+        "S@100": 0.63,
+        "S@1000": 0.81
+      },
+      "heldout_fixed_description_metrics": {
+        "DCG": 0.41098423779129023,
+        "RR": 0.3239448261203919,
+        "S@1": 0.27,
+        "S@10": 0.46,
+        "S@100": 0.66,
+        "S@1000": 0.83
+      },
+      "heldout_chosen_types": {
+        "llm_description": 43,
+        "llm_keywords_normalized": 39,
+        "keywords": 18
+      }
+    },
+    {
+      "fold": 4,
+      "fit_qids": 400,
+      "heldout_qids": 100,
+      "inner_fixed_description_DCG": 0.38757663414893473,
+      "inner_model_DCG": {
+        "ridge_10": 0.4096841232322028,
+        "forest_5": 0.41045366789887994,
+        "hist_gbdt_15": 0.4005428484459629
+      },
+      "selected_strategy": "forest_5",
+      "heldout_selected_metrics": {
+        "DCG": 0.41805801780336543,
+        "RR": 0.3383683413289942,
+        "S@1": 0.29,
+        "S@10": 0.46,
+        "S@100": 0.6,
+        "S@1000": 0.84
+      },
+      "heldout_fixed_description_metrics": {
+        "DCG": 0.41993479962194724,
+        "RR": 0.33910023629436703,
+        "S@1": 0.29,
+        "S@10": 0.46,
+        "S@100": 0.66,
+        "S@1000": 0.83
+      },
+      "heldout_chosen_types": {
+        "llm_description": 47,
+        "llm_keywords_normalized": 30,
+        "keywords": 23
+      }
+    },
+    {
+      "fold": 5,
+      "fit_qids": 400,
+      "heldout_qids": 100,
+      "inner_fixed_description_DCG": 0.39087456322999936,
+      "inner_model_DCG": {
+        "ridge_10": 0.40906360965372196,
+        "forest_5": 0.4025397274245628,
+        "hist_gbdt_15": 0.38568771040615696
+      },
+      "selected_strategy": "ridge_10",
+      "heldout_selected_metrics": {
+        "DCG": 0.3922429775548189,
+        "RR": 0.2940703195645639,
+        "S@1": 0.21,
+        "S@10": 0.44,
+        "S@100": 0.65,
+        "S@1000": 0.88
+      },
+      "heldout_fixed_description_metrics": {
+        "DCG": 0.4067430832976886,
+        "RR": 0.30018023240962016,
+        "S@1": 0.22,
+        "S@10": 0.47,
+        "S@100": 0.71,
+        "S@1000": 0.93
+      },
+      "heldout_chosen_types": {
+        "llm_description": 54,
+        "llm_keywords_normalized": 31,
+        "keywords": 15
+      }
+    }
+  ],
+  "nested_selected": {
+    "DCG": 0.39896128204291487,
+    "RR": 0.3117695226361864,
+    "S@1": 0.25,
+    "S@10": 0.442,
+    "S@100": 0.618,
+    "S@1000": 0.844
+  },
+  "fixed_description": {
+    "DCG": 0.3940482672435372,
+    "RR": 0.29989598370920806,
+    "S@1": 0.234,
+    "S@10": 0.448,
+    "S@100": 0.654,
+    "S@1000": 0.858
+  },
+  "three_variant_oracle": {
+    "DCG": 0.5063698836443625,
+    "RR": 0.41755927026648504,
+    "S@1": 0.344,
+    "S@10": 0.57,
+    "S@100": 0.758,
+    "S@1000": 0.928
+  },
+  "selected_strategy_counts": {
+    "ridge_10": 2,
+    "forest_5": 3
+  },
+  "chosen_type_counts": {
+    "keywords": 78,
+    "llm_description": 263,
+    "llm_keywords_normalized": 159
+  },
+  "paired_vs_fixed_description": {
+    "mean_DCG_difference": 0.004913014799377682,
+    "wins": 85,
+    "losses": 91,
+    "ties": 324,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "bootstrap_95_percentile": [
+      -0.01362064097781463,
+      0.023462554381579754
+    ]
+  }
+}
