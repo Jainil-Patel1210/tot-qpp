@@ -16,6 +16,7 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 09 — LLM variant evaluation | Measure whether LLM rewrites help retrieval and whether keyword normalization helps | Completed on Kaggle CPU; 1,500 rows and executed notebook saved; retrieval cell took 9h50m | LLM description DCG 0.2882; normalized keywords 0.2753; raw keywords 0.2561; all exceed rule keywords 0.2170 |
 | 10 — Supervised rule selector pilot | Test whether a model trained on 500 train qids can choose among four rule variants | Completed locally; five-fold train-qid CV chose ridge over forest; code and dev selections saved | Dev DCG 0.1987, below fixed keywords 0.2170; revisit after LLM retrieval creates new candidates |
 | 11 — LLM train variants | Generate the same LLM candidates for the 500 train qids already retrieved in Notebook 08 | Kaggle GPU notebook prepared; not run | Attach index, run on GPU, then retrieve normalized keywords and descriptions on train |
+| 12 — LLM train retrieval | Obtain labels and score features for the targeted supervised selector | Kaggle CPU notebook prepared; depends on Notebook 11 output | Attach index and Notebook 11 output; retrieve 1,000 train variants and save compact outcomes |
 
 ## Current research status
 
