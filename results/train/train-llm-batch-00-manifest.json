@@ -1,0 +1,47 @@
+{
+  "batch_id": 0,
+  "batch_size": 500,
+  "first_qid": "0001",
+  "last_qid": "0500",
+  "qid_sha256": "a2f100e62e0da20025a26ddf23b40914ada15dacde3e48ab300c26b95515e9d0",
+  "source_sha256": "20805f0c65a2daf67f72bbe69584423679073c3ece548a56bd03ba8ef59071d2",
+  "recovered_rows": 0,
+  "candidate_order": [
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "bm25": {
+    "k1": 0.9,
+    "b": 0.4,
+    "depth": 1000
+  },
+  "index_documents": 6407814,
+  "normalization": "same as Notebook 09: split underscores/dashes, deduplicate, cap 35",
+  "fallbacks": [],
+  "metrics": {
+    "llm_keywords_normalized": {
+      "DCG": 0.3481511752968993,
+      "RR": 0.2575317509490464,
+      "S@1": 0.19,
+      "S@10": 0.38,
+      "S@100": 0.592,
+      "S@1000": 0.794
+    },
+    "llm_description": {
+      "DCG": 0.3940482672435372,
+      "RR": 0.29989598370920806,
+      "S@1": 0.234,
+      "S@10": 0.448,
+      "S@100": 0.654,
+      "S@1000": 0.858
+    },
+    "llm_oracle": {
+      "DCG": 0.4647952651050245,
+      "RR": 0.37342375053979493,
+      "S@1": 0.302,
+      "S@10": 0.518,
+      "S@100": 0.724,
+      "S@1000": 0.906
+    }
+  }
+}

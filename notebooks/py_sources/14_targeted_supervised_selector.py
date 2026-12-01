@@ -183,6 +183,23 @@ summary = {
     'dev_learned_chosen_types': dict(Counter(learned_choices.values())),
     'dev_selected_chosen_types': dict(Counter(chosen.values())),
 }
+paired_dcg = np.asarray([
+    dev_outcomes[(qid, chosen[qid])]['DCG'] -
+    dev_outcomes[(qid, 'llm_description')]['DCG']
+    for qid in dev_qids
+])
+bootstrap_means = np.random.default_rng(42).choice(
+    paired_dcg, size=(10000, len(dev_qids)), replace=True).mean(axis=1)
+summary['dev_paired_vs_fixed_description'] = {
+    'mean_DCG_difference': float(paired_dcg.mean()),
+    'wins': int((paired_dcg > 0).sum()),
+    'losses': int((paired_dcg < 0).sum()),
+    'ties': int((paired_dcg == 0).sum()),
+    'bootstrap_resamples': 10000,
+    'bootstrap_seed': 42,
+    'bootstrap_95_percentile': np.quantile(
+        bootstrap_means, [0.025, 0.975]).tolist(),
+}
 (DEV / 'targeted-supervised-dev-metrics.json').write_text(json.dumps(summary, indent=2))
 with (DEV / 'targeted-supervised-dev-selections.jsonl').open('w') as f:
     for qid in dev_qids:

@@ -1,0 +1,122 @@
+{
+  "train_qids": 500,
+  "dev_qids": 500,
+  "candidate_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "features": [
+    "variant_type_onehot",
+    "five_score_features",
+    "word_count",
+    "distinct_word_count",
+    "seven_within_query_centered_features"
+  ],
+  "model_selection": "five-fold GroupKFold by train qid, mean DCG",
+  "train_fixed_description": {
+    "DCG": 0.3940482672435372,
+    "RR": 0.29989598370920806,
+    "S@1": 0.234,
+    "S@10": 0.448,
+    "S@100": 0.654,
+    "S@1000": 0.858
+  },
+  "train_cv": {
+    "ridge_10": {
+      "DCG": 0.4065096771532659,
+      "RR": 0.3222855893546091,
+      "S@1": 0.266,
+      "S@10": 0.442,
+      "S@100": 0.618,
+      "S@1000": 0.836,
+      "chosen_types": {
+        "llm_description": 295,
+        "keywords": 53,
+        "llm_keywords_normalized": 152
+      }
+    },
+    "forest_5": {
+      "DCG": 0.40396026747706504,
+      "RR": 0.31748771048197993,
+      "S@1": 0.256,
+      "S@10": 0.45,
+      "S@100": 0.62,
+      "S@1000": 0.844,
+      "chosen_types": {
+        "llm_description": 234,
+        "keywords": 87,
+        "llm_keywords_normalized": 179
+      }
+    },
+    "hist_gbdt_15": {
+      "DCG": 0.3950551358155561,
+      "RR": 0.30968164452115615,
+      "S@1": 0.254,
+      "S@10": 0.432,
+      "S@100": 0.614,
+      "S@1000": 0.828,
+      "chosen_types": {
+        "llm_description": 233,
+        "keywords": 102,
+        "llm_keywords_normalized": 165
+      }
+    }
+  },
+  "best_learned_model": "ridge_10",
+  "selected_strategy": "ridge_10",
+  "dev_fixed_description": {
+    "DCG": 0.2882226958859853,
+    "RR": 0.19257254054657197,
+    "S@1": 0.136,
+    "S@10": 0.308,
+    "S@100": 0.556,
+    "S@1000": 0.764
+  },
+  "dev_best_learned": {
+    "DCG": 0.30082445445519873,
+    "RR": 0.21473252981095334,
+    "S@1": 0.164,
+    "S@10": 0.308,
+    "S@100": 0.536,
+    "S@1000": 0.74
+  },
+  "dev_selected": {
+    "DCG": 0.30082445445519873,
+    "RR": 0.21473252981095334,
+    "S@1": 0.164,
+    "S@10": 0.308,
+    "S@100": 0.536,
+    "S@1000": 0.74
+  },
+  "dev_oracle": {
+    "DCG": 0.38909436907877987,
+    "RR": 0.2931909502337766,
+    "S@1": 0.224,
+    "S@10": 0.434,
+    "S@100": 0.672,
+    "S@1000": 0.846
+  },
+  "dev_learned_chosen_types": {
+    "llm_description": 281,
+    "llm_keywords_normalized": 157,
+    "keywords": 62
+  },
+  "dev_selected_chosen_types": {
+    "llm_description": 281,
+    "llm_keywords_normalized": 157,
+    "keywords": 62
+  },
+  "dev_paired_vs_fixed_description": {
+    "mean_DCG_difference": 0.012601758569213419,
+    "wins": 77,
+    "losses": 77,
+    "ties": 346,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "bootstrap_95_percentile": [
+      -0.0044150687136522496,
+      0.03008925731054302
+    ]
+  }
+}

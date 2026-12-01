@@ -57,7 +57,7 @@ that later notebooks attach.
 | 11 | `11_llm_variants_train_batch.ipynb` | Kaggle GPU | same two LLM rewrites for train qids 0001–0500, aligned with Notebook 08 |
 | 12 | `12_train_llm_retrieval.ipynb` | Kaggle CPU | retrieve normalized LLM keywords and descriptions; checkpoint every 16 queries |
 | 13 | `13_targeted_score_qpp.ipynb` | Local CPU | exploratory score-only QPP on rule keywords and the two LLM candidates |
-| 14 | `14_targeted_supervised_selector.ipynb` | Local CPU | train-only model choice among three targeted candidates; run after Notebook 12 |
+| 14 | `14_targeted_supervised_selector.ipynb` | Local CPU | train-only model choice among three targeted candidates; completed after Notebook 12 |
 | … | | | |
 
 ## Results (dev, 500 queries)
@@ -78,6 +78,7 @@ that later notebooks attach.
 | LLM description | **0.2882** | 0.1926 | **0.308** | **0.556** |
 | Targeted three-variant oracle (rule keywords + two LLM variants) | 0.3891 | 0.2932 | 0.434 | 0.672 |
 | Targeted score-only QPP: mean-normalized score spread | 0.2849 | 0.1994 | 0.304 | 0.514 |
+| Targeted supervised selector: ridge chosen by train CV | 0.3008 | 0.2147 | 0.308 | 0.536 |
 
 ## Full project record
 
@@ -88,6 +89,7 @@ For the current status, start with `docs/PROGRESS.md`; the PDF is an earlier pro
 `docs/qpp_methods.md` defines the current QPP predictors and evaluation protocol.
 
 The first 500-query **train** batch is separate from the dev table above. On that batch, fixed keywords reached DCG 0.2890 and the four-variant oracle 0.3208; labels and score features are in `results/train/` for supervised modeling.
+On the same train qids, normalized LLM keywords reached DCG 0.3482 and LLM descriptions 0.3940. Five-fold grouped train CV selected ridge for the three-candidate selector. Its dev gain over fixed LLM description is 0.0126 DCG; a paired bootstrap 95% interval is [-0.0044, 0.0301]. See `docs/PROGRESS.md` for the cutoff tradeoffs and next decisions.
 
 ## Repository layout
 

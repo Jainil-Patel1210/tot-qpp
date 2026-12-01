@@ -16,17 +16,23 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 09 — LLM variant evaluation | Measure whether LLM rewrites help retrieval and whether keyword normalization helps | Completed on Kaggle CPU; 1,500 rows and executed notebook saved; retrieval cell took 9h50m | LLM description DCG 0.2882; normalized keywords 0.2753; raw keywords 0.2561; all exceed rule keywords 0.2170 |
 | 10 — Supervised rule selector pilot | Test whether a model trained on 500 train qids can choose among four rule variants | Completed locally; five-fold train-qid CV chose ridge over forest; code and dev selections saved | Dev DCG 0.1987, below fixed keywords 0.2170; revisit after LLM retrieval creates new candidates |
 | 11 — LLM train variants | Generate the same LLM candidates for the 500 train qids already retrieved in Notebook 08 | Completed on Kaggle GPU; manifest and 1,000 rewrites saved | 40.67-minute generation; model revision and qid hash match dev recipe and Notebook 08 train batch |
-| 12 — LLM train retrieval | Obtain labels and score features for the targeted supervised selector | First Kaggle CPU version canceled after 3h06m; no search checkpoint was written; checkpointed version prepared | Rerun updated notebook with index and Notebook 11 output; completed 16-query chunks are saved for future recovery |
+| 12 — LLM train retrieval | Obtain labels and score features for the targeted supervised selector | Completed checkpointed Kaggle CPU run in 3h09m; executed notebook and all 1,000 rows validated | Train DCG: normalized LLM keywords 0.3482, LLM description 0.3940, two-variant oracle 0.4648; no fallback searches |
 | 13 — Targeted score-only QPP | Recheck five predetermined score predictors on rule keywords and the two LLM candidates | Completed locally using saved dev scores; all methods reported | Best DCG 0.2849, below fixed LLM description 0.2882 |
-| 14 — Targeted supervised selector | Choose among rule keywords and two LLM variants using train-only labels | Local script and notebook prepared; waiting for Notebook 12 train labels | Five-fold grouped train CV chooses fixed description or a predefined model; then evaluate dev once |
+| 14 — Targeted supervised selector | Choose among rule keywords and two LLM variants using train-only labels | Completed locally on 500 train and 500 dev qids | Train CV chose ridge; dev DCG 0.3008 versus fixed LLM description 0.2882; paired 95% bootstrap interval for gain crosses zero |
 
 ## Current research status
 
 - **RQ1 (variants and oracle):** LLM description raises dev DCG to 0.2882 from rule-keyword 0.2170. A targeted oracle over rule keywords, normalized LLM keywords, and LLM descriptions reaches 0.3891, leaving 0.1009 DCG of selection headroom. All seven tested candidates yield oracle DCG 0.3964.
 - **RQ2 (unsupervised QPP):** Rule-only score and index-statistics predictors did not beat fixed rule keywords. On the targeted rule/LLM candidate set, five predetermined score predictors also failed to beat fixed LLM description (best 0.2849 versus 0.2882). This remains a negative result for these methods, not all possible QPP.
-- **RQ3 (supervised selector):** The rule-only pilot reached dev DCG 0.1987, below fixed keywords 0.2170. The new three-candidate LLM/rule set has substantially more oracle headroom. Notebook 14's train-only model-selection code is prepared; CPU retrieval labels from Notebook 12 are the remaining dependency before it can run.
+- **RQ3 (supervised selector):** The rule-only pilot reached dev DCG 0.1987, below fixed keywords 0.2170. The targeted three-candidate selector chose ridge using train-only grouped CV (0.4065 versus fixed description 0.3940), then reached dev DCG 0.3008 versus fixed description 0.2882 and oracle 0.3891. The dev gain is 0.0126 DCG; its paired 95% bootstrap interval is [-0.0044, 0.0301], so the result is promising but uncertain. Dev S@100 and S@1000 declined by 0.020 and 0.024.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
+
+## Next decisions
+
+1. Review the 77 dev gains and 77 losses of the targeted selector, especially cases where it changes a relevant top-100 or top-1000 hit. This will guide any feature or calibration change without treating this dev set as a fresh test.
+2. For a stronger RQ3 claim, obtain more train qids or a separate held-out evaluation. Report the current 500-query dev comparison with its uncertainty and all retrieval-cutoff tradeoffs.
+3. RQ4 (rank fusion and language transfer) remains optional scope. Rank fusion requires complete per-query ranked lists for the LLM variants; Notebook 12's compact relevance ranks alone cannot evaluate it.
 
 ## Recording rule for each next run
 

@@ -18,6 +18,25 @@ Notebook 09 confirmed a retrieval failure associated with this formatting: 31 ra
 
 The first score-and-type model was chosen by train-qid cross-validation and reached dev DCG 0.198719, below fixed keywords 0.216977. It chose a non-keyword variant on 115/500 dev queries. Compared with always selecting keywords, those decisions yielded 14 gains, 47 losses, and 54 ties; the other 385 unchanged keyword decisions also tied. The aggregate loss was 0.018258 DCG. This is evidence about this feature set and model pilot, not a conclusion that supervised selection cannot help with additional LLM variants or stronger features.
 
+## Targeted supervised selector
+
+After Notebook 12 supplied train outcomes for both LLM variants, five-fold train-qid CV selected a ridge regressor for the rule-keyword, normalized-LLM-keyword, and LLM-description candidates. It reached dev DCG 0.300824 versus always using LLM description at 0.288223. The difference is 0.012602 DCG, with 77 gains, 77 losses, and 346 ties across 500 queries. A paired 10,000-resample bootstrap interval is [-0.0044, 0.0301], so the observed gain is uncertain. The full query choices and predicted scores are in `results/variants/targeted-supervised-dev-selections.jsonl`.
+
+The model chose description 281 times, normalized LLM keywords 157 times, and rule keywords 62 times. It increased S@1 from 0.136 to 0.164, but reduced S@100 from 0.556 to 0.536 and S@1000 from 0.764 to 0.740. Future analysis should inspect which of the 77 losses remove a retrieved relevant page at these cutoffs, then evaluate any changed method on independent qids. The three-variant oracle's 0.389094 DCG is a relevance-informed ceiling, not a deployable selector.
+
+Of the 157 normalized-LLM-keyword choices, 58 gained DCG, 51 lost, and 48 tied versus description. Of the 62 rule-keyword choices, 19 gained, 26 lost, and 17 tied. Selected descriptions are the 281 remaining ties. Large changes illustrate both directions; a missing rank means the relevant page was outside the top 1,000:
+
+| qid | Chosen variant | Chosen rank | Description rank | DCG change |
+|---|---|---:|---:|---:|
+| 4137 | normalized LLM keywords | missing | 1 | -1.0000 |
+| 4476 | rule keywords | missing | 1 | -1.0000 |
+| 4020 | rule keywords | 243 | 1 | -0.8739 |
+| 4420 | rule keywords | 1 | 750 | +0.8953 |
+| 4463 | rule keywords | 1 | 175 | +0.8659 |
+| 4118 | normalized LLM keywords | 1 | 50 | +0.8237 |
+
+These ranks identify decisions to inspect, but do not establish whether query wording, score calibration, or retrieval noise caused them.
+
 ## BM25 versus RM3
 
 The first dev run (500 queries) gave DCG 0.0728 for BM25 and 0.0338 for RM3 with 10 terms, 10 feedback documents, and original-query weight 0.5. Exact metrics and per-query files are in `results/baselines/`; TREC run files are saved locally and excluded from Git.
