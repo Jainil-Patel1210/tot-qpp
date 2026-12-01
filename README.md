@@ -55,7 +55,7 @@ that later notebooks attach.
 | 9 | `09_llm_variant_eval.ipynb` | Kaggle CPU | compare raw and normalized LLM keywords with LLM descriptions |
 | 10 | `10_supervised_rule_selector.ipynb` | Local CPU | pilot selector trained on 500 train queries, evaluated on dev |
 | 11 | `11_llm_variants_train_batch.ipynb` | Kaggle GPU | same two LLM rewrites for train qids 0001–0500, aligned with Notebook 08 |
-| 12 | `12_train_llm_retrieval.ipynb` | Kaggle CPU | retrieve normalized LLM keywords and descriptions after Notebook 11 |
+| 12 | `12_train_llm_retrieval.ipynb` | Kaggle CPU | retrieve normalized LLM keywords and descriptions; checkpoint every 16 queries |
 | 13 | `13_targeted_score_qpp.ipynb` | Local CPU | exploratory score-only QPP on rule keywords and the two LLM candidates |
 | 14 | `14_targeted_supervised_selector.ipynb` | Local CPU | train-only model choice among three targeted candidates; run after Notebook 12 |
 | … | | | |

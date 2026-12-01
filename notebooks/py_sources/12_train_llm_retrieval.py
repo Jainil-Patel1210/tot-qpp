@@ -5,6 +5,9 @@
 # keywords and LLM descriptions for the same 500 train qids as Notebook 08.
 # It saves compact relevance outcomes and score features, not TREC run files.
 # Do not run until Notebook 11 has completed and its output is attached.
+# Each completed 16-query batch is flushed to a checkpoint JSONL. If a later
+# run is interrupted, attach that version's output as an additional Input;
+# this notebook will validate and reuse the completed rows.
 
 # %%
 import hashlib
@@ -29,6 +32,7 @@ def one(name):
 
 INDEX = one('queries-train-en.jsonl').parent
 SOURCE = one('variants-llm-train-batch-00-en.jsonl')
+SOURCE_SHA256 = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 QRELS = INDEX / 'qrels-train-en.txt'
 assert QRELS.is_file() and list(INDEX.glob('segments_*'))
 print('Index:', INDEX)
@@ -135,48 +139,82 @@ searcher.set_bm25(0.9, 0.4)
 print('Index documents:', searcher.num_docs, flush=True)
 
 # %%
+checkpoint_path = OUT / 'train-llm-batch-00-pervariant.jsonl'
+prior_paths = ([checkpoint_path] if checkpoint_path.is_file()
+               else list(INPUT.rglob(checkpoint_path.name)))
+assert len(prior_paths) <= 1, prior_paths
 rows = []
-fallbacks = []
-for kind in ORDER:
-    print('Starting', kind, flush=True)
-    for start in range(0, len(qids), 16):
-        chunk = qids[start:start + 16]
-        texts = [variants[qid][kind] for qid in chunk]
-        try:
-            hits = searcher.batch_search(texts, chunk, k=1000, threads=4)
-        except Exception as exc:
-            print('Batch fallback:', kind, start, str(exc)[:200], flush=True)
-            fallbacks.append({'variant': kind, 'start': start, 'error': str(exc)[:300]})
-            hits = {}
-            for qid, text in zip(chunk, texts):
+if prior_paths:
+    with prior_paths[0].open(encoding='utf-8') as prior:
+        prior_lines = prior.read().splitlines()
+        for i, line in enumerate(prior_lines):
+            if line.strip():
                 try:
-                    hits[qid] = searcher.search(text, k=1000)
-                except Exception as single_exc:
-                    print('Query fallback:', kind, qid, str(single_exc)[:200], flush=True)
-                    fallbacks.append({'variant': kind, 'qid': qid,
-                                      'error': str(single_exc)[:300]})
-                    hits[qid] = searcher.search(' '.join(text.split()[:300]), k=1000)
-        assert set(hits) == set(chunk), (kind, start, set(chunk) - set(hits))
-        for qid in chunk:
-            ranked = hits[qid]
-            rank = next((i for i, hit in enumerate(ranked, 1)
-                         if hit.docid in qrels[qid]), None)
-            rows.append({'qid': qid, 'variant': kind, **score_rank(rank),
-                         'score_features': score_features([h.score for h in ranked[:100]]),
-                         'retrieved': len(ranked)})
-        done = min(start + 16, len(qids))
-        if done == 16 or done % 128 == 0 or done == len(qids):
-            print(kind, done, '/', len(qids), flush=True)
-    print('Finished', kind, flush=True)
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    assert i == len(prior_lines) - 1, 'Corrupt checkpoint before final line'
+                    print('Discarding incomplete final checkpoint line', flush=True)
+                    break
+                assert row['source_sha256'] == SOURCE_SHA256
+                assert row['qid'] in qids and row['variant'] in ORDER
+                rows.append(row)
+    print('Recovered', len(rows), 'completed rows from', prior_paths[0], flush=True)
+completed = {(row['qid'], row['variant']) for row in rows}
+assert len(completed) == len(rows), 'Duplicate checkpoint rows'
+recovered_count = len(rows)
+fallbacks = []
+with checkpoint_path.open('w', encoding='utf-8') as checkpoint:
+    for row in rows:
+        checkpoint.write(json.dumps(row) + '\n')
+    checkpoint.flush()
+    os.fsync(checkpoint.fileno())
+    for kind in ORDER:
+        pending = [qid for qid in qids if (qid, kind) not in completed]
+        print('Starting', kind, 'pending', len(pending), '/ 500', flush=True)
+        for start in range(0, len(pending), 16):
+            chunk = pending[start:start + 16]
+            texts = [variants[qid][kind] for qid in chunk]
+            try:
+                hits = searcher.batch_search(texts, chunk, k=1000, threads=4)
+            except Exception as exc:
+                print('Batch fallback:', kind, start, str(exc)[:200], flush=True)
+                fallbacks.append({'variant': kind, 'start': start,
+                                  'error': str(exc)[:300]})
+                hits = {}
+                for qid, text in zip(chunk, texts):
+                    try:
+                        hits[qid] = searcher.search(text, k=1000)
+                    except Exception as single_exc:
+                        print('Query fallback:', kind, qid,
+                              str(single_exc)[:200], flush=True)
+                        fallbacks.append({'variant': kind, 'qid': qid,
+                                          'error': str(single_exc)[:300]})
+                        hits[qid] = searcher.search(' '.join(text.split()[:300]),
+                                                    k=1000)
+            assert set(hits) == set(chunk), (kind, start, set(chunk) - set(hits))
+            for qid in chunk:
+                ranked = hits[qid]
+                rank = next((i for i, hit in enumerate(ranked, 1)
+                             if hit.docid in qrels[qid]), None)
+                row = {'qid': qid, 'variant': kind, **score_rank(rank),
+                       'score_features': score_features(
+                           [h.score for h in ranked[:100]]),
+                       'retrieved': len(ranked),
+                       'source_sha256': SOURCE_SHA256}
+                rows.append(row)
+                completed.add((qid, kind))
+                checkpoint.write(json.dumps(row) + '\n')
+            checkpoint.flush()
+            os.fsync(checkpoint.fileno())
+            done = sum((qid, kind) in completed for qid in qids)
+            if done == 16 or done % 128 == 0 or done == len(qids):
+                print(kind, done, '/', len(qids), 'checkpointed', flush=True)
+        print('Finished', kind, flush=True)
 
 assert len(rows) == 1000
 assert len({(row['qid'], row['variant']) for row in rows}) == 1000
 
 # %%
-with (OUT / 'train-llm-batch-00-pervariant.jsonl').open('w') as f:
-    for row in rows:
-        f.write(json.dumps(row) + '\n')
-
 by_qid = defaultdict(dict)
 for row in rows:
     by_qid[row['qid']][row['variant']] = row
@@ -195,6 +233,8 @@ manifest = {
     'batch_id': 0, 'batch_size': len(qids),
     'first_qid': qids[0], 'last_qid': qids[-1],
     'qid_sha256': qid_hash,
+    'source_sha256': SOURCE_SHA256,
+    'recovered_rows': recovered_count,
     'candidate_order': ORDER,
     'bm25': {'k1': 0.9, 'b': 0.4, 'depth': 1000},
     'index_documents': searcher.num_docs,
