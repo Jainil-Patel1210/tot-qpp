@@ -21,6 +21,8 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 14 — Targeted supervised selector | Choose among rule keywords and two LLM variants using train-only labels | Completed locally on 500 train and 500 dev qids | Train CV chose ridge; dev DCG 0.3008 versus fixed LLM description 0.2882; paired 95% bootstrap interval for gain crosses zero |
 | 15 — Nested selector validation | Test the complete model-selection procedure on held-out train folds | Completed locally; five outer qid-group folds, four inner qid-group folds, 500 unique held-out decisions validated | Nested DCG 0.3990 versus fixed LLM description 0.3940; gain 0.0049 with 95% bootstrap interval [-0.0136, 0.0235] |
 | 16 — Independent LLM rewrites | Generate the same pinned rewrites for untouched train qids 0501–1000 | Kaggle GPU notebook prepared; awaiting user run | Provides 1,000 rewrites for a new held-out test of the frozen selector |
+| 17 — Independent targeted retrieval | Search only rule keywords, normalized LLM keywords, and LLM descriptions on those 500 qids | Kaggle CPU notebook prepared; depends on Notebook 16; 16-query checkpoints | Provides 1,500 rank/score-feature rows for an untouched test |
+| 18 — Frozen-selector test | Apply the previously fitted batch-00 ridge to batch-01 features | Local CPU notebook prepared; depends on Notebook 17 output | Compare with fixed LLM description, paired uncertainty, and oracle without retraining |
 
 ## Current research status
 
