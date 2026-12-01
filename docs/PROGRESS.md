@@ -18,12 +18,13 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 11 — LLM train variants | Generate the same LLM candidates for the 500 train qids already retrieved in Notebook 08 | Completed on Kaggle GPU; manifest and 1,000 rewrites saved | 40.67-minute generation; model revision and qid hash match dev recipe and Notebook 08 train batch |
 | 12 — LLM train retrieval | Obtain labels and score features for the targeted supervised selector | Kaggle CPU notebook prepared; Notebook 11 output is now available | Attach index and Notebook 11 output; retrieve 1,000 train variants and save compact outcomes |
 | 13 — Targeted score-only QPP | Recheck five predetermined score predictors on rule keywords and the two LLM candidates | Completed locally using saved dev scores; all methods reported | Best DCG 0.2849, below fixed LLM description 0.2882 |
+| 14 — Targeted supervised selector | Choose among rule keywords and two LLM variants using train-only labels | Local script and notebook prepared; waiting for Notebook 12 train labels | Five-fold grouped train CV chooses fixed description or a predefined model; then evaluate dev once |
 
 ## Current research status
 
 - **RQ1 (variants and oracle):** LLM description raises dev DCG to 0.2882 from rule-keyword 0.2170. A targeted oracle over rule keywords, normalized LLM keywords, and LLM descriptions reaches 0.3891, leaving 0.1009 DCG of selection headroom. All seven tested candidates yield oracle DCG 0.3964.
 - **RQ2 (unsupervised QPP):** Rule-only score and index-statistics predictors did not beat fixed rule keywords. On the targeted rule/LLM candidate set, five predetermined score predictors also failed to beat fixed LLM description (best 0.2849 versus 0.2882). This remains a negative result for these methods, not all possible QPP.
-- **RQ3 (supervised selector):** The rule-only pilot reached dev DCG 0.1987, below fixed keywords 0.2170. The new three-candidate LLM/rule set has substantially more oracle headroom. Matching LLM train rewrites are complete; CPU retrieval labels from Notebook 12 are the next dependency.
+- **RQ3 (supervised selector):** The rule-only pilot reached dev DCG 0.1987, below fixed keywords 0.2170. The new three-candidate LLM/rule set has substantially more oracle headroom. Notebook 14's train-only model-selection code is prepared; CPU retrieval labels from Notebook 12 are the remaining dependency before it can run.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
 
