@@ -20,8 +20,8 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 13 — Targeted score-only QPP | Recheck five predetermined score predictors on rule keywords and the two LLM candidates | Completed locally using saved dev scores; all methods reported | Best DCG 0.2849, below fixed LLM description 0.2882 |
 | 14 — Targeted supervised selector | Choose among rule keywords and two LLM variants using train-only labels | Completed locally on 500 train and 500 dev qids | Train CV chose ridge; dev DCG 0.3008 versus fixed LLM description 0.2882; paired 95% bootstrap interval for gain crosses zero |
 | 15 — Nested selector validation | Test the complete model-selection procedure on held-out train folds | Completed locally; five outer qid-group folds, four inner qid-group folds, 500 unique held-out decisions validated | Nested DCG 0.3990 versus fixed LLM description 0.3940; gain 0.0049 with 95% bootstrap interval [-0.0136, 0.0235] |
-| 16 — Independent LLM rewrites | Generate the same pinned rewrites for untouched train qids 0501–1000 | Kaggle GPU notebook prepared; awaiting user run | Provides 1,000 rewrites for a new held-out test of the frozen selector |
-| 17 — Independent targeted retrieval | Search only rule keywords, normalized LLM keywords, and LLM descriptions on those 500 qids | Kaggle CPU notebook prepared; depends on Notebook 16; 16-query checkpoints | Provides 1,500 rank/score-feature rows for an untouched test |
+| 16 — Independent LLM rewrites | Generate the same pinned rewrites for untouched train qids 0501–1000 | User reports the Kaggle GPU notebook is running; no output reviewed yet | Provides 1,000 rewrites for a new held-out test of the frozen selector |
+| 17 — Independent targeted retrieval | Search only rule keywords, normalized LLM keywords, and LLM descriptions on those 500 qids | Kaggle CPU notebook prepared; depends on Notebook 16; 16-query outcome and ranked-list checkpoints | Provides 1,500 rank/score-feature rows and top-1,000 page IDs for an untouched test and fixed fusion analysis |
 | 18 — Frozen-selector test | Apply the previously fitted batch-00 ridge to batch-01 features | Local CPU notebook prepared; depends on Notebook 17 output | Compare with fixed LLM description, paired uncertainty, and oracle without retraining |
 
 ## Current research status
@@ -33,12 +33,13 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 - **Conservative-switch pilot:** A train-only nested margin screen reached DCG 0.4006 versus fixed description 0.3940, with a paired interval [-0.0077, 0.0208]. The margin varied across folds and did not establish a stronger result, so the previously frozen ridge remains the primary model for batch 01.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
+- **Improvement plan:** `docs/IMPROVEMENT_ROADMAP.md` separates candidate coverage, ranking, selection, and compute cost; it prioritizes the frozen held-out test, fixed rank fusion, and a controlled rewrite/model pilot.
 
 ## Next decisions
 
 1. Write the report around the strong, reproducible variant-generation result and the qualified QPP/selection findings. Include paired uncertainty and the success-cutoff tradeoffs; do not present the 0.0126 dev DCG gain as established.
-2. Run Notebook 16 on Kaggle GPU with the existing private index Dataset. Then retrieve only the three targeted candidates on qids 0501–1000 and apply the frozen model weights locally. Do not tune on this new batch before recording its held-out result.
-3. RQ4 (rank fusion and language transfer) remains optional scope. Rank fusion requires complete per-query ranked lists for the LLM variants; the saved compact relevance ranks alone cannot evaluate it.
+2. Let the running Notebook 16 finish, then retrieve only the three targeted candidates on qids 0501–1000 and apply the frozen model weights locally. Do not tune on this new batch before recording its held-out result.
+3. Analyze fixed rank fusion as a secondary comparator using Notebook 17's ranked lists. Language transfer remains optional scope. The earlier compact relevance ranks alone cannot evaluate fusion.
 
 ## Recording rule for each next run
 

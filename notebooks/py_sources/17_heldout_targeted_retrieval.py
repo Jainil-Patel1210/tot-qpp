@@ -2,7 +2,7 @@
 # # 17 — Retrieve the three targeted variants on untouched qids 0501–1000
 # Attach the private BM25 index Dataset, Notebook 03 rule-variant output, and
 # Notebook 16 LLM-variant output. Run Save & Run All on Kaggle CPU with Internet
-# on. It writes a checkpoint after every 16 completed queries and can recover
+# on. It writes outcome and ranked-doc checkpoints after every 16 queries and can recover
 # a previous incomplete version by attaching its output as another Input.
 # Keep Notebook 14's fitted model frozen; this notebook does not train a model.
 
@@ -149,6 +149,7 @@ print('Index documents:', searcher.num_docs, flush=True)
 
 # %%
 checkpoint_path = OUT / 'heldout-targeted-batch-01-pervariant.jsonl'
+ranking_path = OUT / 'heldout-targeted-batch-01-rankings.jsonl'
 prior_paths = ([checkpoint_path] if checkpoint_path.is_file()
                else list(INPUT.rglob(checkpoint_path.name)))
 assert len(prior_paths) <= 1, prior_paths
@@ -172,11 +173,49 @@ if prior_paths:
     print('Recovered', len(rows), 'completed rows from', prior_paths[0], flush=True)
 completed = {(row['qid'], row['variant']) for row in rows}
 assert len(completed) == len(rows), 'Duplicate checkpoint rows'
+prior_rankings = ([ranking_path] if ranking_path.is_file()
+                  else list(INPUT.rglob(ranking_path.name)))
+assert len(prior_rankings) <= 1, prior_rankings
+ranking_rows = []
+if prior_paths:
+    assert len(prior_rankings) == 1, 'Attach matching ranked-doc output for recovery'
+    with prior_rankings[0].open(encoding='utf-8') as prior:
+        prior_lines = prior.read().splitlines()
+        for i, line in enumerate(prior_lines):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                assert i == len(prior_lines) - 1, 'Corrupt ranking before final line'
+                print('Discarding incomplete final ranking line', flush=True)
+                break
+            assert row['rule_sha256'] == RULE_SHA256
+            assert row['llm_sha256'] == LLM_SHA256
+            key = (row['qid'], row['variant'])
+            if key in completed:
+                assert isinstance(row['docids'], list) and len(row['docids']) <= 1000
+                ranking_rows.append(row)
+    ranking_keys = {(row['qid'], row['variant']) for row in ranking_rows}
+    assert len(ranking_keys) == len(ranking_rows)
+    missing_rankings = completed - ranking_keys
+    if missing_rankings:
+        print('Re-running', len(missing_rankings),
+              'outcome rows without complete ranked-doc checkpoints', flush=True)
+        rows = [row for row in rows if (row['qid'], row['variant']) in ranking_keys]
+        completed = ranking_keys
+else:
+    assert not prior_rankings, 'Rankings exist without a matching outcome checkpoint'
 recovered_count = len(rows)
 fallbacks = []
-with checkpoint_path.open('w', encoding='utf-8') as checkpoint:
+with (checkpoint_path.open('w', encoding='utf-8') as checkpoint,
+      ranking_path.open('w', encoding='utf-8') as ranking):
     for row in rows:
         checkpoint.write(json.dumps(row) + '\n')
+    for row in ranking_rows:
+        ranking.write(json.dumps(row) + '\n')
+    ranking.flush()
+    os.fsync(ranking.fileno())
     checkpoint.flush()
     os.fsync(checkpoint.fileno())
     for kind in ORDER:
@@ -213,9 +252,17 @@ with checkpoint_path.open('w', encoding='utf-8') as checkpoint:
                        'retrieved': len(ranked),
                        'rule_sha256': RULE_SHA256,
                        'llm_sha256': LLM_SHA256}
+                ranking_row = {'qid': qid, 'variant': kind,
+                               'docids': [hit.docid for hit in ranked],
+                               'rule_sha256': RULE_SHA256,
+                               'llm_sha256': LLM_SHA256}
                 rows.append(row)
+                ranking_rows.append(ranking_row)
                 completed.add((qid, kind))
+                ranking.write(json.dumps(ranking_row) + '\n')
                 checkpoint.write(json.dumps(row) + '\n')
+            ranking.flush()
+            os.fsync(ranking.fileno())
             checkpoint.flush()
             os.fsync(checkpoint.fileno())
             done = sum((qid, kind) in completed for qid in qids)
@@ -225,6 +272,8 @@ with checkpoint_path.open('w', encoding='utf-8') as checkpoint:
 
 assert len(rows) == 1500
 assert len({(row['qid'], row['variant']) for row in rows}) == 1500
+assert len(ranking_rows) == 1500
+assert {(row['qid'], row['variant']) for row in ranking_rows} == completed
 
 # %%
 by_qid = defaultdict(dict)
@@ -245,9 +294,12 @@ manifest = {
     'batch_id': 1, 'batch_size': len(qids),
     'first_qid': qids[0], 'last_qid': qids[-1],
     'qid_sha256': qid_hash,
+    'positive_qrels': sum(len(qrels[qid]) for qid in qids),
     'rule_sha256': RULE_SHA256,
     'llm_sha256': LLM_SHA256,
     'recovered_rows': recovered_count,
+    'rankings_file': ranking_path.name,
+    'rankings_depth': 1000,
     'candidate_order': ORDER,
     'bm25': {'k1': 0.9, 'b': 0.4, 'depth': 1000},
     'index_documents': searcher.num_docs,
@@ -258,4 +310,4 @@ manifest = {
 (OUT / 'heldout-targeted-batch-01-manifest.json').write_text(json.dumps(manifest, indent=2))
 print('Held-out candidate DCG:', json.dumps({kind: round(value['DCG'], 4)
                                             for kind, value in aggregates.items()}), flush=True)
-print('Saved evaluation texts, 1,500 outcomes, and manifest', flush=True)
+print('Saved evaluation texts, 1,500 outcomes, ranked-doc lists, and manifest', flush=True)

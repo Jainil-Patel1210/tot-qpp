@@ -14,8 +14,8 @@ Purpose: test the ridge selector already fitted on train qids `0001`–`0500` us
 1. Import `notebooks/17_heldout_targeted_retrieval.ipynb` as `tot-17-heldout-targeted-retrieval`.
 2. Attach **three inputs**: the private BM25 index Dataset; the output of `tot-03-rule-variants` containing `variants-train-en.jsonl`; and the completed Notebook 16 output containing `variants-llm-train-batch-01-en.jsonl`.
 3. Select CPU, enable Internet, then **Save & Run All**. The preparation cell should print 500 held-out queries and 1,500 candidate searches. Progress appears after the first 16 queries and then every 128 completed queries for each variant. The notebook saves a checkpoint after every 16 queries.
-4. If a committed run is canceled, attach that version's output as an additional Input and rerun the **unchanged** Notebook 17. It validates both source hashes and skips complete checkpoint rows.
-5. On completion, download the output archive and executed notebook. The required files are `heldout-targeted-batch-01-pervariant.jsonl` (1,500 rows), `heldout-targeted-batch-01-manifest.json`, and `variants-targeted-batch-01-eval.jsonl`.
+4. If a committed run is canceled, attach that version's **entire** output as an additional Input and rerun the **unchanged** Notebook 17. It validates both source hashes and reuses complete outcome and ranked-document checkpoint rows.
+5. On completion, download the entire output archive and executed notebook. The required files are `heldout-targeted-batch-01-pervariant.jsonl` (1,500 rows), `heldout-targeted-batch-01-rankings.jsonl` (ranked page IDs for each variant), `heldout-targeted-batch-01-manifest.json`, and `variants-targeted-batch-01-eval.jsonl`. The ranked lists permit a fixed rank-fusion baseline later without repeating retrieval.
 
 ## 3. Apply the frozen model locally
 
