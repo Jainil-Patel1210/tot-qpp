@@ -56,6 +56,7 @@ that later notebooks attach.
 | 10 | `10_supervised_rule_selector.ipynb` | Local CPU | pilot selector trained on 500 train queries, evaluated on dev |
 | 11 | `11_llm_variants_train_batch.ipynb` | Kaggle GPU | same two LLM rewrites for train qids 0001–0500, aligned with Notebook 08 |
 | 12 | `12_train_llm_retrieval.ipynb` | Kaggle CPU | retrieve normalized LLM keywords and descriptions after Notebook 11 |
+| 13 | `13_targeted_score_qpp.ipynb` | Local CPU | exploratory score-only QPP on rule keywords and the two LLM candidates |
 | … | | | |
 
 ## Results (dev, 500 queries)
@@ -75,6 +76,7 @@ that later notebooks attach.
 | LLM keywords (normalized) | 0.2753 | 0.1918 | 0.286 | 0.486 |
 | LLM description | **0.2882** | 0.1926 | **0.308** | **0.556** |
 | Targeted three-variant oracle (rule keywords + two LLM variants) | 0.3891 | 0.2932 | 0.434 | 0.672 |
+| Targeted score-only QPP: mean-normalized score spread | 0.2849 | 0.1994 | 0.304 | 0.514 |
 
 ## Full project record
 

@@ -17,11 +17,12 @@ Current snapshot: 1 December 2026. This file is the quick status view. `docs/not
 | 10 — Supervised rule selector pilot | Test whether a model trained on 500 train qids can choose among four rule variants | Completed locally; five-fold train-qid CV chose ridge over forest; code and dev selections saved | Dev DCG 0.1987, below fixed keywords 0.2170; revisit after LLM retrieval creates new candidates |
 | 11 — LLM train variants | Generate the same LLM candidates for the 500 train qids already retrieved in Notebook 08 | Kaggle GPU notebook prepared; not run | Attach index, run on GPU, then retrieve normalized keywords and descriptions on train |
 | 12 — LLM train retrieval | Obtain labels and score features for the targeted supervised selector | Kaggle CPU notebook prepared; depends on Notebook 11 output | Attach index and Notebook 11 output; retrieve 1,000 train variants and save compact outcomes |
+| 13 — Targeted score-only QPP | Recheck five predetermined score predictors on rule keywords and the two LLM candidates | Completed locally using saved dev scores; all methods reported | Best DCG 0.2849, below fixed LLM description 0.2882 |
 
 ## Current research status
 
 - **RQ1 (variants and oracle):** LLM description raises dev DCG to 0.2882 from rule-keyword 0.2170. A targeted oracle over rule keywords, normalized LLM keywords, and LLM descriptions reaches 0.3891, leaving 0.1009 DCG of selection headroom. All seven tested candidates yield oracle DCG 0.3964.
-- **RQ2 (unsupervised QPP):** Score-only post-retrieval and index-statistics pre-retrieval predictors completed on rule variants; none beats the fixed keywords rule. Average SCQ selects keywords on 497 of 500 dev queries and nearly ties the fixed baseline.
+- **RQ2 (unsupervised QPP):** Rule-only score and index-statistics predictors did not beat fixed rule keywords. On the targeted rule/LLM candidate set, five predetermined score predictors also failed to beat fixed LLM description (best 0.2849 versus 0.2882). This remains a negative result for these methods, not all possible QPP.
 - **RQ3 (supervised selector):** The rule-only pilot reached dev DCG 0.1987, below fixed keywords 0.2170. The new three-candidate LLM/rule set has substantially more oracle headroom; matching LLM train variants and retrieval labels are the next dependency.
 - **RQ4 (fusion and language transfer):** Not run; extension after core RQs.
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.

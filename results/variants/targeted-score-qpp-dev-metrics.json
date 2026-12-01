@@ -1,0 +1,96 @@
+{
+  "queries": 500,
+  "candidate_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "tie_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "fixed_llm_description": {
+    "DCG": 0.2882226958859853,
+    "RR": 0.19257254054657197,
+    "S@1": 0.136,
+    "S@10": 0.308,
+    "S@100": 0.556,
+    "S@1000": 0.764
+  },
+  "targeted_oracle": {
+    "DCG": 0.38909436907877987,
+    "RR": 0.2931909502337766,
+    "S@1": 0.224,
+    "S@10": 0.434,
+    "S@100": 0.672,
+    "S@1000": 0.846
+  },
+  "methods": {
+    "nqc_100": {
+      "DCG": 0.2477811457186463,
+      "RR": 0.16958076882976555,
+      "S@1": 0.124,
+      "S@10": 0.256,
+      "S@100": 0.456,
+      "S@1000": 0.652,
+      "chosen_types": {
+        "keywords": 371,
+        "llm_description": 87,
+        "llm_keywords_normalized": 42
+      }
+    },
+    "nqc_mean_100": {
+      "DCG": 0.2848928489684195,
+      "RR": 0.19941294982590888,
+      "S@1": 0.146,
+      "S@10": 0.304,
+      "S@100": 0.514,
+      "S@1000": 0.712,
+      "chosen_types": {
+        "llm_description": 140,
+        "llm_keywords_normalized": 288,
+        "keywords": 72
+      }
+    },
+    "top1": {
+      "DCG": 0.2302437451308404,
+      "RR": 0.15369836343062662,
+      "S@1": 0.112,
+      "S@10": 0.236,
+      "S@100": 0.432,
+      "S@1000": 0.634,
+      "chosen_types": {
+        "keywords": 460,
+        "llm_description": 36,
+        "llm_keywords_normalized": 4
+      }
+    },
+    "top10_mean": {
+      "DCG": 0.22715451291536776,
+      "RR": 0.15006922427946953,
+      "S@1": 0.108,
+      "S@10": 0.234,
+      "S@100": 0.434,
+      "S@1000": 0.632,
+      "chosen_types": {
+        "keywords": 463,
+        "llm_description": 33,
+        "llm_keywords_normalized": 4
+      }
+    },
+    "gap_1_10": {
+      "DCG": 0.2826861922116556,
+      "RR": 0.20065380322646587,
+      "S@1": 0.152,
+      "S@10": 0.286,
+      "S@100": 0.486,
+      "S@1000": 0.712,
+      "chosen_types": {
+        "keywords": 122,
+        "llm_keywords_normalized": 217,
+        "llm_description": 161
+      }
+    }
+  }
+}
