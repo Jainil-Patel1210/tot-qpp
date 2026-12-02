@@ -1,0 +1,129 @@
+Logs
+
+Download Logs
+Version 1 failed to run after 140.0s
+Accelerator
+GPU T4 x2
+
+Environment
+Latest Container Image
+
+Output
+1.16 kB
+
+Time
+#
+Log Message
+7.5s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s	3	0.00s - to python to disable frozen modules.
+7.5s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.1s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.1s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.1s	7	0.00s - to python to disable frozen modules.
+8.1s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+16.9s	9	GPU: Tesla T4
+16.9s	10	500 queries; top 100 pages each; 50,000 pairs; no new BM25 searches
+16.9s	11	Installing dependencies...
+88.9s	12	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+88.9s	13	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+88.9s	14	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+88.9s	15	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+88.9s	16	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+88.9s	17	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+88.9s	18	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+88.9s	19	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+89.1s	20	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+89.1s	21	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+89.1s	22	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+89.1s	23	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+89.1s	24	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+89.1s	25	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+89.1s	26	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+89.1s	27	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+89.1s	28	
+89.1s	29	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+89.1s	30	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+89.1s	31	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+89.1s	32	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+89.1s	33	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+89.1s	34	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+89.1s	35	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+89.1s	36	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+95.2s	37	WARNING: Using incubator modules: jdk.incubator.vector
+95.9s	38	WARNING: Using incubator modules: jdk.incubator.vector
+95.9s	39	
+95.9s	40	WARNING: Using incubator modules: jdk.incubator.vector
+121.1s	41	WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+121.1s	42	I0000 00:00:1796202299.014979      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+121.3s	43	WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+121.3s	44	I0000 00:00:1796202299.014979      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+121.3s	45	
+121.3s	46	WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+121.3s	47	I0000 00:00:1796202299.014979      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+132.7s	48	Traceback (most recent call last):
+132.7s	49	  File "<string>", line 1, in <module>
+132.7s	50	    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+132.7s	51	                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+132.7s	52	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+132.7s	53	    raise_for_execution_errors(nb, output_path)
+132.7s	54	    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+132.7s	55	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+132.7s	56	    raise error
+132.7s	57	papermill.exceptions.PapermillExecutionError: 
+132.7s	58	---------------------------------------------------------------------------
+132.7s	59	Exception encountered at "In [2]":
+132.7s	60	---------------------------------------------------------------------------
+132.7s	61	OpenAIError                               Traceback (most recent call last)
+132.7s	62	/tmp/ipykernel_22/3731487519.py in <cell line: 0>()
+132.7s	63	      9 if not jnius_config.vm_running:
+132.7s	64	     10     jnius_config.add_options('-Xmx12g')
+132.7s	65	---> 11 from pyserini.search.lucene import LuceneSearcher
+132.7s	66	     12 searcher = LuceneSearcher(str(INDEX))
+132.7s	67	     13 assert searcher.num_docs == config['index_documents']
+132.7s	68	
+132.7s	69	/usr/local/lib/python3.13/dist-packages/pyserini/search/lucene/__init__.py in <module>
+132.7s	70	     26 JCovid19QueryGenerator = autoclass('io.anserini.search.query.Covid19QueryGenerator')
+132.7s	71	     27 
+132.7s	72	---> 28 from ._impact_searcher import LuceneImpactSearcher, SlimSearcher
+132.7s	73	     29 from ._searcher import LuceneSearcher, LuceneFusionSearcher, LuceneSimilarities
+132.7s	74	     30 from ._hnsw_searcher import LuceneHnswDenseSearcher, LuceneFlatDenseSearcher
+132.7s	75	
+132.7s	76	/usr/local/lib/python3.13/dist-packages/pyserini/search/lucene/_impact_searcher.py in <module>
+132.7s	77	     30 from tqdm import tqdm
+132.7s	78	     31 
+132.7s	79	---> 32 from pyserini.encode import QueryEncoder, CachedDataQueryEncoder, SlimQueryEncoder, SpladeQueryEncoder, \
+132.7s	80	     33     TokFreqQueryEncoder, UniCoilQueryEncoder
+132.7s	81	     34 from pyserini.index.lucene import Document, LuceneIndexReader
+132.7s	82	
+132.7s	83	/usr/local/lib/python3.13/dist-packages/pyserini/encode/__init__.py in <module>
+132.7s	84	     33 from ._dkrr import DkrrDprQueryEncoder
+132.7s	85	     34 from ._dpr import DprDocumentEncoder, DprQueryEncoder
+132.7s	86	---> 35 from ._openai import OpenAiDocumentEncoder, OpenAiQueryEncoder, OPENAI_API_RETRY_DELAY
+132.7s	87	     36 from ._slim import SlimQueryEncoder
+132.7s	88	     37 from ._splade import SpladeDocumentEncoder, SpladeQueryEncoder
+132.7s	89	
+132.7s	90	/usr/local/lib/python3.13/dist-packages/pyserini/encode/_openai.py in <module>
+132.7s	91	     28 org_key = '' if os.getenv("OPENAI_ORG_KEY") is None else os.getenv("OPENAI_ORG_KEY")
+132.7s	92	     29 
+132.7s	93	---> 30 client = openai.OpenAI(api_key=api_key, organization=org_key)
+132.7s	94	     31 OPENAI_API_RETRY_DELAY = 5
+132.7s	95	     32 
+132.7s	96	
+132.7s	97	/usr/local/lib/python3.13/dist-packages/openai/_client.py in __init__(self, api_key, admin_api_key, workload_identity, organization, project, webhook_secret, provider, base_url, websocket_base_url, timeout, max_retries, default_headers, default_query, http_client, _strict_response_validation, _enforce_credentials)
+132.7s	98	    229             and self.admin_api_key is None
+132.7s	99	    230         ):
+132.7s	100	--> 231             raise OpenAIError(
+132.7s	101	    232                 "Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable."
+132.7s	102	    233             )
+132.7s	103	
+132.7s	104	OpenAIError: Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable.
+132.7s	105	
+135.1s	106	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+135.1s	107	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+135.2s	108	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+135.2s	109	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+136.0s	110	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+136.1s	111	[NbConvertApp] Writing 27913 bytes to __notebook__.ipynb
+138.8s	112	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+139.4s	113	[NbConvertApp] Writing 350638 bytes to __results__.html

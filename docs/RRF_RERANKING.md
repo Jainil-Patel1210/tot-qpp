@@ -2,6 +2,14 @@
 
 Prepared 2 December 2026. RRF is the strongest measured deployable system on batch 01 (DCG 0.263830, Success@10 0.292). The next hypothesis is that a query/document cross-encoder can improve the order of its top 100 candidates. This is a new exploratory extension on a batch already examined; reserve unused train qids 1001–1500 for confirmation of any chosen recipe.
 
+## Version 1 import failure and fix
+
+The first run failed after 140 seconds in code cell 2, before model scoring. `from pyserini.search.lucene import LuceneSearcher` imported optional encoder code, which initialized an OpenAI client and raised a missing-credentials exception. This notebook uses no OpenAI embeddings or API calls. The log is preserved in `results/failures/notebook21-v1-log.txt`. PyTorch had already detected Tesla T4; the TensorFlow CUDA warning and pip conflict messages were not the terminating exception.
+
+The updated notebook imports `LuceneIndexReader` directly from `pyserini.index.lucene` and calls its stored-document API. It verifies the document count and a nonempty raw page before loading the reranker. This uses the documented [index-reader interface](https://github.com/castorini/pyserini/blob/master/pyserini/index/lucene/_base.py) and avoids importing the search/encoder package. No API key or dummy credentials are required. Model, ranking, input, truncation and evaluation config are unchanged.
+
+Re-import the updated local Notebook 21 with the same two inputs and GPU/Internet settings, then Save & Run All. This failed version produced only the config file, so there are no completed reranking rows to resume. Local source/cell compilation and a guarded dependency-cell interface test passed while search, encoder and OpenAI imports were explicitly blocked. Full Kaggle dependency loading and GPU inference still require the rerun.
+
 ## Execute on Kaggle GPU
 
 1. Import `notebooks/21_rrf_cross_encoder.ipynb` and name it `tot-21-rrf-cross-encoder`.

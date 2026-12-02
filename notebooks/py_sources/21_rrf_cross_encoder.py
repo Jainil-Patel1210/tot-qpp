@@ -96,9 +96,15 @@ os.environ['PATH'] = f'{java_home}/bin:' + os.environ['PATH']
 import jnius_config
 if not jnius_config.vm_running:
     jnius_config.add_options('-Xmx12g')
-from pyserini.search.lucene import LuceneSearcher
-searcher = LuceneSearcher(str(INDEX))
-assert searcher.num_docs == config['index_documents']
+# Only read stored pages: importing the search package can initialize unrelated
+# optional encoders (including an OpenAI client) in some Pyserini releases.
+from pyserini.index.lucene import LuceneIndexReader
+index_reader = LuceneIndexReader(str(INDEX))
+assert int(index_reader.reader.numDocs()) == config['index_documents']
+probe_id = baseline[qids[0]][0]
+probe = index_reader.doc(probe_id)
+assert probe is not None and probe.raw(), 'Index must contain stored raw documents'
+print('Stored-page access ready; no external embedding API is used', flush=True)
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 tokenizer = AutoTokenizer.from_pretrained(config['model'], revision=config['revision'])
 model = AutoModelForSequenceClassification.from_pretrained(
@@ -147,7 +153,7 @@ with checkpoint.open('w', encoding='utf-8') as f:
         assert len(tokenizer.encode(query, add_special_tokens=False)) < 200, 'Unexpectedly long description'
         doc_texts = []
         for docid in ids:
-            doc = searcher.doc(docid)
+            doc = index_reader.doc(docid)
             assert doc is not None, ('Missing stored document', docid)
             raw = doc.raw()
             assert raw, 'Index must contain stored raw documents'
