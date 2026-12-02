@@ -1,0 +1,129 @@
+Time
+#
+Log Message
+8.0s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.0s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.0s	3	0.00s - to python to disable frozen modules.
+8.0s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.6s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.6s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.6s	7	0.00s - to python to disable frozen modules.
+8.6s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+18.2s	9	GPU: Tesla T4
+18.2s	10	500 queries; top 100 pages each; 50,000 pairs; no new BM25 searches
+18.2s	11	Installing dependencies...
+103.0s	12	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+103.0s	13	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.0s	14	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.0s	15	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.0s	16	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+103.0s	17	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.0s	18	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.0s	19	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.2s	20	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+103.2s	21	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.2s	22	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.2s	23	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.2s	24	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+103.2s	25	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.2s	26	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.2s	27	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.2s	28	
+103.2s	29	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+103.2s	30	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.2s	31	gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.2s	32	gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.2s	33	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+103.2s	34	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+103.2s	35	diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+103.2s	36	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+108.5s	37	WARNING: Using incubator modules: jdk.incubator.vector
+108.7s	38	WARNING: Using incubator modules: jdk.incubator.vector
+108.7s	39	
+108.7s	40	WARNING: Using incubator modules: jdk.incubator.vector
+110.7s	41	WARNING: A restricted method in java.lang.foreign.Linker has been called
+110.7s	42	WARNING: java.lang.foreign.Linker::downcallHandle has been called by the unnamed module
+110.7s	43	WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for this module
+110.7s	44	
+110.9s	45	WARNING: A restricted method in java.lang.foreign.Linker has been called
+110.9s	46	WARNING: java.lang.foreign.Linker::downcallHandle has been called by the unnamed module
+110.9s	47	WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for this module
+110.9s	48	
+110.9s	49	
+110.9s	50	WARNING: A restricted method in java.lang.foreign.Linker has been called
+110.9s	51	WARNING: java.lang.foreign.Linker::downcallHandle has been called by the unnamed module
+110.9s	52	WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for this module
+110.9s	53	
+110.9s	54	Dec 02, 2026 9:15:40 AM org.apache.lucene.internal.vectorization.PanamaVectorizationProvider <init>
+110.9s	55	INFO: Java vector incubator API enabled; uses preferredBitSize=256; FMA enabled
+111.1s	56	Dec 02, 2026 9:15:40 AM org.apache.lucene.internal.vectorization.PanamaVectorizationProvider <init>
+111.1s	57	INFO: Java vector incubator API enabled; uses preferredBitSize=256; FMA enabled
+111.1s	58	
+111.1s	59	Dec 02, 2026 9:15:40 AM org.apache.lucene.internal.vectorization.PanamaVectorizationProvider <init>
+111.1s	60	INFO: Java vector incubator API enabled; uses preferredBitSize=256; FMA enabled
+117.2s	61	Traceback (most recent call last):
+117.2s	62	  File "<string>", line 1, in <module>
+117.2s	63	    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+117.2s	64	                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+117.2s	65	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+117.2s	66	    raise_for_execution_errors(nb, output_path)
+117.2s	67	    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+117.2s	68	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+117.2s	69	    raise error
+117.2s	70	papermill.exceptions.PapermillExecutionError: 
+117.2s	71	---------------------------------------------------------------------------
+117.2s	72	Exception encountered at "In [2]":
+117.2s	73	---------------------------------------------------------------------------
+117.2s	74	JavaException                             Traceback (most recent call last)
+117.2s	75	/tmp/ipykernel_23/3629294154.py in <cell line: 0>()
+117.2s	76	     12 # optional encoders (including an OpenAI client) in some Pyserini releases.
+117.2s	77	     13 from pyserini.index.lucene import LuceneIndexReader
+117.2s	78	---> 14 index_reader = LuceneIndexReader(str(INDEX))
+117.2s	79	     15 assert int(index_reader.reader.numDocs()) == config['index_documents']
+117.2s	80	     16 probe_id = baseline[qids[0]][0]
+117.2s	81	
+117.2s	82	/usr/local/lib/python3.13/dist-packages/pyserini/index/lucene/_base.py in __init__(self, index_dir)
+117.2s	83	    193     def __init__(self, index_dir):
+117.2s	84	    194         self.object = JIndexReader()
+117.2s	85	--> 195         self.reader = self.object.getReader(index_dir)
+117.2s	86	    196 
+117.2s	87	    197     @classmethod
+117.2s	88	
+117.2s	89	jnius/jnius_export_class.pxi in jnius.JavaMethod.__call__()
+117.2s	90	
+117.2s	91	jnius/jnius_export_class.pxi in jnius.JavaMethod.call_staticmethod()
+117.2s	92	
+117.2s	93	jnius/jnius_utils.pxi in jnius.check_exception()
+117.2s	94	
+117.2s	95	JavaException: JVM exception occurred: org.apache.lucene.index.IndexFormatTooNewException: Format version is not supported (resource BufferedChecksumIndexInput(MemorySegmentIndexInput(path="/kaggle/input/datasets/jainilpatel12/tot-en-bm25-index/_7_Lucene90_0.dvm"))): 2 (needs to be between 0 and 0)
+117.2s	96	org.apache.lucene.index.IndexFormatTooNewException: Format version is not supported (resource BufferedChecksumIndexInput(MemorySegmentIndexInput(path="/kaggle/input/datasets/jainilpatel12/tot-en-bm25-index/_7_Lucene90_0.dvm"))): 2 (needs to be between 0 and 0)
+117.2s	97		org.apache.lucene.codecs.CodecUtil.checkHeaderNoMagic(CodecUtil.java:214)
+117.2s	98		org.apache.lucene.codecs.CodecUtil.checkHeader(CodecUtil.java:194)
+117.2s	99		org.apache.lucene.codecs.CodecUtil.checkIndexHeader(CodecUtil.java:254)
+117.2s	100		org.apache.lucene.codecs.lucene90.Lucene90DocValuesProducer.<init>(Lucene90DocValuesProducer.java:98)
+117.2s	101		org.apache.lucene.codecs.lucene90.Lucene90DocValuesFormat.fieldsProducer(Lucene90DocValuesFormat.java:166)
+117.2s	102		org.apache.lucene.codecs.perfield.PerFieldDocValuesFormat$FieldsReader.<init>(PerFieldDocValuesFormat.java:304)
+117.2s	103		org.apache.lucene.codecs.perfield.PerFieldDocValuesFormat.fieldsProducer(PerFieldDocValuesFormat.java:379)
+117.2s	104		org.apache.lucene.index.SegmentDocValues.newDocValuesProducer(SegmentDocValues.java:51)
+117.2s	105		org.apache.lucene.index.SegmentDocValues.getDocValuesProducer(SegmentDocValues.java:68)
+117.2s	106		org.apache.lucene.index.SegmentReader.initDocValuesProducer(SegmentReader.java:196)
+117.2s	107		org.apache.lucene.index.SegmentReader.<init>(SegmentReader.java:112)
+117.2s	108		org.apache.lucene.index.StandardDirectoryReader.createOrReuseSegmentReader(StandardDirectoryReader.java:299)
+117.2s	109		org.apache.lucene.index.StandardDirectoryReader.createSegmentReaders(StandardDirectoryReader.java:242)
+117.2s	110		org.apache.lucene.index.StandardDirectoryReader$1.doBody(StandardDirectoryReader.java:96)
+117.2s	111		org.apache.lucene.index.StandardDirectoryReader$1.doBody(StandardDirectoryReader.java:84)
+117.2s	112		org.apache.lucene.index.SegmentInfos$FindSegmentsFile.run(SegmentInfos.java:833)
+117.2s	113		org.apache.lucene.index.StandardDirectoryReader.open(StandardDirectoryReader.java:108)
+117.2s	114		org.apache.lucene.index.StandardDirectoryReader.open(StandardDirectoryReader.java:73)
+117.2s	115		org.apache.lucene.index.DirectoryReader.open(DirectoryReader.java:109)
+117.2s	116		org.apache.lucene.index.DirectoryReader.open(DirectoryReader.java:61)
+117.2s	117		io.anserini.index.IndexReaderUtils.getReader(IndexReaderUtils.java:185)
+117.2s	118	
+119.6s	119	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+119.6s	120	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+119.7s	121	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+119.7s	122	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+120.6s	123	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+120.7s	124	[NbConvertApp] Writing 28277 bytes to __notebook__.ipynb
+123.5s	125	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+124.0s	126	[NbConvertApp] Writing 349798 bytes to __results__.html

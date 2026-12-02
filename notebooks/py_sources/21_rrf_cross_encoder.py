@@ -87,18 +87,32 @@ print('500 queries; top 100 pages each; 50,000 pairs; no new BM25 searches', flu
 
 # %%
 print('Installing dependencies...', flush=True)
+# Pin the reader and Transformers together: capping Transformers at v4 lets
+# pip choose an older Pyserini/Lucene that cannot read this index's format.
 subprocess.run(['python', '-m', 'pip', 'install', '-q',
-                'pyserini', 'install-jdk', 'transformers>=4.45,<5'], check=True)
+                'pyserini==2.5.0', 'install-jdk', 'transformers==5.25.0'], check=True)
+assert version('pyserini') == '2.5.0' and version('transformers') == '5.25.0'
+print('Pinned packages: Pyserini', version('pyserini'),
+      'Transformers', version('transformers'), flush=True)
 import jdk
 java_home = jdk.install('21', path='/tmp/jdk')
 os.environ['JAVA_HOME'] = java_home
 os.environ['PATH'] = f'{java_home}/bin:' + os.environ['PATH']
+import importlib.util
+pyserini_root = Path(importlib.util.find_spec('pyserini').origin).parent
+bundled_jars = pyserini_root / 'resources' / 'jars'
+assert list(bundled_jars.glob('anserini-*.jar')), bundled_jars
+os.environ['ANSERINI_CLASSPATH'] = str(bundled_jars)
 import jnius_config
-if not jnius_config.vm_running:
-    jnius_config.add_options('-Xmx12g')
+assert not jnius_config.vm_running, 'Start a fresh Save & Run All version so the pinned Java library is loaded'
+jnius_config.add_options('-Xmx12g')
 # Only read stored pages: importing the search package can initialize unrelated
 # optional encoders (including an OpenAI client) in some Pyserini releases.
 from pyserini.index.lucene import LuceneIndexReader
+from pyserini.pyclass import autoclass
+lucene_version = str(autoclass('org.apache.lucene.util.Version').LATEST.toString())
+print('Loaded Lucene:', lucene_version, 'from', bundled_jars, flush=True)
+assert tuple(map(int, lucene_version.split('.')[:2])) >= (10, 4), 'Lucene reader is too old for this index'
 index_reader = LuceneIndexReader(str(INDEX))
 assert int(index_reader.reader.numDocs()) == config['index_documents']
 probe_id = baseline[qids[0]][0]
@@ -108,7 +122,7 @@ print('Stored-page access ready; no external embedding API is used', flush=True)
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 tokenizer = AutoTokenizer.from_pretrained(config['model'], revision=config['revision'])
 model = AutoModelForSequenceClassification.from_pretrained(
-    config['model'], revision=config['revision'], torch_dtype=torch.float32).to('cuda:0').eval()
+    config['model'], revision=config['revision'], dtype=torch.float32).to('cuda:0').eval()
 assert model.config._commit_hash == config['revision'] and model.config.num_labels == 1
 print('Index and reranker ready:', config['model'], config['revision'], flush=True)
 
@@ -232,6 +246,7 @@ manifest = {'config_sha256': config_hash, 'qids': 500, 'pairs': 50000,
             'bootstrap': {'resamples': 10000, 'seed': 42, 'unit': 'query'},
             'packages': {p: version(p) for p in ['torch', 'transformers', 'pyserini']},
             'python': platform.python_version(), 'gpu': torch.cuda.get_device_name(0),
+            'lucene_version': lucene_version,
             'interpretation': 'Exploratory on batch 01; model trained on MS MARCO, no ToT fine-tuning; fresh confirmation required'}
 (OUT / 'rrf-reranker-metrics.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
 (OUT / 'rrf-reranker-perquery.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in results), encoding='utf-8')

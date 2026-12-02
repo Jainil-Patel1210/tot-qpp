@@ -1,0 +1,16 @@
+{
+  "pyserini": "2.5.0",
+  "transformers": "5.25.0",
+  "pyserini_artifact": "pyserini-2.5.0.tar.gz",
+  "artifact_sha256_verified": "cb378fb7996927b280e9c3affc08fdf35d0556aaf3da59319aa2f7d786c6de8b",
+  "bundled_anserini": "2.4.0",
+  "bundled_lucene": "10.5.0",
+  "java_requirement": "21",
+  "Lucene90DocValuesFormat_VERSION_START": 0,
+  "Lucene90DocValuesFormat_VERSION_CURRENT": 2,
+  "observed_failing_index_format": 2,
+  "evidence": "Official PyPI sdist hash, bundled Anserini POM, javap constants from exact codec class",
+  "experiment_config_unchanged": true,
+  "source_and_cells_compile": true,
+  "full_kaggle_run_verified": false
+}

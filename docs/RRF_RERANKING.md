@@ -10,6 +10,16 @@ The updated notebook imports `LuceneIndexReader` directly from `pyserini.index.l
 
 Re-import the updated local Notebook 21 with the same two inputs and GPU/Internet settings, then Save & Run All. This failed version produced only the config file, so there are no completed reranking rows to resume. Local source/cell compilation and a guarded dependency-cell interface test passed while search, encoder and OpenAI imports were explicitly blocked. Full Kaggle dependency loading and GPU inference still require the rerun.
 
+## Version 2 index-format failure and pinned fix
+
+The second run failed after 124.8 seconds when opening the index, before model loading/scoring. Its reader rejected `_7_Lucene90_0.dvm` format version 2, accepting only version 0. The OpenAI-import problem was no longer present. The notebook's old `transformers<5` constraint allowed pip to choose a Pyserini release with an older Lucene reader; recent Pyserini releases require Transformers 5. The setup should have pinned the compatible stack instead of leaving Pyserini unpinned.
+
+The corrected install is **`pyserini==2.5.0` with `transformers==5.25.0`**. Verified the [official Pyserini 2.5.0 artifact](https://pypi.org/project/pyserini/2.5.0/) against PyPI's SHA-256, inspected its bundled Anserini 2.4.0 POM (Lucene 10.5.0, Java 21), and inspected the exact codec class: `Lucene90DocValuesFormat` supports versions 0 through 2. Compatibility evidence is saved in `results/failures/notebook21-compatibility-check.json`; the original log is `results/failures/notebook21-v2-log.txt`.
+
+The notebook now uses the pinned bundled jar directory explicitly, requires a fresh JVM, prints package/Lucene versions before index opening, checks Lucene >=10.4, and records Lucene version in its output. It retains direct stored-page access and uses Transformers 5's `dtype=torch.float32` argument. Experiment config, model revision, rankings and token budget are unchanged. No index rebuild is indicated by the observed version mismatch. Exact opening of the private index and GPU inference still require Kaggle; artifact/codec compatibility was verified locally, not the complete runtime.
+
+Import the latest local Notebook 21 and use a **fresh Save & Run All** version with the same two inputs, GPU T4 and Internet. Do not reuse an interactive session whose JVM has already loaded the old jar. Expected startup: `Pinned packages: Pyserini 2.5.0 Transformers 5.25.0`, followed by `Loaded Lucene: 10.5.0`. Neither failed run has completed scoring rows to resume.
+
 ## Execute on Kaggle GPU
 
 1. Import `notebooks/21_rrf_cross_encoder.ipynb` and name it `tot-21-rrf-cross-encoder`.
