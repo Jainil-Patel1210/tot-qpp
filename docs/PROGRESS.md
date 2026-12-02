@@ -25,6 +25,7 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 | 18 — Frozen-selector test | Apply the previously fitted batch-00 ridge to batch-01 features | Completed locally with original weights; no fitting or tuning | Selector DCG 0.2398; gain over fixed description +0.01491, 95% interval [0.00190, 0.02842] |
 | 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | Completed and validated; 300 outputs on 100 train qids in 29.35 minutes on T4 | All 100 FP16 outputs reproduce the previous baseline; retrieval evaluated in Notebook 20 |
 | 20 — Model-size retrieval | Measure paired BM25 outcomes for the three generation conditions | Completed and validated; 300 outcomes, no fallbacks, all paired intervals recomputed | 7B INT8 DCG 0.4194 vs 3B FP16 0.3964, gain CI [-0.0376, 0.0823]; S@1000 0.87 vs 0.89. Upgrade not established; see `docs/MODEL_SIZE_PILOT.md` |
+| 21 — RRF semantic reranking | Test whether a fixed cross-encoder improves the top 100 pages after fusion | Kaggle GPU notebook prepared; private index + Notebook 17 output; 50,000 query/page pairs | Exploratory on batch 01; preserve candidate coverage and confirm any chosen recipe on unused qids 1001–1500; see `docs/RRF_RERANKING.md` |
 
 ## Current research status
 
@@ -44,6 +45,7 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 1. Write the report around the strong, reproducible variant-generation result and the qualified QPP/selection findings. Include paired uncertainty and the success-cutoff tradeoffs; do not present the 0.0126 dev DCG gain as established.
 2. Independent batch-01 evaluation is complete; preserve the original weights and recorded primary/secondary results. No rerun of Notebooks 16–18 is required.
 3. Use fixed RRF as a strong three-search baseline for subsequent improvements. Any method chosen using batch-01 observations needs a fresh unused query set for confirmation; language transfer remains optional scope.
+4. Run Notebook 21's bounded semantic reranking experiment on the existing RRF candidates, then decide whether it warrants the reserved fresh-batch confirmation. No new BM25 searches are required for this exploratory run.
 
 ## Recording rule for each next run
 

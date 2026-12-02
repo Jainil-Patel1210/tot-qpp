@@ -2,6 +2,8 @@
 
 Updated 1 December 2026. Scope: English NTCIR-19 tip-of-the-tongue (ToT) known-item retrieval. This is an experiment plan, not a claim that the proposed changes improve measured performance. The [official task](https://ntcir-tot.github.io/guidelines) ranks Wikipedia page IDs for a single target item; our primary outcome is mean DCG across queries, with RR and S@1/10/100/1000 reported alongside it. Results from TREC 2025 or other collections are motivation, not directly comparable scores.
 
+**2 December checkpoint:** The independent frozen test and fixed RRF analysis below are complete; RRF is the strongest measured system on batch 01 (DCG 0.2638). The 3B/7B pilot did not establish an upgrade. Notebook 21 now tests bounded semantic reranking on the existing RRF candidates; it is exploratory on this examined batch, with unused qids 1001–1500 reserved for confirmation. See `docs/RRF_RERANKING.md` and `docs/HELDOUT_BATCH_01_RESULTS.md`. The initial priority table below is retained as experiment history.
+
 ## What the present results say
 
 | Dev system (500 qids) | DCG | S@1000 | Interpretation |
