@@ -1,0 +1,28 @@
+{
+  "source_docx_sha256": "f0dd338b89497192f3ae35a78832b5cf305a47c67f3fe0d27a1ceb1457aa5f6f",
+  "latex_sha256": "47b7de0f392560fe0d275e12c8a033b7ae883251fbbd3636969d27a0725a5896",
+  "preserved_blocks_and_cells": 215,
+  "tables": 5,
+  "figures": 2,
+  "equations": 2,
+  "references": 10,
+  "content_policy": "All body prose, references, table cells and captions copied from the checked Word draft; native LaTeX section numbering, citations, equations and vector figures.",
+  "pdf_sha256": "99dcf58e31462737a9163d22d51bc602c7e0ac990cad118f5d316d5261c83eef",
+  "pdf_pages": 6,
+  "compiler": "bundled Tectonic / IEEEtran conference class",
+  "visual_inspection": "All six final pages inspected; partition table and long identifiers corrected; no clipping or overlap; all table headers visible. Final line-ending-only rebuild produces pixel-identical pages.",
+  "overfull_boxes": 0,
+  "unresolved_references": 0,
+  "fonts_embedded": {
+    "/IHAIZV+NimbusRomNo9L-Regu": true,
+    "/BZIVMZ+NimbusRomNo9L-MediItal": true,
+    "/IXFAWU+NimbusRomNo9L-Medi": true,
+    "/TQTHRL+NimbusRomNo9L-ReguItal": true,
+    "/YEUUOC+CMR10": true,
+    "/AKHCZK+CMR7": true,
+    "/VDVGTR+CMMI10": true,
+    "/CAFSZL+NimbusMonL-Regu": true,
+    "/DDIEWW+CMEX10": true,
+    "/FKPJSN+CMMI7": true
+  }
+}

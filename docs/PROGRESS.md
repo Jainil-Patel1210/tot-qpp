@@ -45,6 +45,8 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 
 The IEEE-style course-project draft is saved as `docs/report/IR_Project_Report_Draft.docx` and the matching PDF. The six-page version contains five results/protocol tables, two figures, native equations, and ten numbered references. Results are drawn directly from the saved JSON artifacts; `report_evidence.json` records source hashes. All exported pages were visually inspected after fixing table pagination and balancing the final columns. Notebook 21 remains explicitly pending, and the report distinguishes the public-training holdout from an official hidden test.
 
+The same content is available in `docs/report/latex/IR_Project_Report.tex` and its compiled six-page PDF. The self-contained IEEEtran source includes the figures and references. All six LaTeX pages were checked; the compile has no overflowing boxes or unresolved references, and its fonts are embedded. Conversion/source/output hashes are in `conversion_verification.json`.
+
 ## Next decisions
 
 1. Review and revise the saved IEEE-style draft as final experiments are validated. It already includes paired uncertainty, negative results, and success-cutoff tradeoffs; the 0.0126 dev DCG gain is not presented as established.

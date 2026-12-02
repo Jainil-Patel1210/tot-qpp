@@ -92,6 +92,8 @@ The six-page [editable report](docs/report/IR_Project_Report_Draft.docx) and [PD
 
 `scripts/build_report_draft.py` builds the document and figures from saved metrics using the bundled document runtime; `scripts/render_report.ps1` exports it with Microsoft Word. Source hashes are recorded in `docs/report/report_evidence.json`. All six exported pages were visually checked.
 
+The same report is also available as a self-contained [LaTeX source](docs/report/latex/IR_Project_Report.tex) and its [compiled PDF](docs/report/latex/IR_Project_Report.pdf). It uses the `IEEEtran` conference class, with native equations, numbered citations and vector figures inside the source. Compile with pdfLaTeX twice or Tectonic; no external images or bibliography file are required. `scripts/build_report_latex.py` reproduces the conversion from the checked Word draft.
+
 ## Full project record
 
 `docs/PROJECT_RECORD.pdf` (source: `docs/PROJECT_RECORD.md`) documents the topic choice, plan, compute per step,
