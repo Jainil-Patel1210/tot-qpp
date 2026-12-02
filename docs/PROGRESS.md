@@ -26,6 +26,7 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 | 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | Completed and validated; 300 outputs on 100 train qids in 29.35 minutes on T4 | All 100 FP16 outputs reproduce the previous baseline; retrieval evaluated in Notebook 20 |
 | 20 — Model-size retrieval | Measure paired BM25 outcomes for the three generation conditions | Completed and validated; 300 outcomes, no fallbacks, all paired intervals recomputed | 7B INT8 DCG 0.4194 vs 3B FP16 0.3964, gain CI [-0.0376, 0.0823]; S@1000 0.87 vs 0.89. Upgrade not established; see `docs/MODEL_SIZE_PILOT.md` |
 | 21 — RRF semantic reranking | Test whether a fixed cross-encoder improves the top 100 pages after fusion | Kaggle GPU notebook prepared; private index + Notebook 17 output; 50,000 query/page pairs | Exploratory on batch 01; preserve candidate coverage and confirm any chosen recipe on unused qids 1001–1500; see `docs/RRF_RERANKING.md` |
+| 22 — Text-only pre-retrieval selection | Test a one-search alternative using text features alone | Python implementation completed locally; fixed ridge, five grouped train folds, 27 features; wrapper notebook provided | Train OOF DCG 0.3890 vs fixed description 0.3940; gain CI [-0.01998, 0.00981], no improvement established; see `docs/TEXT_ONLY_SELECTOR.md` |
 
 ## Current research status
 
