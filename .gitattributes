@@ -1,0 +1,4 @@
+# Preserve document and figure bytes across Windows/Linux checkouts.
+*.pdf binary
+*.docx binary
+*.png binary

@@ -20,13 +20,13 @@ SIGIR 2026, [arXiv:2604.22661](https://arxiv.org/abs/2604.22661)) from RAG on TR
 
 - **RQ1:** Do reformulated variants of ToT queries beat the original query, and how big is the oracle gap?
 - **RQ2:** Can unsupervised pre-/post-retrieval QPP pick the best variant per query? Do the SIGIR '26 findings transfer?
-- **RQ3:** Does a supervised selector (LightGBM ranker over QPP features + variant type) close more of the oracle gap?
-- **RQ4:** Selection vs. fusion of top variants (RRF); transfer to other languages.
+- **RQ3:** Does a supervised selector over QPP features and variant type close more of the oracle gap? Grouped training-query validation selected ridge regression.
+- **RQ4:** How does selection compare with reciprocal rank fusion (RRF)? Language transfer remains outside the completed scope.
 
 ## Data
 
 NTCIR-19 Tip-of-the-Tongue, English subset: 6,407,814 Wikipedia pages; 4,000 train + 500 dev queries with qrels.
-Results are reported on **dev**.
+Results are reported on **dev** and a separate 500-query holdout within public train (qids 0501–1000). The holdout is not an official hidden test set.
 
 - Guidelines: https://ntcir-tot.github.io/guidelines
 - Data: https://zenodo.org/records/18777084
@@ -35,7 +35,7 @@ Data, indexes and run files are **not** stored in this repo (see `.gitignore`).
 
 ## Compute
 
-Experiments run on Kaggle notebooks (CPU for indexing/retrieval/QPP, GPU only for LLM variant generation).
+Experiments run on Kaggle notebooks (CPU for indexing/retrieval/QPP, GPU for LLM variant generation and the pending semantic reranking experiment). Model fitting and saved-result analyses run locally.
 The BM25 index is built once by `notebooks/01_build_index.ipynb` and stored as a private Kaggle Dataset
 that later notebooks attach.
 
@@ -59,10 +59,12 @@ that later notebooks attach.
 | 13 | `13_targeted_score_qpp.ipynb` | Local CPU | exploratory score-only QPP on rule keywords and the two LLM candidates |
 | 14 | `14_targeted_supervised_selector.ipynb` | Local CPU | train-only model choice among three targeted candidates; completed after Notebook 12 |
 | 15 | `15_nested_cv_validation.ipynb` | Local CPU | five outer and four inner query-group folds validate the full selection procedure on train only |
-| 16 | `16_heldout_llm_variants.ipynb` | Kaggle GPU | generate pinned LLM rewrites for independent train qids 0501–1000; prepared, not yet run |
-| 17 | `17_heldout_targeted_retrieval.ipynb` | Kaggle CPU | retrieve only the three targeted variants for qids 0501–1000; checkpointed, prepared |
-| 18 | `18_heldout_frozen_selector.ipynb` | Local CPU | apply the already-fitted ridge weights to the untouched batch, without retraining; prepared |
-| … | | | |
+| 16 | `16_heldout_llm_variants.ipynb` | Kaggle GPU | completed: pinned LLM rewrites for independent train qids 0501–1000 |
+| 17 | `17_heldout_targeted_retrieval.ipynb` | Kaggle CPU | completed: three targeted variants for qids 0501–1000, with checkpoints |
+| 18 | `18_heldout_frozen_selector.ipynb` | Local CPU | completed: original fitted ridge applied without retraining; fixed RRF evaluated separately |
+| 19–20 | Model-size pilot and retrieval | Kaggle GPU, then CPU | completed: controlled 3B/7B and precision comparisons on 100 train queries |
+| 21 | RRF cross-encoder reranking | Kaggle GPU | prepared and runtime-checked; full quality result pending |
+| 22 | Text-only selector | Local CPU | completed: exploratory grouped train CV; no established quality gain |
 
 ## Results (dev, 500 queries)
 
@@ -83,6 +85,12 @@ that later notebooks attach.
 | Targeted three-variant oracle (rule keywords + two LLM variants) | 0.3891 | 0.2932 | 0.434 | 0.672 |
 | Targeted score-only QPP: mean-normalized score spread | 0.2849 | 0.1994 | 0.304 | 0.514 |
 | Targeted supervised selector: ridge chosen by train CV | 0.3008 | 0.2147 | 0.308 | 0.536 |
+
+## Report draft
+
+The six-page [editable report](docs/report/IR_Project_Report_Draft.docx) and [PDF](docs/report/IR_Project_Report_Draft.pdf) use IEEE conference-paper style, with five tables, two figures and ten numbered references. This 2 December 2026 draft includes the completed dev, frozen-selector, fusion and model-size results. Notebook 21's full reranking result remains pending.
+
+`scripts/build_report_draft.py` builds the document and figures from saved metrics using the bundled document runtime; `scripts/render_report.ps1` exports it with Microsoft Word. Source hashes are recorded in `docs/report/report_evidence.json`. All six exported pages were visually checked.
 
 ## Full project record
 

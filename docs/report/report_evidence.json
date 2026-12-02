@@ -1,0 +1,26 @@
+{
+  "generated_date": "2026-12-02",
+  "format": "IEEE-style two-column course-project draft",
+  "author": "Jainil Patel",
+  "sources_sha256": {
+    "results/variants/llm-rule-dev-comparison.json": "93be8814f2d0e3573203d651eda09ad25140b428a1f53fc2aa9cb0e366a0e0e9",
+    "results/variants/targeted-supervised-dev-metrics.json": "a0abe970613aa5c64f63df2335cb81881dd07849353866610b2bd4e2195217b3",
+    "results/heldout/heldout-batch-01-frozen-selector-metrics.json": "999a26ee637650524eb20d78b5a538aedae5ddefcfc993e5ce12f7995af94e41",
+    "results/heldout/heldout-batch-01-rrf-metrics.json": "cada369064de376f523ed417d20015978339d5794305419c777a3b41f3397b4a",
+    "results/variants/pre-qpp-dev-metrics.json": "dd5ac0bf92e713fc0df353536b858539a801ac85b92c53b3304569b73e852e80",
+    "results/variants/targeted-score-qpp-dev-metrics.json": "344b3d2e872d1a7a5dafde9406d6473a630a1b27ced86c8ebdee03e71f9fb63a",
+    "results/variants/score-qpp-dev-metrics.json": "246260ada3651c4f0bb6ee935ba52aaf65d28dcfe4971a0a3d75617929b9e3ab",
+    "results/variants/supervised-rule-dev-metrics.json": "e1ec2ebee93db8efdc343f075c8cb7bc5be1b948736f39208061dbf83a60af52",
+    "results/train/nested-cv-batch-00-metrics.json": "766d63c32dc7ba4c7ebf7a1bde5b3e98c1f556a2df208b6664697732bc002053",
+    "results/train/model-size-pilot-retrieval-metrics.json": "866d7d298bd7e97bca222a5e3699e72bc8611da3ee45b1439e1412ee97fae069",
+    "results/train/text-only-selector-train-cv-metrics.json": "ec98d862eefc34c43df8af6ff8de3e7da9ba0b10361a22d540ca2bb44fa5be37",
+    "results/baselines/rm3-dev-metrics.json": "7fc0b3eb570011596236c4506514848377f9ee943fae57acd5c6c85ece7cb718",
+    "results/variants/dev-headroom-audit.json": "726382f55d2100a899baa54c3b17a45930a5a3ee81e00db554220eb33d758cd1"
+  },
+  "reranking_status": "pending; no quality result included",
+  "figures": [
+    "paired_dcg_differences",
+    "heldout_candidate_coverage"
+  ],
+  "reference_count": 10
+}

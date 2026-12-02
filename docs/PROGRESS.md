@@ -41,9 +41,13 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 - **Improvement plan:** `docs/IMPROVEMENT_ROADMAP.md` separates candidate coverage, ranking, selection, and compute cost; it prioritizes the frozen held-out test, fixed rank fusion, and a controlled rewrite/model pilot.
 - **Model-size pilot:** On 100 sampled train qids, 7B INT8 had DCG 0.4194 versus 3B INT8 0.4092 and existing 3B FP16 0.3964. Primary same-precision gain +0.0102 has 95% interval [-0.0559, 0.0760]; neither it nor the practical FP16 comparison establishes an upgrade. Retain the existing pipeline for the frozen test; these train-sample metrics are not comparable to the dev table.
 
+## Report draft
+
+The IEEE-style course-project draft is saved as `docs/report/IR_Project_Report_Draft.docx` and the matching PDF. The six-page version contains five results/protocol tables, two figures, native equations, and ten numbered references. Results are drawn directly from the saved JSON artifacts; `report_evidence.json` records source hashes. All exported pages were visually inspected after fixing table pagination and balancing the final columns. Notebook 21 remains explicitly pending, and the report distinguishes the public-training holdout from an official hidden test.
+
 ## Next decisions
 
-1. Write the report around the strong, reproducible variant-generation result and the qualified QPP/selection findings. Include paired uncertainty and the success-cutoff tradeoffs; do not present the 0.0126 dev DCG gain as established.
+1. Review and revise the saved IEEE-style draft as final experiments are validated. It already includes paired uncertainty, negative results, and success-cutoff tradeoffs; the 0.0126 dev DCG gain is not presented as established.
 2. Independent batch-01 evaluation is complete; preserve the original weights and recorded primary/secondary results. No rerun of Notebooks 16–18 is required.
 3. Use fixed RRF as a strong three-search baseline for subsequent improvements. Any method chosen using batch-01 observations needs a fresh unused query set for confirmation; language transfer remains optional scope.
 4. Run Notebook 21's bounded semantic reranking experiment on the existing RRF candidates, then decide whether it warrants the reserved fresh-batch confirmation. No new BM25 searches are required for this exploratory run.

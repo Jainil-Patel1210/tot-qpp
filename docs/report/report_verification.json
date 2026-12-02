@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "pages": 6,
+  "tables": 5,
+  "figures": 2,
+  "native_equations": 2,
+  "reference_links": 10,
+  "source_hashes_checked": 13,
+  "visual_inspection": "all six final rendered pages; no clipping or overlaps; tables intact; final columns balanced",
+  "renderer": "Microsoft Word",
+  "deliverable_sha256": {
+    "IR_Project_Report_Draft.docx": "f0dd338b89497192f3ae35a78832b5cf305a47c67f3fe0d27a1ceb1457aa5f6f",
+    "IR_Project_Report_Draft.pdf": "b6c61790a616ec252f60105337d898a47179fb9722fc44f16b9f128e6a150fce"
+  }
+}
