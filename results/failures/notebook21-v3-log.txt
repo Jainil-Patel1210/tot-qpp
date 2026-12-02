@@ -1,0 +1,89 @@
+Time
+#
+Log Message
+7.6s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.6s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.6s	3	0.00s - to python to disable frozen modules.
+7.6s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.2s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.2s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.2s	7	0.00s - to python to disable frozen modules.
+8.2s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+16.9s	9	GPU: Tesla T4
+16.9s	10	500 queries; top 100 pages each; 50,000 pairs; no new BM25 searches
+16.9s	11	Installing dependencies...
+57.8s	12	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+57.8s	13	bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+57.8s	14	litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.5.0 which is incompatible.
+57.8s	15	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+57.8s	16	cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which is incompatible.
+57.8s	17	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+57.8s	18	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+57.8s	19	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+58.0s	20	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+58.0s	21	bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+58.0s	22	litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.5.0 which is incompatible.
+58.0s	23	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+58.0s	24	cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which is incompatible.
+58.0s	25	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+58.0s	26	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+58.0s	27	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+58.0s	28	
+58.0s	29	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+58.0s	30	bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+58.0s	31	litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.5.0 which is incompatible.
+58.0s	32	opentelemetry-sdk 1.42.1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+58.0s	33	cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 26.0.1 which is incompatible.
+58.0s	34	gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+58.0s	35	opentelemetry-semantic-conventions 0.63b1 requires opentelemetry-api==1.42.1, but you have opentelemetry-api 1.45.3 which is incompatible.
+58.0s	36	google-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.3 which is incompatible.
+58.2s	37	Pinned packages: Pyserini 2.5.0 Transformers 5.25.0
+64.6s	38	Loaded Lucene: 10.5.0 from /usr/local/lib/python3.13/dist-packages/pyserini/resources/jars
+68.1s	39	Stored-page access ready; no external embedding API is used
+70.6s	40	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+70.6s	41	
+70.6s	42	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+83.9s	43	Traceback (most recent call last):
+83.9s	44	  File "<string>", line 1, in <module>
+83.9s	45	    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+83.9s	46	                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+83.9s	47	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+83.9s	48	    raise_for_execution_errors(nb, output_path)
+83.9s	49	    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+83.9s	50	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+83.9s	51	    raise error
+83.9s	52	papermill.exceptions.PapermillExecutionError: 
+83.9s	53	---------------------------------------------------------------------------
+83.9s	54	Exception encountered at "In [2]":
+83.9s	55	---------------------------------------------------------------------------
+83.9s	56	AttributeError                            Traceback (most recent call last)
+83.9s	57	/tmp/ipykernel_23/2123235939.py in <cell line: 0>()
+83.9s	58	     36 model = AutoModelForSequenceClassification.from_pretrained(
+83.9s	59	     37     config['model'], revision=config['revision'], dtype=torch.float32).to('cuda:0').eval()
+83.9s	60	---> 38 assert model.config._commit_hash == config['revision'] and model.config.num_labels == 1
+83.9s	61	     39 print('Index and reranker ready:', config['model'], config['revision'], flush=True)
+83.9s	62	
+83.9s	63	/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py in __getattribute__(self, key)
+83.9s	64	    665         if key != "attribute_map" and key in super().__getattribute__("attribute_map"):
+83.9s	65	    666             key = super().__getattribute__("attribute_map")[key]
+83.9s	66	--> 667         return super().__getattribute__(key)
+83.9s	67	    668 
+83.9s	68	    669     def validate_output_attentions(self):
+83.9s	69	
+83.9s	70	/usr/local/lib/python3.13/dist-packages/transformers/integrations/heterogeneity/configuration_utils.py in __getattribute__(self, key)
+83.9s	71	    310                 )
+83.9s	72	    311 
+83.9s	73	--> 312         return super().__getattribute__(key)
+83.9s	74	    313 
+83.9s	75	    314     @property
+83.9s	76	
+83.9s	77	AttributeError: 'BertConfig' object has no attribute '_commit_hash'
+83.9s	78	
+86.2s	79	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+86.2s	80	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+86.3s	81	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+86.3s	82	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+87.1s	83	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+87.2s	84	[NbConvertApp] Writing 118367 bytes to __notebook__.ipynb
+89.8s	85	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+90.4s	86	[NbConvertApp] Writing 427913 bytes to __results__.html

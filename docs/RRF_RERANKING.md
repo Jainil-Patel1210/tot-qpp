@@ -2,6 +2,18 @@
 
 Prepared 2 December 2026. RRF is the strongest measured deployable system on batch 01 (DCG 0.263830, Success@10 0.292). The next hypothesis is that a query/document cross-encoder can improve the order of its top 100 candidates. This is a new exploratory extension on a batch already examined; reserve unused train qids 1001–1500 for confirmation of any chosen recipe.
 
+## Current rerun status — version 3 fixed and real model tested
+
+Version 3 successfully loaded Pyserini 2.5.0 / Lucene 10.5.0, opened the private index, read a stored page, and loaded the pinned reranker on T4. It failed only at the notebook's direct access to the removed private attribute `model.config._commit_hash`. This was a notebook assertion bug. Original log: `results/failures/notebook21-v3-log.txt`.
+
+Revision verification now uses the public Hub `snapshot_download` API with the full commit hash, verifies the returned snapshot revision, loads model/tokenizer locally from that folder, and records SHA-256 hashes of every downloaded model/tokenizer file. No private config attribute is used. The model, float32 scoring, RRF candidates and evaluation config remain unchanged. The exact HF Hub 2.5.0, tokenizers 0.23.3 and safetensors 0.8.0 versions used in the real test are pinned too.
+
+**Actual runtime verification passed**, using isolated Python 3.13.9, CPU PyTorch 2.11.0 and Transformers 5.25.0. `scripts/check_notebook21_runtime.py` loads the real model and executes the notebook's own scoring/recovery/evaluation code. It scored a two-pair smoke batch plus a complete 100-document query (32/32/32/4 batches), exercised 34 long-document truncations, verified all 500 real query lengths (maximum 72 BERT tokens), saved/resumed checkpoints without repeated inference, and reproduced baseline metrics/candidate-set invariants. The isolated dependency check reported no broken requirements. Model hashes and test evidence are in `results/failures/notebook21-real-runtime-check.json`.
+
+Test scope: model inference is real on Windows CPU; document text/index calls are fixtures for the local run, and 499 rows are recovery fixtures. The private-index/CUDA model load was confirmed by the user's version-3 log. A complete 50,000-pair Linux/CUDA run has not been executed locally, and the synthetic test's metrics are not experimental retrieval results.
+
+Import the newest Notebook 21 and start a fresh Save & Run All with the same two inputs, T4 and Internet. Before the long loop, it now reads two actual candidate pages and performs real GPU inference, writing `rrf-reranker-preflight.json`. Expected message: **`GPU preflight passed: stored pages, pinned model, tokenizer and finite scores`**. Then normal query checkpoints begin. Include this preflight file in the final output archive.
+
 ## Version 1 import failure and fix
 
 The first run failed after 140 seconds in code cell 2, before model scoring. `from pyserini.search.lucene import LuceneSearcher` imported optional encoder code, which initialized an OpenAI client and raised a missing-credentials exception. This notebook uses no OpenAI embeddings or API calls. The log is preserved in `results/failures/notebook21-v1-log.txt`. PyTorch had already detected Tesla T4; the TensorFlow CUDA warning and pip conflict messages were not the terminating exception.

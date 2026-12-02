@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 import torch
 assert torch.cuda.is_available(), 'Select a GPU for this run'
+DEVICE = 'cuda:0'
 INPUT = Path('/kaggle/input')
 OUT = Path('/kaggle/working')
 
@@ -90,7 +91,8 @@ print('Installing dependencies...', flush=True)
 # Pin the reader and Transformers together: capping Transformers at v4 lets
 # pip choose an older Pyserini/Lucene that cannot read this index's format.
 subprocess.run(['python', '-m', 'pip', 'install', '-q',
-                'pyserini==2.5.0', 'install-jdk', 'transformers==5.25.0'], check=True)
+                'pyserini==2.5.0', 'install-jdk', 'transformers==5.25.0',
+                'huggingface-hub==2.5.0', 'tokenizers==0.23.3', 'safetensors==0.8.0'], check=True)
 assert version('pyserini') == '2.5.0' and version('transformers') == '5.25.0'
 print('Pinned packages: Pyserini', version('pyserini'),
       'Transformers', version('transformers'), flush=True)
@@ -120,11 +122,51 @@ probe = index_reader.doc(probe_id)
 assert probe is not None and probe.raw(), 'Index must contain stored raw documents'
 print('Stored-page access ready; no external embedding API is used', flush=True)
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
-tokenizer = AutoTokenizer.from_pretrained(config['model'], revision=config['revision'])
-model = AutoModelForSequenceClassification.from_pretrained(
-    config['model'], revision=config['revision'], dtype=torch.float32).to('cuda:0').eval()
-assert model.config._commit_hash == config['revision'] and model.config.num_labels == 1
+def load_pinned_reranker(model_id, revision, device, cache_dir):
+    # Verify the public Hub snapshot, not a private Transformers config field.
+    from huggingface_hub import snapshot_download
+    snapshot = Path(snapshot_download(
+        repo_id=model_id, revision=revision, cache_dir=str(cache_dir),
+        allow_patterns=['config.json', 'model.safetensors', 'tokenizer.json',
+                        'tokenizer_config.json', 'special_tokens_map.json', 'vocab.txt']))
+    assert snapshot.name == revision, ('Unexpected snapshot revision', snapshot)
+    for name in ['config.json', 'model.safetensors', 'tokenizer.json']:
+        assert (snapshot / name).is_file(), ('Missing pinned model file', name)
+    tokenizer = AutoTokenizer.from_pretrained(str(snapshot), local_files_only=True)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        str(snapshot), local_files_only=True, dtype=torch.float32).to(device).eval()
+    hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in snapshot.iterdir() if p.is_file()}
+    return tokenizer, model, {'resolved_revision': snapshot.name, 'files_sha256': hashes}
+
+
+def score_documents(query, docs, tokenizer, model, device, max_tokens):
+    lengths = tokenizer([query] * len(docs), docs, add_special_tokens=True,
+                        truncation=False, return_length=True, verbose=False)['length']
+    truncated_pairs = sum(n > max_tokens for n in lengths)
+    features = tokenizer([query] * len(docs), docs, padding=True, truncation='only_second',
+                         max_length=max_tokens, return_tensors='pt').to(device)
+    with torch.inference_mode():
+        logits = model(**features).logits
+    assert logits.ndim == 2 and tuple(logits.shape) == (len(docs), 1), logits.shape
+    scores = logits[:, 0].float().cpu().tolist()
+    assert all(math.isfinite(v) for v in scores), 'Nonfinite reranker scores'
+    return scores, truncated_pairs
+
+
+tokenizer, model, model_snapshot = load_pinned_reranker(
+    config['model'], config['revision'], DEVICE, Path('/tmp/rrf21-hf-cache'))
 print('Index and reranker ready:', config['model'], config['revision'], flush=True)
+# Exercise real tokenization, page access and GPU inference before the long run.
+smoke_query = texts[qids[0], 'llm_description']
+smoke_docs = [json.loads(index_reader.doc(d).raw())['contents'] for d in baseline[qids[0]][:2]]
+smoke_scores, _ = score_documents(smoke_query, smoke_docs, tokenizer, model, DEVICE,
+                                 config['max_pair_tokens'])
+preflight = {'passed': True, 'pairs_scored': 2, 'scores': smoke_scores,
+             'model_snapshot': model_snapshot, 'lucene_version': lucene_version,
+             'packages': {p: version(p) for p in ['torch', 'transformers', 'pyserini']}}
+(OUT / 'rrf-reranker-preflight.json').write_text(json.dumps(preflight, indent=2), encoding='utf-8')
+print('GPU preflight passed: stored pages, pinned model, tokenizer and finite scores', flush=True)
 
 # %%
 checkpoint = OUT / 'rrf-reranker-checkpoint.jsonl'
@@ -178,15 +220,9 @@ with checkpoint.open('w', encoding='utf-8') as f:
         truncated_pairs = 0
         for start in range(0, 100, config['batch_size']):
             docs = doc_texts[start:start + config['batch_size']]
-            # Tokenize once without truncation to count document-budget exceedances.
-            lengths = tokenizer([query] * len(docs), docs, add_special_tokens=True,
-                                truncation=False, return_length=True)['length']
-            truncated_pairs += sum(n > config['max_pair_tokens'] for n in lengths)
-            features = tokenizer([query] * len(docs), docs, padding=True, truncation='only_second',
-                                 max_length=config['max_pair_tokens'], return_tensors='pt').to('cuda:0')
-            with torch.inference_mode():
-                logits = model(**features).logits.reshape(-1).float().cpu().tolist()
-            assert len(logits) == len(docs) and all(math.isfinite(v) for v in logits)
+            logits, truncated = score_documents(query, docs, tokenizer, model, DEVICE,
+                                                config['max_pair_tokens'])
+            truncated_pairs += truncated
             score_list.extend(logits)
         permutation = sorted(range(100), key=lambda j: (-score_list[j], j))
         row = {'qid': qid, 'config_sha256': config_hash,
@@ -245,8 +281,10 @@ manifest = {'config_sha256': config_hash, 'qids': 500, 'pairs': 50000,
             'metrics': aggregate, 'paired_vs_rrf': paired,
             'bootstrap': {'resamples': 10000, 'seed': 42, 'unit': 'query'},
             'packages': {p: version(p) for p in ['torch', 'transformers', 'pyserini']},
-            'python': platform.python_version(), 'gpu': torch.cuda.get_device_name(0),
+            'python': platform.python_version(), 'device': DEVICE,
+            'gpu': torch.cuda.get_device_name(0) if DEVICE.startswith('cuda') else None,
             'lucene_version': lucene_version,
+            'model_snapshot': model_snapshot,
             'interpretation': 'Exploratory on batch 01; model trained on MS MARCO, no ToT fine-tuning; fresh confirmation required'}
 (OUT / 'rrf-reranker-metrics.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
 (OUT / 'rrf-reranker-perquery.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in results), encoding='utf-8')
