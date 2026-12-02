@@ -99,6 +99,8 @@ The fitted ridge coefficients, intercept, feature order, and scaling parameters 
 Nested cross-validation on the same 500 train qids reached DCG 0.3990 versus fixed LLM description 0.3940; its paired 95% bootstrap interval for the difference is [-0.0136, 0.0235]. This is further evidence that the selector's small gain is uncertain, not an independent external test.
 The independent batch-01 Kaggle inputs and output handoff are listed in `docs/HELDOUT_BATCH_01.md`.
 
+On the independent 500-query batch (train qids 0501–1000), frozen selection reached DCG **0.2398** versus the predeclared fixed-description baseline **0.2249**; paired gain +0.01491, 95% interval [0.00190, 0.02842]. The predeclared equal-weight RRF baseline reached **0.2638**, exceeding the selector by +0.02399 with secondary interval [0.00679, 0.04113]. These are different queries from the dev table. Normalized LLM keywords reached 0.2352 here, and the selector's small gain over that fixed type remains uncertain. See `docs/HELDOUT_BATCH_01_RESULTS.md` for all metrics and tradeoffs.
+
 ## Repository layout
 
 ```

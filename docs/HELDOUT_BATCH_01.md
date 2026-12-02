@@ -2,6 +2,8 @@
 
 Purpose: test the ridge selector already fitted on train qids `0001`–`0500` using untouched qids `0501`–`1000`. Keep `results/models/targeted-ridge-weights.json` unchanged until the first held-out result is recorded. This is a test of generalization, not a training run.
 
+**Completed 2 December 2026.** Notebook 17 was validated, Notebook 18 executed locally with frozen weights, and the predeclared RRF comparison completed. See `docs/HELDOUT_BATCH_01_RESULTS.md` for results and interpretation. Steps below are retained for reproducibility; a new run is not required.
+
 ## 1. Generate LLM rewrites on Kaggle GPU
 
 Completed and validated on 1 December 2026: 1,000 distinct nonempty rewrites for qids 0501–1000, generation time 40.2 minutes, all four code cells executed without notebook errors. Model revision and code match the prepared recipe. The executed notebook, manifest, and quality checks are saved; continue with Step 2.

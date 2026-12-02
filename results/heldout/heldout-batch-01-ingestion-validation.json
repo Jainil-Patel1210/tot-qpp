@@ -1,0 +1,15 @@
+{
+  "qids": 500,
+  "rows": 1500,
+  "code_matches_prepared": true,
+  "notebook_errors": 0,
+  "source_hashes_match": true,
+  "normalization_and_texts_match": true,
+  "aggregates_recomputed": true,
+  "consistent_observed_target_ids": 383,
+  "common_misses": 117,
+  "archive_sha256": "20c971ca6d67a75755a1f8fb5660a982edbe798d67e690ddd1ad8c0c85007bfd",
+  "rankings_sha256": "81ac5c5c7909f6c796e845aee030b6ce180aa9c736eedb94991033a2d7a101bd",
+  "executed_notebook_sha256": "a5cde2f33da3bd1055336f07ff949b9597be08908021ec7d8ddea3cf558b05eb",
+  "limitation": "No full qrels locally; observed target IDs cross-checked between lists; single-target count verified from executed notebook."
+}

@@ -1,0 +1,377 @@
+{
+  "protocol": "secondary equal-weight RRF k=60 predeclared before batch-01 labels; no tuning",
+  "rank_ties": "descending float RRF score, then lexicographic document ID",
+  "primary_result_recorded_first": true,
+  "qids": 500,
+  "k": 60,
+  "depth": 1000,
+  "candidate_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "metrics": {
+    "fixed_description": {
+      "DCG": 0.22493433030654478,
+      "RR": 0.13999976832242886,
+      "S@1": 0.09,
+      "S@10": 0.212,
+      "S@100": 0.428,
+      "S@1000": 0.672
+    },
+    "fixed_keywords": {
+      "DCG": 0.14692793055810074,
+      "RR": 0.08014973789046863,
+      "S@1": 0.044,
+      "S@10": 0.148,
+      "S@100": 0.298,
+      "S@1000": 0.51
+    },
+    "fixed_llm_keywords_normalized": {
+      "DCG": 0.23518555001269154,
+      "RR": 0.15907515774645145,
+      "S@1": 0.112,
+      "S@10": 0.246,
+      "S@100": 0.422,
+      "S@1000": 0.638
+    },
+    "frozen_selector": {
+      "DCG": 0.23984443230248428,
+      "RR": 0.1621703370544907,
+      "S@1": 0.116,
+      "S@10": 0.224,
+      "S@100": 0.424,
+      "S@1000": 0.658
+    },
+    "fixed_rrf": {
+      "DCG": 0.2638299311692646,
+      "RR": 0.17821219698322693,
+      "S@1": 0.12,
+      "S@10": 0.292,
+      "S@100": 0.5,
+      "S@1000": 0.684
+    }
+  },
+  "paired_comparisons": {
+    "fixed_rrf_vs_fixed_description": {
+      "DCG": {
+        "mean_difference": 0.03889560086271986,
+        "paired_bootstrap_95pct_CI": [
+          0.021774982256497103,
+          0.05628171344237469
+        ],
+        "wins": 204,
+        "losses": 123,
+        "ties": 173
+      },
+      "RR": {
+        "mean_difference": 0.03821242866079807,
+        "paired_bootstrap_95pct_CI": [
+          0.01736409805560028,
+          0.059376340346768
+        ],
+        "wins": 204,
+        "losses": 123,
+        "ties": 173
+      },
+      "S@1": {
+        "mean_difference": 0.03,
+        "paired_bootstrap_95pct_CI": [
+          0.004,
+          0.056
+        ],
+        "wins": 31,
+        "losses": 16,
+        "ties": 453
+      },
+      "S@10": {
+        "mean_difference": 0.08,
+        "paired_bootstrap_95pct_CI": [
+          0.05,
+          0.11
+        ],
+        "wins": 52,
+        "losses": 12,
+        "ties": 436
+      },
+      "S@100": {
+        "mean_difference": 0.072,
+        "paired_bootstrap_95pct_CI": [
+          0.044,
+          0.102
+        ],
+        "wins": 48,
+        "losses": 12,
+        "ties": 440
+      },
+      "S@1000": {
+        "mean_difference": 0.012,
+        "paired_bootstrap_95pct_CI": [
+          -0.014,
+          0.04
+        ],
+        "wins": 25,
+        "losses": 19,
+        "ties": 456
+      }
+    },
+    "fixed_rrf_vs_frozen_selector": {
+      "DCG": {
+        "mean_difference": 0.023985498866780364,
+        "paired_bootstrap_95pct_CI": [
+          0.006790995197846718,
+          0.041128673511247785
+        ],
+        "wins": 195,
+        "losses": 127,
+        "ties": 178
+      },
+      "RR": {
+        "mean_difference": 0.01604185992873622,
+        "paired_bootstrap_95pct_CI": [
+          -0.004581154503014458,
+          0.036549217174978256
+        ],
+        "wins": 195,
+        "losses": 127,
+        "ties": 178
+      },
+      "S@1": {
+        "mean_difference": 0.004,
+        "paired_bootstrap_95pct_CI": [
+          -0.022,
+          0.03
+        ],
+        "wins": 23,
+        "losses": 21,
+        "ties": 456
+      },
+      "S@10": {
+        "mean_difference": 0.068,
+        "paired_bootstrap_95pct_CI": [
+          0.038,
+          0.098
+        ],
+        "wins": 47,
+        "losses": 13,
+        "ties": 440
+      },
+      "S@100": {
+        "mean_difference": 0.076,
+        "paired_bootstrap_95pct_CI": [
+          0.04795000000000005,
+          0.106
+        ],
+        "wins": 49,
+        "losses": 11,
+        "ties": 440
+      },
+      "S@1000": {
+        "mean_difference": 0.026,
+        "paired_bootstrap_95pct_CI": [
+          -0.002,
+          0.056
+        ],
+        "wins": 33,
+        "losses": 20,
+        "ties": 447
+      }
+    },
+    "fixed_rrf_vs_fixed_llm_keywords_normalized": {
+      "DCG": {
+        "mean_difference": 0.028644381156573112,
+        "paired_bootstrap_95pct_CI": [
+          0.012521240036799924,
+          0.04442934106047032
+        ],
+        "wins": 200,
+        "losses": 119,
+        "ties": 181
+      },
+      "RR": {
+        "mean_difference": 0.01913703923677548,
+        "paired_bootstrap_95pct_CI": [
+          -0.0004602644988753336,
+          0.03816976245558625
+        ],
+        "wins": 200,
+        "losses": 119,
+        "ties": 181
+      },
+      "S@1": {
+        "mean_difference": 0.008,
+        "paired_bootstrap_95pct_CI": [
+          -0.016,
+          0.034
+        ],
+        "wins": 23,
+        "losses": 19,
+        "ties": 458
+      },
+      "S@10": {
+        "mean_difference": 0.046,
+        "paired_bootstrap_95pct_CI": [
+          0.02,
+          0.072
+        ],
+        "wins": 35,
+        "losses": 12,
+        "ties": 453
+      },
+      "S@100": {
+        "mean_difference": 0.078,
+        "paired_bootstrap_95pct_CI": [
+          0.05,
+          0.11
+        ],
+        "wins": 49,
+        "losses": 10,
+        "ties": 441
+      },
+      "S@1000": {
+        "mean_difference": 0.046,
+        "paired_bootstrap_95pct_CI": [
+          0.016,
+          0.076
+        ],
+        "wins": 42,
+        "losses": 19,
+        "ties": 439
+      }
+    },
+    "frozen_selector_vs_fixed_llm_keywords_normalized": {
+      "DCG": {
+        "mean_difference": 0.004658882289792748,
+        "paired_bootstrap_95pct_CI": [
+          -0.012090556941607863,
+          0.021772870246140382
+        ],
+        "wins": 122,
+        "losses": 118,
+        "ties": 260
+      },
+      "RR": {
+        "mean_difference": 0.00309517930803926,
+        "paired_bootstrap_95pct_CI": [
+          -0.015291048888920362,
+          0.021741245354964675
+        ],
+        "wins": 122,
+        "losses": 118,
+        "ties": 260
+      },
+      "S@1": {
+        "mean_difference": 0.004,
+        "paired_bootstrap_95pct_CI": [
+          -0.016,
+          0.024
+        ],
+        "wins": 15,
+        "losses": 13,
+        "ties": 472
+      },
+      "S@10": {
+        "mean_difference": -0.022,
+        "paired_bootstrap_95pct_CI": [
+          -0.054,
+          0.008
+        ],
+        "wins": 25,
+        "losses": 36,
+        "ties": 439
+      },
+      "S@100": {
+        "mean_difference": 0.002,
+        "paired_bootstrap_95pct_CI": [
+          -0.032,
+          0.036
+        ],
+        "wins": 38,
+        "losses": 37,
+        "ties": 425
+      },
+      "S@1000": {
+        "mean_difference": 0.02,
+        "paired_bootstrap_95pct_CI": [
+          -0.014,
+          0.054
+        ],
+        "wins": 43,
+        "losses": 33,
+        "ties": 424
+      }
+    },
+    "fixed_llm_keywords_normalized_vs_fixed_description": {
+      "DCG": {
+        "mean_difference": 0.010251219706146744,
+        "paired_bootstrap_95pct_CI": [
+          -0.009868270279159654,
+          0.030331974732615546
+        ],
+        "wins": 168,
+        "losses": 172,
+        "ties": 160
+      },
+      "RR": {
+        "mean_difference": 0.01907538942402259,
+        "paired_bootstrap_95pct_CI": [
+          -0.003255164456882607,
+          0.04140521490507628
+        ],
+        "wins": 168,
+        "losses": 172,
+        "ties": 160
+      },
+      "S@1": {
+        "mean_difference": 0.022,
+        "paired_bootstrap_95pct_CI": [
+          -0.004,
+          0.046
+        ],
+        "wins": 27,
+        "losses": 16,
+        "ties": 457
+      },
+      "S@10": {
+        "mean_difference": 0.034,
+        "paired_bootstrap_95pct_CI": [
+          -0.002,
+          0.07
+        ],
+        "wins": 49,
+        "losses": 32,
+        "ties": 419
+      },
+      "S@100": {
+        "mean_difference": -0.006,
+        "paired_bootstrap_95pct_CI": [
+          -0.044,
+          0.032
+        ],
+        "wins": 46,
+        "losses": 49,
+        "ties": 405
+      },
+      "S@1000": {
+        "mean_difference": -0.034,
+        "paired_bootstrap_95pct_CI": [
+          -0.072,
+          0.004
+        ],
+        "wins": 37,
+        "losses": 54,
+        "ties": 409
+      }
+    }
+  },
+  "union_hits": 383,
+  "union_S@1000_ceiling": 0.766,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 42,
+    "unit": "query"
+  },
+  "interpretation": "Unadjusted secondary intervals. Fixed normalized keywords is the best fixed type observed on this batch, not a newly preregistered primary baseline.",
+  "ranking_source_sha256": "81ac5c5c7909f6c796e845aee030b6ce180aa9c736eedb94991033a2d7a101bd",
+  "target_labels": "Derived from validated single-target ranks; all-common misses stay missing in fusion."
+}

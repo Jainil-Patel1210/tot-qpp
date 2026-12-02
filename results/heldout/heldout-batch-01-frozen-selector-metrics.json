@@ -1,0 +1,52 @@
+{
+  "protocol": "frozen batch-00 ridge; first evaluation on untouched train qids 0501\u20131000",
+  "model_weights_sha256": "af7bd886a9cdcdc04e7b75ff37c459358cd5fa2203061d09caba4921afa76dcf",
+  "qid_sha256": "f741918543427d38e146b07c402f30cadba7ad62a52667e592bbdb2e6fcf8451",
+  "candidate_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "heldout_qids": 500,
+  "selected": {
+    "DCG": 0.23984443230248428,
+    "RR": 0.1621703370544907,
+    "S@1": 0.116,
+    "S@10": 0.224,
+    "S@100": 0.424,
+    "S@1000": 0.658
+  },
+  "fixed_description": {
+    "DCG": 0.22493433030654478,
+    "RR": 0.13999976832242886,
+    "S@1": 0.09,
+    "S@10": 0.212,
+    "S@100": 0.428,
+    "S@1000": 0.672
+  },
+  "three_variant_oracle": {
+    "DCG": 0.3178445925586991,
+    "RR": 0.22921495984659165,
+    "S@1": 0.166,
+    "S@10": 0.342,
+    "S@100": 0.55,
+    "S@1000": 0.766
+  },
+  "selected_type_counts": {
+    "keywords": 48,
+    "llm_keywords_normalized": 150,
+    "llm_description": 302
+  },
+  "paired_vs_fixed_description": {
+    "mean_DCG_difference": 0.014910101995939494,
+    "wins": 75,
+    "losses": 66,
+    "ties": 359,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "bootstrap_95_percentile": [
+      0.0019034088674232785,
+      0.028415611437947495
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "batch_id": 1,
+  "batch_size": 500,
+  "first_qid": "0501",
+  "last_qid": "1000",
+  "qid_sha256": "f741918543427d38e146b07c402f30cadba7ad62a52667e592bbdb2e6fcf8451",
+  "positive_qrels": 500,
+  "rule_sha256": "6bd86c0c44e552e634f17bd851f6cb4bb98e275309cbc72ac68784063df4bfba",
+  "llm_sha256": "fd56f19ea6033d228ff9ee0136b7fbe293085900d268f886f7178496df2a7986",
+  "recovered_rows": 0,
+  "rankings_file": "heldout-targeted-batch-01-rankings.jsonl",
+  "rankings_depth": 1000,
+  "candidate_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "bm25": {
+    "k1": 0.9,
+    "b": 0.4,
+    "depth": 1000
+  },
+  "index_documents": 6407814,
+  "normalization": "same as Notebook 09: split underscores/dashes, deduplicate, cap 35",
+  "fallbacks": [],
+  "metrics": {
+    "keywords": {
+      "DCG": 0.14692793055810074,
+      "RR": 0.08014973789046863,
+      "S@1": 0.044,
+      "S@10": 0.148,
+      "S@100": 0.298,
+      "S@1000": 0.51
+    },
+    "llm_keywords_normalized": {
+      "DCG": 0.23518555001269154,
+      "RR": 0.15907515774645145,
+      "S@1": 0.112,
+      "S@10": 0.246,
+      "S@100": 0.422,
+      "S@1000": 0.638
+    },
+    "llm_description": {
+      "DCG": 0.22493433030654478,
+      "RR": 0.13999976832242886,
+      "S@1": 0.09,
+      "S@10": 0.212,
+      "S@100": 0.428,
+      "S@1000": 0.672
+    },
+    "three_variant_oracle": {
+      "DCG": 0.3178445925586991,
+      "RR": 0.22921495984659165,
+      "S@1": 0.166,
+      "S@10": 0.342,
+      "S@100": 0.55,
+      "S@1000": 0.766
+    }
+  }
+}
