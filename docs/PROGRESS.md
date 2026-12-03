@@ -44,7 +44,9 @@ Current snapshot: 3 December 2026. This file is the quick status view. `docs/not
 - **Model-size pilot:** On 100 sampled train qids, 7B INT8 had DCG 0.4194 versus 3B INT8 0.4092 and existing 3B FP16 0.3964. Primary same-precision gain +0.0102 has 95% interval [-0.0559, 0.0760]; neither it nor the practical FP16 comparison establishes an upgrade. Retain the existing pipeline for the frozen test; these train-sample metrics are not comparable to the dev table.
 - **Semantic reranking:** The fixed MS MARCO cross-encoder gives the highest batch-01 point DCG (0.270375), but its gain over RRF is uncertain: +0.006545, interval [-0.015646, 0.028878], 110 wins/108 losses/282 ties. S@10 rises by ten queries overall, S@1 falls by two, and S@100/S@1000 stay fixed. Nearly all pairs (99.826%) are truncated to leading-page text. Preserve this exploratory result and retain RRF as the simpler reference; no new generalization claim follows.
 
-## Report draft
+## Final report
+
+The final seven-page IEEE report is `docs/report/final/IR_Project_Report.pdf`, with self-contained LaTeX alongside it. It includes student ID202301205 and the repository link at the top, six main-paper references, and a native Times-family TikZ architecture diagram with separate PNG/PDF/LaTeX exports. Dates, draft labels and model revision hashes are removed. Completed fusion-pilot results are explicitly exploratory; queued Notebook24 is excluded by user decision. All pages and the separate diagram were inspected. Earlier drafts below are historical snapshots.
 
 The IEEE-style course-project draft is saved as `docs/report/IR_Project_Report_Draft.docx` and the matching PDF, with the same content in `docs/report/latex/`. It contains five results/protocol tables, two figures, native equations, and ten numbered references. Results are drawn directly from saved JSON; `report_evidence.json` records source hashes. The report now includes Notebook 21's completed exploratory result and distinguishes the public-training holdout from an official hidden test.
 
@@ -52,7 +54,7 @@ The same content is available in `docs/report/latex/IR_Project_Report.tex` and i
 
 ## Next decisions
 
-1. **Report edits are paused at the user's request.** Keep the manuscript, LaTeX source and PDFs unchanged until the execution choices are finalized; continue updating experiment records.
+1. The user finalized report scope using completed work and excluded queued Notebook24. Use the final report and diagram package under `docs/report/final/`; do not wait for that job or add unvalidated confirmation claims.
 2. Independent batch-01 evaluation is complete; preserve the original weights and recorded primary/secondary results. No rerun of Notebooks 16–18 is required.
 3. Use fixed RRF as a strong three-search baseline for subsequent improvements. Any method chosen using batch-01 observations needs a fresh unused query set for confirmation; language transfer remains optional scope.
 4. Notebook 21 is complete. Saved-score hybrid fusion now gives a promising exploratory improvement on batch 01; the best explored 75/25 CE/RRF blend improves DCG by 0.049667 (unadjusted interval [0.030192, 0.069155]), but the method/weight was selected on examined queries. Freeze the recipe in `configs/confirmation_batch02.json`, generate fresh qids 1001–1500 with Notebook 24, then retrieve and confirm without retuning. Full-grid outputs are in `results/fusion-pilot/`.

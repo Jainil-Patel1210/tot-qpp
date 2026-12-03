@@ -88,7 +88,13 @@ that later notebooks attach.
 | Targeted score-only QPP: mean-normalized score spread | 0.2849 | 0.1994 | 0.304 | 0.514 |
 | Targeted supervised selector: ridge chosen by train CV | 0.3008 | 0.2147 | 0.308 | 0.536 |
 
-## Report draft
+## Final report
+
+The submission version is the [final IEEE PDF](docs/report/final/IR_Project_Report.pdf) and [self-contained LaTeX source](docs/report/final/IR_Project_Report.tex). It includes Jainil Patel's student ID 202301205, the repository link at the top, six main research-paper references, and a native TikZ architecture diagram. Report dates and model-revision hashes are omitted. Completed fusion-pilot results are explicitly exploratory; queued Notebook 24 and its confirmation results are excluded.
+
+The architecture is also supplied separately as [PNG](docs/report/final/Architecture_Diagram.png), [vector PDF](docs/report/final/Architecture_Diagram.pdf), and [standalone LaTeX](docs/report/final/Architecture_Diagram.tex). [Download the full package](docs/report/final/Final_Report_Package.zip). Build source: `scripts/finalize_report.py`. The earlier Word/LaTeX drafts below are historical snapshots.
+
+## Earlier report draft
 
 The [editable report](docs/report/IR_Project_Report_Draft.docx) and [PDF](docs/report/IR_Project_Report_Draft.pdf) use IEEE conference-paper style, with five tables, two figures and ten numbered references. This 3 December 2026 draft includes the completed dev, frozen-selector, fusion, model-size and exploratory semantic reranking results.
 

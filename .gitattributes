@@ -11,3 +11,5 @@ results/fusion-pilot/*.jsonl -text
 configs/confirmation_batch02.json -text
 scripts/fusion_improvement_pilot.py text eol=lf
 notebooks/py_sources/24_confirmation_llm_variants.py text eol=lf
+*.zip binary
+docs/report/final/verification.json -text

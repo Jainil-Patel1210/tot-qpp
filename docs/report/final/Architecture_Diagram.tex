@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{tikz,xcolor}
+\definecolor{navy}{HTML}{173F63}
+\definecolor{tealplot}{HTML}{13776D}
+\paperwidth=21cm \paperheight=13cm
+\textwidth=20cm \textheight=12cm
+\oddsidemargin=\dimexpr .5cm-1in\relax
+\topmargin=\dimexpr .5cm-1in\relax
+\headheight=0pt \headsep=0pt \footskip=0pt
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\special{papersize=21cm,13cm}
+\begin{document}
+\noindent
+
+\begin{tikzpicture}[x=1cm,y=1cm,
+ font=\fontsize{9}{10.5}\selectfont\rmfamily,
+ box/.style={draw=navy,line width=.65pt,rounded corners=2pt,fill=navy!4,
+              align=center,inner sep=5pt},
+ flow/.style={->,>=stealth,line width=.75pt,draw=navy},
+ train/.style={flow,dashed},
+ note/.style={align=center,font=\fontsize{8}{9.5}\selectfont\rmfamily}]
+\path[use as bounding box] (0,0) rectangle (20,12);
+\node[box,text width=2.9cm,minimum height=1cm] (query) at (1.8,10.5)
+ {\textbf{1. Input query}\\Tip-of-the-tongue description};
+\node[box,text width=4cm,minimum height=1cm] (rewrite) at (6.5,10.5)
+ {\textbf{2. Query reformulation}\\Rules + Qwen2.5-3B};
+\node[box,text width=4cm,minimum height=1.7cm] (variants) at (6.5,8.2)
+ {\textbf{Three query variants}\\Rule keywords\\Normalized LLM keywords\\Concise LLM description};
+\node[box,text width=3.7cm,minimum height=1.1cm] (bm25) at (12,8.2)
+ {\textbf{3. Lexical retrieval}\\BM25: $k_1=0.9$, $b=0.4$};
+\node[box,text width=3.7cm,minimum height=1.1cm] (index) at (17,10.5)
+ {\textbf{Wikipedia corpus}\\6,407,814 pages\\Shared Lucene index};
+\node[box,text width=3.7cm,minimum height=1.1cm] (lists) at (17,8.2)
+ {\textbf{Retrieved candidates}\\Three ranked lists\\Top 1,000 per variant};
+\node[box,text width=4.2cm,minimum height=1.25cm] (selector) at (5.5,5.2)
+ {\textbf{4a. Variant selection}\\Post-retrieval QPP\\or fitted ridge selector};
+\node[box,text width=3.7cm,minimum height=1.25cm] (rrf) at (12.5,5.2)
+ {\textbf{4b. Rank fusion}\\Equal-weight RRF, $k=60$\\Merge all three lists};
+\node[box,text width=3.1cm,minimum height=1.25cm,fill=gray!5] (training) at (1.9,2)
+ {\textbf{Offline training}\\500 training queries\\Qrels $\rightarrow$ ridge weights};
+\node[box,text width=3.2cm,minimum height=1.1cm] (selected) at (6.2,2)
+ {\textbf{Selected ranking}\\One existing list\\DCG, RR, S@$k$};
+\node[box,text width=4.6cm,minimum height=2cm,fill=tealplot!7] (ce) at (12.5,2)
+ {\textbf{5. Optional semantic stage}\\MiniLM scores RRF top 100\\CE reranking or CE--RRF blend\\Keep ranks 101--1,000};
+\node[box,text width=3.2cm,minimum height=1.25cm] (output) at (17.8,2)
+ {\textbf{6. Final ranking}\\Top 1,000 pages\\DCG, RR, S@$k$};
+\draw[flow] (query.east)--(rewrite.west);
+\draw[flow] (rewrite.south)--(variants.north);
+\draw[flow] (variants.east)--node[above,note]{Three\\searches}(bm25.west);
+\draw[flow] (index.south)--(17,9.4)--(12,9.4)--(bm25.north);
+\draw[flow] (bm25.east)--(lists.west);
+\draw[flow] (lists.south)--(17,6.5)--(5.5,6.5)--(selector.north);
+\draw[flow] (12.5,6.5)--(rrf.north);
+\fill[navy] (12.5,6.5) circle (1.2pt);
+\draw[train] (training.north)--(1.9,5.2)--(selector.west);
+\draw[flow] (selector.south)--(5.5,3.5)--(6.2,3.5)--(selected.north);
+\draw[flow] (rrf.south)--(ce.north);
+\draw[flow] (rrf.east)--node[above,note]{RRF baseline}(17.8,5.2)--(output.north);
+\draw[flow] (ce.east)--(output.west);
+\node[note,text width=20cm] at (10,.15)
+ {Selection and fusion are alternative experimental paths. Dashed arrows denote offline training.\\
+ Relevance labels are excluded from inference; evaluation uses labels only after rankings are fixed.};
+\end{tikzpicture}
+\end{document}

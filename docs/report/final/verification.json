@@ -1,0 +1,24 @@
+{
+  "author": "Jainil Patel (202301205)",
+  "date_shown": false,
+  "references": "six main research papers only",
+  "notebook24_included": false,
+  "completed_fusion_pilot_included": "exploratory; no independent confirmation claimed",
+  "report_sha256": "3b86a3047e9c33a784b8518968eee97408c0047dd683976197a3041e9b0236aa",
+  "architecture_source_sha256": "13b10d44cc621b5c588198d8de99df21ce1f5f2d3fbcc9215b95ad7837df02e0",
+  "fusion_metrics_sha256": "b79e876d3829492d8b96a471cc04e0e597663fd7bf5d5b9a6860a87a2c9e1a6d",
+  "pages": 7,
+  "tables": 6,
+  "figures": 3,
+  "all_pages_and_standalone_diagram_visually_checked": true,
+  "overfull_boxes": 0,
+  "unresolved_citations": 0,
+  "shared_body_diagram_font_family": "Nimbus Roman / Times",
+  "files_sha256": {
+    "Architecture_Diagram.pdf": "713356335d890d8873e6e1da57ad75f7fefbb352593fdcb6b9c80cc53ac00276",
+    "Architecture_Diagram.png": "44dceaf96b196c9e4b634ff7e69f4b6d99996d4a2bfd1d3e9730fafcebbb1f7b",
+    "Architecture_Diagram.tex": "13b10d44cc621b5c588198d8de99df21ce1f5f2d3fbcc9215b95ad7837df02e0",
+    "IR_Project_Report.pdf": "ba802e3b64f75a9bd56895f092d5cf2e6f60dd1def2481b5cb2d5bb6b5c505c7",
+    "IR_Project_Report.tex": "3b86a3047e9c33a784b8518968eee97408c0047dd683976197a3041e9b0236aa"
+  }
+}
