@@ -1,6 +1,6 @@
 # Project progress
 
-Current snapshot: 2 December 2026. This file is the quick status view. `docs/notes.md` is the dated experiment log; `docs/error_analysis.md` records query-level findings. The PDF project record is an earlier snapshot, so use the Markdown files for current status.
+Current snapshot: 3 December 2026. This file is the quick status view. `docs/notes.md` is the dated experiment log; `docs/error_analysis.md` records query-level findings. The PDF project record is an earlier snapshot, so use the Markdown files for current status.
 
 | Step | Why we ran or prepared it | Status and evidence | Result or next action |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 | 18 — Frozen-selector test | Apply the previously fitted batch-00 ridge to batch-01 features | Completed locally with original weights; no fitting or tuning | Selector DCG 0.2398; gain over fixed description +0.01491, 95% interval [0.00190, 0.02842] |
 | 19 — Model-size pilot | Compare 3B FP16, 3B INT8 and 7B INT8 using the same description prompt | Completed and validated; 300 outputs on 100 train qids in 29.35 minutes on T4 | All 100 FP16 outputs reproduce the previous baseline; retrieval evaluated in Notebook 20 |
 | 20 — Model-size retrieval | Measure paired BM25 outcomes for the three generation conditions | Completed and validated; 300 outcomes, no fallbacks, all paired intervals recomputed | 7B INT8 DCG 0.4194 vs 3B FP16 0.3964, gain CI [-0.0376, 0.0823]; S@1000 0.87 vs 0.89. Upgrade not established; see `docs/MODEL_SIZE_PILOT.md` |
-| 21 — RRF semantic reranking | Test whether a fixed cross-encoder improves the top 100 pages after fusion | V1/V2 setup issues resolved in V3; V3 failed on removed private revision field, now replaced with public snapshot verification; real CPU model/scoring/recovery test passed | Awaiting fresh Kaggle rerun with GPU preflight; no retrieval-quality result yet. See `docs/RRF_RERANKING.md` |
+| 21 — RRF semantic reranking | Test whether a fixed cross-encoder improves the top 100 pages after fusion | Completed and independently validated; 500 qids, 50,000 scores, 63.62 minutes on T4; source/model hashes and all ranked lists/metrics checked | DCG 0.270375 vs RRF 0.263830; gain CI [-0.015646, 0.028878] includes zero. S@10 0.312; S@1 0.116; S@1000 unchanged 0.684. See `docs/RRF_RERANKING.md` |
 | 22 — Text-only pre-retrieval selection | Test a one-search alternative using text features alone | Python implementation completed locally; fixed ridge, five grouped train folds, 27 features; wrapper notebook provided | Train OOF DCG 0.3890 vs fixed description 0.3940; gain CI [-0.01998, 0.00981], no improvement established; see `docs/TEXT_ONLY_SELECTOR.md` |
 
 ## Current research status
@@ -40,19 +40,20 @@ Current snapshot: 2 December 2026. This file is the quick status view. `docs/not
 - **Related work:** The two papers cited in the proposal presentation and other ToT studies are mapped to our experiments in `docs/related_work.md`.
 - **Improvement plan:** `docs/IMPROVEMENT_ROADMAP.md` separates candidate coverage, ranking, selection, and compute cost; it prioritizes the frozen held-out test, fixed rank fusion, and a controlled rewrite/model pilot.
 - **Model-size pilot:** On 100 sampled train qids, 7B INT8 had DCG 0.4194 versus 3B INT8 0.4092 and existing 3B FP16 0.3964. Primary same-precision gain +0.0102 has 95% interval [-0.0559, 0.0760]; neither it nor the practical FP16 comparison establishes an upgrade. Retain the existing pipeline for the frozen test; these train-sample metrics are not comparable to the dev table.
+- **Semantic reranking:** The fixed MS MARCO cross-encoder gives the highest batch-01 point DCG (0.270375), but its gain over RRF is uncertain: +0.006545, interval [-0.015646, 0.028878], 110 wins/108 losses/282 ties. S@10 rises by ten queries overall, S@1 falls by two, and S@100/S@1000 stay fixed. Nearly all pairs (99.826%) are truncated to leading-page text. Preserve this exploratory result and retain RRF as the simpler reference; no new generalization claim follows.
 
 ## Report draft
 
-The IEEE-style course-project draft is saved as `docs/report/IR_Project_Report_Draft.docx` and the matching PDF. The six-page version contains five results/protocol tables, two figures, native equations, and ten numbered references. Results are drawn directly from the saved JSON artifacts; `report_evidence.json` records source hashes. All exported pages were visually inspected after fixing table pagination and balancing the final columns. Notebook 21 remains explicitly pending, and the report distinguishes the public-training holdout from an official hidden test.
+The IEEE-style course-project draft is saved as `docs/report/IR_Project_Report_Draft.docx` and the matching PDF, with the same content in `docs/report/latex/`. It contains five results/protocol tables, two figures, native equations, and ten numbered references. Results are drawn directly from saved JSON; `report_evidence.json` records source hashes. The report now includes Notebook 21's completed exploratory result and distinguishes the public-training holdout from an official hidden test.
 
-The same content is available in `docs/report/latex/IR_Project_Report.tex` and its compiled six-page PDF. The self-contained IEEEtran source includes the figures and references. All six LaTeX pages were checked; the compile has no overflowing boxes or unresolved references, and its fonts are embedded. Conversion/source/output hashes are in `conversion_verification.json`.
+The same content is available in `docs/report/latex/IR_Project_Report.tex` and its compiled six-page PDF. The self-contained IEEEtran source includes the figures and references. All six LaTeX pages were checked for clipping/overlap; there are no unresolved references, and its fonts are embedded. Conversion/source/output hashes and the small internal column-balancing warning are in `conversion_verification.json`.
 
 ## Next decisions
 
 1. Review and revise the saved IEEE-style draft as final experiments are validated. It already includes paired uncertainty, negative results, and success-cutoff tradeoffs; the 0.0126 dev DCG gain is not presented as established.
 2. Independent batch-01 evaluation is complete; preserve the original weights and recorded primary/secondary results. No rerun of Notebooks 16–18 is required.
 3. Use fixed RRF as a strong three-search baseline for subsequent improvements. Any method chosen using batch-01 observations needs a fresh unused query set for confirmation; language transfer remains optional scope.
-4. Run Notebook 21's bounded semantic reranking experiment on the existing RRF candidates, then decide whether it warrants the reserved fresh-batch confirmation. No new BM25 searches are required for this exploratory run.
+4. Notebook 21 is complete. Its small, uncertain gain and added GPU cost do not establish an upgrade over RRF. The report can be finalized with this finding; any further passage/model recipe chosen using batch 01 needs unused-query confirmation before a generalization claim.
 
 ## Recording rule for each next run
 

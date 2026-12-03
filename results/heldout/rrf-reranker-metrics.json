@@ -1,0 +1,114 @@
+{
+  "config_sha256": "a5206740a7f9c44d9e77bd53d1be1be84ea207eeed70dceb38522d3d4f0f021e",
+  "qids": 500,
+  "pairs": 50000,
+  "recovered_queries": 0,
+  "elapsed_minutes_this_run": 63.62,
+  "truncated_pairs": 49913,
+  "metrics": {
+    "rrf": {
+      "DCG": 0.2638299311692646,
+      "RR": 0.17821219698322693,
+      "S@1": 0.12,
+      "S@10": 0.292,
+      "S@100": 0.5,
+      "S@1000": 0.684
+    },
+    "reranked": {
+      "DCG": 0.2703753312402713,
+      "RR": 0.1828672577318472,
+      "S@1": 0.116,
+      "S@10": 0.312,
+      "S@100": 0.5,
+      "S@1000": 0.684
+    }
+  },
+  "paired_vs_rrf": {
+    "DCG": {
+      "mean_difference": 0.006545400071006635,
+      "paired_bootstrap_95pct_CI": [
+        -0.015646158406480145,
+        0.028878400905569437
+      ],
+      "wins": 110,
+      "losses": 108,
+      "ties": 282
+    },
+    "RR": {
+      "mean_difference": 0.004655060748620283,
+      "paired_bootstrap_95pct_CI": [
+        -0.02269719401502647,
+        0.03202314712667009
+      ],
+      "wins": 110,
+      "losses": 108,
+      "ties": 282
+    },
+    "S@1": {
+      "mean_difference": -0.004,
+      "paired_bootstrap_95pct_CI": [
+        -0.036,
+        0.028
+      ],
+      "wins": 33,
+      "losses": 35,
+      "ties": 432
+    },
+    "S@10": {
+      "mean_difference": 0.02,
+      "paired_bootstrap_95pct_CI": [
+        -0.016,
+        0.056
+      ],
+      "wins": 48,
+      "losses": 38,
+      "ties": 414
+    },
+    "S@100": {
+      "mean_difference": 0.0,
+      "paired_bootstrap_95pct_CI": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 500
+    },
+    "S@1000": {
+      "mean_difference": 0.0,
+      "paired_bootstrap_95pct_CI": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 500
+    }
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 42,
+    "unit": "query"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.25.0",
+    "pyserini": "2.5.0"
+  },
+  "python": "3.13.16",
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "lucene_version": "10.5.0",
+  "model_snapshot": {
+    "resolved_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "files_sha256": {
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+      "config.json": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "tokenizer_config.json": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8",
+      "model.safetensors": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae"
+    }
+  },
+  "interpretation": "Exploratory on batch 01; model trained on MS MARCO, no ToT fine-tuning; fresh confirmation required"
+}

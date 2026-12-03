@@ -35,7 +35,7 @@ Data, indexes and run files are **not** stored in this repo (see `.gitignore`).
 
 ## Compute
 
-Experiments run on Kaggle notebooks (CPU for indexing/retrieval/QPP, GPU for LLM variant generation and the pending semantic reranking experiment). Model fitting and saved-result analyses run locally.
+Experiments run on Kaggle notebooks (CPU for indexing/retrieval/QPP, GPU for LLM variant generation and semantic reranking). Model fitting and saved-result analyses run locally.
 The BM25 index is built once by `notebooks/01_build_index.ipynb` and stored as a private Kaggle Dataset
 that later notebooks attach.
 
@@ -63,7 +63,7 @@ that later notebooks attach.
 | 17 | `17_heldout_targeted_retrieval.ipynb` | Kaggle CPU | completed: three targeted variants for qids 0501–1000, with checkpoints |
 | 18 | `18_heldout_frozen_selector.ipynb` | Local CPU | completed: original fitted ridge applied without retraining; fixed RRF evaluated separately |
 | 19–20 | Model-size pilot and retrieval | Kaggle GPU, then CPU | completed: controlled 3B/7B and precision comparisons on 100 train queries |
-| 21 | RRF cross-encoder reranking | Kaggle GPU | prepared and runtime-checked; full quality result pending |
+| 21 | RRF cross-encoder reranking | Kaggle GPU | completed: exploratory DCG 0.2704 vs RRF 0.2638; paired gain interval includes zero |
 | 22 | Text-only selector | Local CPU | completed: exploratory grouped train CV; no established quality gain |
 
 ## Results (dev, 500 queries)
@@ -88,7 +88,7 @@ that later notebooks attach.
 
 ## Report draft
 
-The six-page [editable report](docs/report/IR_Project_Report_Draft.docx) and [PDF](docs/report/IR_Project_Report_Draft.pdf) use IEEE conference-paper style, with five tables, two figures and ten numbered references. This 2 December 2026 draft includes the completed dev, frozen-selector, fusion and model-size results. Notebook 21's full reranking result remains pending.
+The [editable report](docs/report/IR_Project_Report_Draft.docx) and [PDF](docs/report/IR_Project_Report_Draft.pdf) use IEEE conference-paper style, with five tables, two figures and ten numbered references. This 3 December 2026 draft includes the completed dev, frozen-selector, fusion, model-size and exploratory semantic reranking results.
 
 `scripts/build_report_draft.py` builds the document and figures from saved metrics using the bundled document runtime; `scripts/render_report.ps1` exports it with Microsoft Word. Source hashes are recorded in `docs/report/report_evidence.json`. All six exported pages were visually checked.
 
@@ -110,6 +110,8 @@ Nested cross-validation on the same 500 train qids reached DCG 0.3990 versus fix
 The independent batch-01 Kaggle inputs and output handoff are listed in `docs/HELDOUT_BATCH_01.md`.
 
 On the independent 500-query batch (train qids 0501–1000), frozen selection reached DCG **0.2398** versus the predeclared fixed-description baseline **0.2249**; paired gain +0.01491, 95% interval [0.00190, 0.02842]. The predeclared equal-weight RRF baseline reached **0.2638**, exceeding the selector by +0.02399 with secondary interval [0.00679, 0.04113]. These are different queries from the dev table. Normalized LLM keywords reached 0.2352 here, and the selector's small gain over that fixed type remains uncertain. See `docs/HELDOUT_BATCH_01_RESULTS.md` for all metrics and tradeoffs.
+
+An exploratory MS MARCO MiniLM cross-encoder reranked RRF's top 100 pages for all 500 queries in 63.62 minutes on T4. DCG reached **0.2704**, but its gain over RRF has a paired 95% interval **[-0.01565, 0.02888]**, so an improvement is not established. S@10 rose from 0.292 to 0.312, S@1 fell from 0.120 to 0.116, and S@1000 stayed at 0.684. Nearly all document pairs were truncated to fit the 512-token budget. See `docs/RRF_RERANKING.md` for validation and scope.
 
 ## Repository layout
 

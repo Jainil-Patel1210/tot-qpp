@@ -136,7 +136,7 @@ preamble = r'''% Self-contained source: no external figures or bibliography file
 \pagestyle{draftreport}
 \title{QPP-Based Query Variant Selection for\\Tip-of-the-Tongue Retrieval}
 \author{\IEEEauthorblockN{Jainil Patel}
-\IEEEauthorblockA{Dhirubhai Ambani University\\IT550 Information Retrieval, Prof. Sandip Modha\\Working draft - 2 December 2026}}
+\IEEEauthorblockA{Dhirubhai Ambani University\\IT550 Information Retrieval, Prof. Sandip Modha\\Working draft - 3 December 2026}}
 \begin{document}
 \maketitle
 \thispagestyle{draftreport}

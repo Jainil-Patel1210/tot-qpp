@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "archive_sha256": "7e0dd3ab55f1da71c977c3b753578f4365505a5a5902d41420a37837e5bed5fa",
+  "executed_notebook_sha256": "5d3d8495c63b52162c0fad84bec51784f2676c1446d768e7c90e7cd4b3282709",
+  "files_sha256": {
+    "hs_err_pid22.log": "336036c5372c42fe30fbd9a66999122b4848f61a2887c02f31d3e6ddf9358510",
+    "rrf-reranker-checkpoint.jsonl": "29479b269e4062f1f819831e20945cb78c6a9c9db800b1a045d11a69cea01fcc",
+    "rrf-reranker-config.json": "f44630569a873652afd5db39d35208ce5dcba953bffed5b0ab3384422c544d24",
+    "rrf-reranker-metrics.json": "ec01115733a1fe5483e30d2f3ecf66f8be89367e9d9368d3431cf2acad90ba79",
+    "rrf-reranker-perquery.jsonl": "1e926a8e4ccd79daa0172d9f9e8b516ccb1a138c407b3ea482c874d3975a8b05",
+    "rrf-reranker-preflight.json": "528ebf47135be4c86f07c1300101588c5921b99f97d75fa16b41a4a2620a4a98",
+    "rrf-reranker-rankings.jsonl": "fcff7a86f56368e51d4c24e9040171008ea43a7d7f0c3f14b15956b196bdeb66"
+  },
+  "executed_code_matches_prepared": true,
+  "executed_cells": 4,
+  "notebook_error_outputs": 0,
+  "qids": 500,
+  "pair_scores_checked": 50000,
+  "ranked_ids_checked": 500000,
+  "all_metrics_and_six_paired_intervals_recomputed": true,
+  "rrf_reconstruction_matches_all_500_saved_lists": true,
+  "top100_permutations_and_tail900_validated": true,
+  "model_snapshot_matches_real_local_test": true,
+  "truncated_pairs": 49913,
+  "truncated_fraction": 0.99826,
+  "known_target_ids_from_prior_lists": 383,
+  "candidate_union_common_misses": 117,
+  "changed_target_ranks": 218,
+  "largest_DCG_gains": [
+    {
+      "qid": "0537",
+      "rrf_rank": 90,
+      "reranked_rank": 1,
+      "DCG_difference": 0.8463381137101358
+    },
+    {
+      "qid": "0929",
+      "rrf_rank": 89,
+      "reranked_rank": 1,
+      "DCG_difference": 0.8459607780457364
+    },
+    {
+      "qid": "0668",
+      "rrf_rank": 74,
+      "reranked_rank": 1,
+      "DCG_difference": 0.8394559145659786
+    },
+    {
+      "qid": "0977",
+      "rrf_rank": 58,
+      "reranked_rank": 1,
+      "DCG_difference": 0.8300083837130859
+    },
+    {
+      "qid": "0608",
+      "rrf_rank": 49,
+      "reranked_rank": 1,
+      "DCG_difference": 0.8228161798644421
+    }
+  ],
+  "largest_DCG_losses": [
+    {
+      "qid": "0728",
+      "rrf_rank": 1,
+      "reranked_rank": 62,
+      "DCG_difference": -0.8326998211898259
+    },
+    {
+      "qid": "0667",
+      "rrf_rank": 1,
+      "reranked_rank": 25,
+      "DCG_difference": -0.7872539464466368
+    },
+    {
+      "qid": "0980",
+      "rrf_rank": 1,
+      "reranked_rank": 23,
+      "DCG_difference": -0.7818957080144684
+    },
+    {
+      "qid": "0726",
+      "rrf_rank": 1,
+      "reranked_rank": 21,
+      "DCG_difference": -0.7757561757824245
+    },
+    {
+      "qid": "0638",
+      "rrf_rank": 1,
+      "reranked_rank": 19,
+      "DCG_difference": -0.7686217868402409
+    }
+  ],
+  "native_jvm_crash_log_present": true,
+  "native_log_summary": "SIGSEGV in libc; log elapsed time about 3844 s. All four notebook cells completed and all final records validate. Exact crash cause/timing relative to kernel teardown is not established.",
+  "limits": "No private index or full train qrels locally. Stored-page text hashes have valid form but cannot be independently recomputed; target IDs are derived from previously validated single-target ranks. All-common misses cannot be recovered by reordering this unchanged pool.",
+  "interpretation": "Small positive point DCG; paired interval includes zero; no established gain over RRF. This is exploratory on already examined batch 01."
+}

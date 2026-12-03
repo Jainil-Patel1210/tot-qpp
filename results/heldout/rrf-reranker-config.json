@@ -1,0 +1,29 @@
+{
+  "experiment": "rrf-top100-minilm-v1-exploratory",
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "query": "unchanged concise llm_description from Notebook 16/17",
+  "document": "stored contents: title then body; leading text fitting model token budget",
+  "rrf": {
+    "k": 60,
+    "weights": [
+      1,
+      1,
+      1
+    ],
+    "tie_rule": "score descending then docid"
+  },
+  "rerank_depth": 100,
+  "output_depth": 1000,
+  "max_pair_tokens": 512,
+  "batch_size": 32,
+  "precision": "float32",
+  "truncation": "only_second (document)",
+  "score": "raw single-label logit; descending; RRF position breaks score ties",
+  "rankings_sha256": "81ac5c5c7909f6c796e845aee030b6ce180aa9c736eedb94991033a2d7a101bd",
+  "texts_sha256": "70904ee04ef8e94f8ca12c15c2767a61725c5a635fd0de838b1c1791d9e151c0",
+  "train_source_sha256": "6b781fff87c6ae87022bc2466419e1f720f4c9e2281c1de835f5240e7eb7871d",
+  "index_documents": 6407814,
+  "qid_sha256": "f741918543427d38e146b07c402f30cadba7ad62a52667e592bbdb2e6fcf8451",
+  "confirmation_reserved_qids": "1001\u20131500; no labels from those qids read here"
+}

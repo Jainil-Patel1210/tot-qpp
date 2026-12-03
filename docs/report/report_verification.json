@@ -1,15 +1,17 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "pages": 6,
   "tables": 5,
   "figures": 2,
   "native_equations": 2,
   "reference_links": 10,
-  "source_hashes_checked": 13,
-  "visual_inspection": "all six final rendered pages; no clipping or overlaps; tables intact; final columns balanced",
+  "source_hashes_checked": 15,
+  "reranking_result_included": true,
+  "frozen_weights_unchanged": true,
+  "visual_inspection": "All six final updated Word-exported pages inspected; tables intact; no clipping/overlap.",
   "renderer": "Microsoft Word",
   "deliverable_sha256": {
-    "IR_Project_Report_Draft.docx": "f0dd338b89497192f3ae35a78832b5cf305a47c67f3fe0d27a1ceb1457aa5f6f",
-    "IR_Project_Report_Draft.pdf": "b6c61790a616ec252f60105337d898a47179fb9722fc44f16b9f128e6a150fce"
+    "IR_Project_Report_Draft.docx": "4da72b5fefa66d7e326d0dd95a138ca0a7a4ec25b64e2dfc6e256a9458b1e178",
+    "IR_Project_Report_Draft.pdf": "b19ffe8f01ad7b399f8266c93689edfdab6f62d77b4e93e4bd83b6d97cdd6f75"
   }
 }

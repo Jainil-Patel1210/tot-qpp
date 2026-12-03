@@ -22,7 +22,7 @@
 \pagestyle{draftreport}
 \title{QPP-Based Query Variant Selection for\\Tip-of-the-Tongue Retrieval}
 \author{\IEEEauthorblockN{Jainil Patel}
-\IEEEauthorblockA{Dhirubhai Ambani University\\IT550 Information Retrieval, Prof. Sandip Modha\\Working draft - 2 December 2026}}
+\IEEEauthorblockA{Dhirubhai Ambani University\\IT550 Information Retrieval, Prof. Sandip Modha\\Working draft - 3 December 2026}}
 \begin{document}
 \maketitle
 \thispagestyle{draftreport}
@@ -30,7 +30,7 @@
 
 \begin{abstract}
 
-Tip-of-the-tongue retrieval identifies an item from a verbose description that omits its name. This project evaluates query rewriting, query performance prediction (QPP), supervised variant selection, and rank fusion on the English NTCIR-19 collection of 6.4 million Wikipedia pages. On 500 development queries, a fixed Qwen2.5-3B concise rewrite raises BM25 mean discounted cumulative gain (DCG) from 0.0728 to 0.2882. The tested unsupervised predictors do not surpass the strongest fixed rewrite in their respective candidate sets. A ridge selector trained on 500 separate training queries achieves development DCG 0.3008, but its paired gain is uncertain. With weights frozen, it reaches DCG 0.2398 on another 500 training queries, versus 0.2249 for the predeclared description baseline; the 95\% paired bootstrap interval for the gain is [0.0019, 0.0284]. A predeclared reciprocal rank fusion baseline reaches 0.2638 and outperforms the selector on this batch. The results support rewriting and, under the reported scope, fusion, while qualifying the gains and cost of selection.
+Tip-of-the-tongue retrieval identifies an item from a verbose description that omits its name. This project evaluates query rewriting, query performance prediction (QPP), supervised variant selection, and rank fusion on the English NTCIR-19 collection of 6.4 million Wikipedia pages. On 500 development queries, a fixed Qwen2.5-3B concise rewrite raises BM25 mean discounted cumulative gain (DCG) from 0.0728 to 0.2882. The tested unsupervised predictors do not surpass the strongest fixed rewrite in their respective candidate sets. A ridge selector trained on 500 separate training queries achieves development DCG 0.3008, but its paired gain is uncertain. With weights frozen, it reaches DCG 0.2398 on another 500 training queries, versus 0.2249 for the predeclared description baseline; the 95\% paired bootstrap interval for the gain is [0.0019, 0.0284]. A predeclared reciprocal rank fusion baseline reaches 0.2638 and outperforms the selector on this batch. A fixed cross-encoder reranker gives a higher point DCG of 0.2704, but its additional gain over fusion is uncertain. The results support rewriting and, under the reported scope, fusion, while qualifying the gains and cost of selection.
 
 \end{abstract}
 
@@ -203,6 +203,7 @@ Normalized LLM keywords & 0.2352 & 0.1591 & 0.246 & 0.638 \\
 Fixed LLM description & 0.2249 & 0.1400 & 0.212 & 0.672 \\
 Frozen ridge selector & 0.2398 & 0.1622 & 0.224 & 0.658 \\
 Fixed RRF & 0.2638 & 0.1782 & 0.292 & 0.684 \\
+RRF + cross-encoder & 0.2704 & 0.1829 & 0.312 & 0.684 \\
 Selection oracle & 0.3178 & 0.2292 & 0.342 & 0.766 \\
 \bottomrule
 \end{tabularx}
@@ -213,6 +214,8 @@ With its weights unchanged, the selector reaches DCG 0.239844 versus fixed descr
 Normalized LLM keywords is the highest-DCG fixed type observed on this batch, at 0.235186. The selector's smaller gain over that type is +0.004659, interval [-0.012091, 0.021773]. Consequently, the primary result must not be generalized to a claim that selection reliably beats every fixed type. The change in which fixed type is strongest also illustrates why absolute scores should be compared within a query partition.
 
 Fixed RRF reaches DCG 0.263830 and Success@10 0.292. Its secondary gain over the selector is +0.023985, interval [0.006791, 0.041129]; over fixed description it is +0.038896, interval [0.021775, 0.056282]. It also exceeds normalized LLM keywords by +0.028644, interval [0.012521, 0.044429]. These unadjusted secondary comparisons favor fusion on this batch. Fusion raises Success@10 by 34 queries relative to the selector, using the same three result lists.
+
+The cross-encoder row in Table IV is a subsequent exploratory extension on the already examined batch, not part of the original frozen-selector comparison. Its incremental uncertainty and cost are reported in Section VI-C.
 
 \begin{figure}[!t]
 
@@ -338,9 +341,17 @@ A local exploratory ridge pilot uses 27 text-only features, including length, un
 
 Such a selector needs one search at inference, but it still requires producing the three candidate variants. The fixed-description baseline already needs only one search. Therefore reducing the search count relative to the post-retrieval selector alone does not justify deploying this pilot. It is retained as a negative or uncertain cost-oriented experiment, with saved weights and fold predictions, rather than substituted into the successful frozen evaluation.
 
+\subsection{Semantic reranking of fused candidates}
+
+Notebook 21 scores fixed RRF's top 100 pages with the publisher-pinned MS MARCO MiniLM-L6-v2 cross-encoder \cite{ref10}. The query is the unchanged concise description; each document supplies stored title/body text within a 512-token pair budget, with document-only truncation. Inference uses float32 and batches of 32. Pages are sorted by raw logit, with original RRF position breaking ties; positions 101--1000 are appended unchanged. No ToT fine-tuning or new BM25 searches are performed.
+
+On all 500 batch-01 queries, reranking reaches DCG 0.270375 versus RRF 0.263830. The paired gain is +0.006545, 95\% interval [-0.015646, 0.028878], with 110 wins, 108 losses and 282 ties. This does not establish an improvement over RRF. Success@10 increases from 0.292 to 0.312 (48 gains, 38 losses), but its paired gain interval [-0.016, 0.056] also includes zero. Success@1 decreases from 0.120 to 0.116. Success@100 and Success@1000 remain exactly 0.500 and 0.684, as required by the unchanged candidate sets.
+
+The 50,000-pair loop took 63.62 minutes on T4. 49,913 pairs (99.826\%) exceeded the token budget, so this evaluates leading-page text rather than complete-page evidence. Truncation alone does not show that omitted text caused a ranking error. Query 0537 improves from rank 90 to 1, whereas query 0728 falls from 1 to 62. The mixed outcomes and added inference cost favor retaining RRF as the simpler reference system. Any reranking recipe chosen after this exploratory analysis needs fresh confirmation.
+
 \subsection{Compute and reproducibility}
 
-Indexing, BM25, RM3 and index-statistics extraction run on Kaggle CPU; supervised fitting and saved-result analyses run locally. GPU is used for cached LLM generation and the pending cross-encoder extension. Batch-01 generation took 40.2 minutes; the three-condition model-size generation loop took 29.35 minutes on T4. These are observed run times, not universal latency benchmarks. CPU retrieval time varies substantially with query and storage behavior; GPU allocation does not accelerate the Java BM25 code path.
+Indexing, BM25, RM3 and index-statistics extraction run on Kaggle CPU; supervised fitting and saved-result analyses run locally. GPU is used for cached LLM generation and cross-encoder inference. Batch-01 generation took 40.2 minutes; the three-condition model-size generation loop took 29.35 minutes on T4. These are observed run times, not universal latency benchmarks. CPU retrieval time varies substantially with query and storage behavior; GPU allocation does not accelerate the Java BM25 code path.
 
 Checkpoints flush completed query work and validate source hashes before reuse. Raw data, large rankings and model caches remain outside Git; compact metrics, manifests, predictions, code and transparent ridge/scaler JSON are tracked. The public repository is available in \cite{ref9}. Reports of earlier setup failures are retained in the experiment log. They are engineering evidence, not additional retrieval experiments or performance improvements.
 
@@ -350,13 +361,13 @@ This evaluation covers English, one Wikipedia corpus, one main LLM family, two f
 
 The implemented QPP scores are a limited set with explicitly documented formulas. The negative unsupervised findings do not rule out stronger query statistics, semantic predictors, better calibration or different candidate generation. Likewise, a ridge regressor on DCG is only one selection approach. The positive primary result is baseline-specific and trades deeper coverage for earlier placement. Secondary fusion intervals are unadjusted, and bootstrap intervals condition on the current fitted systems. Further confirmation should use another unused partition and report all success cutoffs.
 
-Semantic reranking remains pending. Notebook 21 is prepared to score RRF's top 100 pages with a fixed MS MARCO MiniLM cross-encoder \cite{ref10}, using the concise description and title/lead page text within a 512-token pair budget. Positions 101--1000 remain unchanged, preserving Success@100 and Success@1000. Setup and real CPU inference checks have passed, but no complete Kaggle reranking result is included here. This is an exploratory extension on batch 01; any chosen recipe requires fresh confirmation, with qids 1001--1500 reserved. Facts outside the visible document prefix and targets absent from the candidate pool are explicit limitations of that next experiment.
+The semantic reranker was pretrained on MS MARCO passages rather than these ToT queries and Wikipedia pages. Nearly all query/page pairs require truncation; facts outside the visible document prefix and targets absent from the candidate pool cannot be recovered by this configuration. Its uncertain incremental gain motivates controlled work on document evidence and model transfer, rather than assuming a semantic model must improve retrieval. Batch 01 was already examined before this extension. Unused qids 1001--1500 remain reserved for confirmation of any newly chosen recipe.
 
 \section{Conclusion}
 
-The completed experiments answer the project questions with different levels of support. Rewriting substantially improves the original lexical query on development data (RQ1). The tested unsupervised QPP methods do not beat their strongest fixed rewrite baselines (RQ2). A frozen supervised selector improves DCG over the predeclared description baseline on an independent 500-query batch, but its advantage over the strongest fixed type observed there remains uncertain and deeper coverage declines (RQ3). Fixed equal-weight RRF is the strongest measured deployable system on that batch and outperforms the selector using the same three searches (RQ4).
+The completed experiments answer the project questions with different levels of support. Rewriting substantially improves the original lexical query on development data (RQ1). The tested unsupervised QPP methods do not beat their strongest fixed rewrite baselines (RQ2). A frozen supervised selector improves DCG over the predeclared description baseline on an independent 500-query batch, but its advantage over the strongest fixed type observed there remains uncertain and deeper coverage declines (RQ3). Fixed equal-weight RRF outperforms the selector using the same three searches (RQ4). Semantic reranking yields the highest point DCG on that batch, but its additional gain over RRF is uncertain and requires extra inference.
 
-The resulting practical recommendation is to retain strong fixed rewrites and fixed fusion as essential baselines for any claimed selection gain. Candidate coverage, ranking quality and decision-time cost should be evaluated separately. The 7B and text-only pilots illustrate why plausible changes need paired measurements rather than assumptions. The current evidence supports a qualified empirical contribution, with pending reranking and fresh confirmation kept separate from completed results.
+The resulting practical recommendation is to retain strong fixed rewrites and fixed fusion as essential baselines for any claimed selection gain. Candidate coverage, ranking quality and decision-time cost should be evaluated separately. The 7B and text-only pilots illustrate why plausible changes need paired measurements rather than assumptions. The current evidence supports a qualified empirical contribution. Fresh confirmation of any subsequently chosen upgrade remains separate from the completed exploratory results.
 
 \balance
 
@@ -388,6 +399,6 @@ The resulting practical recommendation is to retain strong fixed rewrites and fi
 
 \section*{Reproducibility Note}
 
-This draft uses the completed metrics stored under \nolinkurl{results/baselines}, \nolinkurl{results/variants}, \nolinkurl{results/train} and \nolinkurl{results/heldout.} The primary independent run is reproduced by \nolinkurl{notebooks/py_sources/18_heldout_frozen_selector.py}; fixed fusion by \nolinkurl{scripts/evaluate_heldout_rrf.py.} Fitted main weights are in \nolinkurl{results/models/targeted-ridge-weights.json.} The report builder reads the source JSON directly and saves hashes in report\_evidence.json. This working draft will be revised after the pending reranking output and any fresh confirmation are validated.
+This draft uses the completed metrics stored under \nolinkurl{results/baselines}, \nolinkurl{results/variants}, \nolinkurl{results/train} and \nolinkurl{results/heldout.} The primary independent run is reproduced by \nolinkurl{notebooks/py_sources/18_heldout_frozen_selector.py}; fixed fusion by \nolinkurl{scripts/evaluate_heldout_rrf.py.} Fitted main weights are in \nolinkurl{results/models/targeted-ridge-weights.json.} The report builder reads the source JSON directly and saves hashes in report\_evidence.json. This working draft includes the validated Notebook 21 exploratory reranking result; any fresh confirmation will be recorded separately.
 
 \end{document}

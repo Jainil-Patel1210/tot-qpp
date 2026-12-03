@@ -1,17 +1,21 @@
 {
-  "source_docx_sha256": "f0dd338b89497192f3ae35a78832b5cf305a47c67f3fe0d27a1ceb1457aa5f6f",
-  "latex_sha256": "47b7de0f392560fe0d275e12c8a033b7ae883251fbbd3636969d27a0725a5896",
-  "preserved_blocks_and_cells": 215,
+  "source_docx_sha256": "4da72b5fefa66d7e326d0dd95a138ca0a7a4ec25b64e2dfc6e256a9458b1e178",
+  "latex_sha256": "7c4c3c8dd74c42f5897d1cca159154cf6efb8efbb80c3e12efb64775a18ac178",
+  "preserved_blocks_and_cells": 225,
   "tables": 5,
   "figures": 2,
   "equations": 2,
   "references": 10,
   "content_policy": "All body prose, references, table cells and captions copied from the checked Word draft; native LaTeX section numbering, citations, equations and vector figures.",
-  "pdf_sha256": "99dcf58e31462737a9163d22d51bc602c7e0ac990cad118f5d316d5261c83eef",
+  "date": "2026-12-03",
+  "pdf_sha256": "4ef01517c5675151a38509779cab00daae35a49260403465b27e07b4e771426c",
   "pdf_pages": 6,
   "compiler": "bundled Tectonic / IEEEtran conference class",
-  "visual_inspection": "All six final pages inspected; partition table and long identifiers corrected; no clipping or overlap; all table headers visible. Final line-ending-only rebuild produces pixel-identical pages.",
-  "overfull_boxes": 0,
+  "visual_inspection": "All six updated pages inspected; no visible clipping/overlap; latest rebuild pixel-identical to inspected pages.",
+  "overfull_horizontal_boxes": 0,
+  "internal_balance_vbox_warnings": [
+    "0.84279pt too high"
+  ],
   "unresolved_references": 0,
   "fonts_embedded": {
     "/IHAIZV+NimbusRomNo9L-Regu": true,

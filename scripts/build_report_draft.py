@@ -49,6 +49,9 @@ pilot = read('results/train/model-size-pilot-retrieval-metrics.json')
 textpilot = read('results/train/text-only-selector-train-cv-metrics.json')
 rm3 = read('results/baselines/rm3-dev-metrics.json')
 audit = read('results/variants/dev-headroom-audit.json')
+rerank = read('results/heldout/rrf-reranker-metrics.json')
+rerank_check = read('results/heldout/rrf-reranker-ingestion-validation.json')
+assert rerank_check['passed'] and rerank['qids'] == 500
 assert held['heldout_qids'] == fusion['qids'] == 500
 assert held['model_weights_sha256'] == hashlib.sha256(
     (ROOT / 'results/models/targeted-ridge-weights.json').read_bytes()).hexdigest()
@@ -153,7 +156,7 @@ doc.styles['Heading 1'].font.small_caps = True
 doc.styles['Heading 2'].font.italic = True
 doc.core_properties.title = 'QPP-Based Query Variant Selection for Tip-of-the-Tongue Retrieval'
 doc.core_properties.author = 'Jainil Patel'
-doc.core_properties.subject = 'IT550 project report draft, verified results through 2 December 2026'
+doc.core_properties.subject = 'IT550 project report draft, verified results through 3 December 2026'
 doc.core_properties.keywords = 'information retrieval, ToT, QPP, query rewriting, reciprocal rank fusion'
 
 
@@ -255,7 +258,7 @@ para('QPP-Based Query Variant Selection for\nTip-of-the-Tongue Retrieval', size=
 para('Jainil Patel', size=11, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
 para('Dhirubhai Ambani University\nIT550 Information Retrieval, Prof. Sandip Modha', size=10,
      indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
-para('Working draft - 2 December 2026', size=9, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
+para('Working draft - 3 December 2026', size=9, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
 sec2 = doc.add_section(WD_SECTION.CONTINUOUS)
 cols = sec2._sectPr.find(qn('w:cols'))
 cols.set(qn('w:num'), '2');cols.set(qn('w:space'), '360')
@@ -274,6 +277,7 @@ para('Abstract—Tip-of-the-tongue retrieval identifies an item from a verbose d
      'is uncertain. With weights frozen, it reaches DCG 0.2398 on another 500 training queries, versus 0.2249 for the '
      'predeclared description baseline; the 95% paired bootstrap interval for the gain is [0.0019, 0.0284]. '
      'A predeclared reciprocal rank fusion baseline reaches 0.2638 and outperforms the selector on this batch. '
+     'A fixed cross-encoder reranker gives a higher point DCG of 0.2704, but its additional gain over fusion is uncertain. '
      'The results support rewriting and, under the reported scope, fusion, while qualifying the gains and cost of selection.',
      size=9, bold=True, indent=False)
 para('Index Terms—information retrieval, tip-of-the-tongue retrieval, query reformulation, query performance prediction, rank fusion.',
@@ -434,7 +438,9 @@ heading('C. Independent frozen evaluation and rank fusion', 2)
 held_rows = [('Rule keywords', fusion['metrics']['fixed_keywords']),
              ('Normalized LLM keywords', fusion['metrics']['fixed_llm_keywords_normalized']),
              ('Fixed LLM description', held['fixed_description']), ('Frozen ridge selector', held['selected']),
-             ('Fixed RRF', fusion['metrics']['fixed_rrf']), ('Selection oracle', held['three_variant_oracle'])]
+             ('Fixed RRF', fusion['metrics']['fixed_rrf']),
+             ('RRF + cross-encoder', rerank['metrics']['reranked']),
+             ('Selection oracle', held['three_variant_oracle'])]
 table('TABLE IV\nINDEPENDENT BATCH 01 (500 QUERIES)', ['Method', 'DCG', 'RR', 'S@10', 'S@1000'],
       [[name]+[f'{m[k]:.4f}' if k in ['DCG','RR'] else f'{m[k]:.3f}' for k in ['DCG','RR','S@10','S@1000']] for name,m in held_rows],
       [1.45, .50, .50, .50, .50])
@@ -450,6 +456,8 @@ para('Fixed RRF reaches DCG 0.263830 and Success@10 0.292. Its secondary gain ov
      '[0.006791, 0.041129]; over fixed description it is +0.038896, interval [0.021775, 0.056282]. It also exceeds normalized LLM '
      'keywords by +0.028644, interval [0.012521, 0.044429]. These unadjusted secondary comparisons favor fusion on this batch. '
      'Fusion raises Success@10 by 34 queries relative to the selector, using the same three result lists.')
+para('The cross-encoder row in Table IV is a subsequent exploratory extension on the already examined batch, '
+     'not part of the original frozen-selector comparison. Its incremental uncertainty and cost are reported in Section VI-C.')
 figure(plot1, 'Fig. 1. Paired DCG differences. New denotes independent batch 01. '
        'The selector-versus-description comparison is primary on that batch; RRF intervals are secondary and unadjusted.')
 heading('D. Coverage, ties and error analysis', 2)
@@ -492,9 +500,27 @@ para('Such a selector needs one search at inference, but it still requires produ
      'baseline already needs only one search. Therefore reducing the search count relative to the post-retrieval selector alone does '
      'not justify deploying this pilot. It is retained as a negative or uncertain cost-oriented experiment, with saved weights and '
      'fold predictions, rather than substituted into the successful frozen evaluation.')
-heading('C. Compute and reproducibility', 2)
+heading('C. Semantic reranking of fused candidates', 2)
+para('Notebook 21 scores fixed RRF\'s top 100 pages with the publisher-pinned MS MARCO MiniLM-L6-v2 cross-encoder [10]. '
+     'The query is the unchanged concise description; each document supplies stored title/body text within a 512-token pair budget, '
+     'with document-only truncation. Inference uses float32 and batches of 32. Pages are sorted by raw logit, with original RRF '
+     'position breaking ties; positions 101–1000 are appended unchanged. No ToT fine-tuning or new BM25 searches are performed.')
+para(f"On all 500 batch-01 queries, reranking reaches DCG {rerank['metrics']['reranked']['DCG']:.6f} versus "
+     f"RRF {rerank['metrics']['rrf']['DCG']:.6f}. The paired gain is {rerank['paired_vs_rrf']['DCG']['mean_difference']:+.6f}, "
+     f"95% interval [{rerank['paired_vs_rrf']['DCG']['paired_bootstrap_95pct_CI'][0]:.6f}, "
+     f"{rerank['paired_vs_rrf']['DCG']['paired_bootstrap_95pct_CI'][1]:.6f}], with 110 wins, 108 losses and 282 ties. "
+     'This does not establish an improvement over RRF. Success@10 increases from 0.292 to 0.312 (48 gains, 38 losses), '
+     'but its paired gain interval [-0.016, 0.056] also includes zero. Success@1 decreases from 0.120 to 0.116. '
+     'Success@100 and Success@1000 remain exactly 0.500 and 0.684, as required by the unchanged candidate sets.')
+para(f"The 50,000-pair loop took {rerank['elapsed_minutes_this_run']:.2f} minutes on T4. "
+     f"{rerank['truncated_pairs']:,} pairs ({100*rerank['truncated_pairs']/rerank['pairs']:.3f}%) exceeded the token budget, "
+     'so this evaluates leading-page text rather than complete-page evidence. Truncation alone does not show that omitted '
+     'text caused a ranking error. Query 0537 improves from rank 90 to 1, whereas query 0728 falls from 1 to 62. '
+     'The mixed outcomes and added inference cost favor retaining RRF as the simpler reference system. '
+     'Any reranking recipe chosen after this exploratory analysis needs fresh confirmation.')
+heading('D. Compute and reproducibility', 2)
 para('Indexing, BM25, RM3 and index-statistics extraction run on Kaggle CPU; supervised fitting and saved-result analyses run locally. '
-     'GPU is used for cached LLM generation and the pending cross-encoder extension. Batch-01 generation took 40.2 minutes; the '
+     'GPU is used for cached LLM generation and cross-encoder inference. Batch-01 generation took 40.2 minutes; the '
      'three-condition model-size generation loop took 29.35 minutes on T4. These are observed run times, not universal latency '
      'benchmarks. CPU retrieval time varies substantially with query and storage behavior; GPU allocation does not accelerate the '
      'Java BM25 code path.')
@@ -514,24 +540,24 @@ para('The implemented QPP scores are a limited set with explicitly documented fo
      'a ridge regressor on DCG is only one selection approach. The positive primary result is baseline-specific and trades deeper '
      'coverage for earlier placement. Secondary fusion intervals are unadjusted, and bootstrap intervals condition on the current '
      'fitted systems. Further confirmation should use another unused partition and report all success cutoffs.')
-para('Semantic reranking remains pending. Notebook 21 is prepared to score RRF\'s top 100 pages with a fixed MS MARCO MiniLM '
-     'cross-encoder [10], using the concise description and title/lead page text within a 512-token pair budget. Positions 101–1000 '
-     'remain unchanged, preserving Success@100 and Success@1000. Setup and real CPU inference checks have passed, but no complete '
-     'Kaggle reranking result is included here. This is an exploratory extension on batch 01; any chosen recipe requires fresh '
-     'confirmation, with qids 1001–1500 reserved. Facts outside the visible document prefix and targets absent from the candidate '
-     'pool are explicit limitations of that next experiment.')
+para('The semantic reranker was pretrained on MS MARCO passages rather than these ToT queries and Wikipedia pages. Nearly all '
+     'query/page pairs require truncation; facts outside the visible document prefix and targets absent from the candidate pool '
+     'cannot be recovered by this configuration. Its uncertain incremental gain motivates controlled work on document evidence '
+     'and model transfer, rather than assuming a semantic model must improve retrieval. Batch 01 was already examined before this '
+     'extension. Unused qids 1001–1500 remain reserved for confirmation of any newly chosen recipe.')
 
 heading('VIII. Conclusion')
 para('The completed experiments answer the project questions with different levels of support. Rewriting substantially improves '
      'the original lexical query on development data (RQ1). The tested unsupervised QPP methods do not beat their strongest fixed '
      'rewrite baselines (RQ2). A frozen supervised selector improves DCG over the predeclared description baseline on an independent '
      '500-query batch, but its advantage over the strongest fixed type observed there remains uncertain and deeper coverage declines '
-     '(RQ3). Fixed equal-weight RRF is the strongest measured deployable system on that batch and outperforms the selector using '
-     'the same three searches (RQ4).')
+     '(RQ3). Fixed equal-weight RRF outperforms the selector using the same three searches (RQ4). Semantic reranking yields '
+     'the highest point DCG on that batch, but its additional gain over RRF is uncertain and requires extra inference.')
 para('The resulting practical recommendation is to retain strong fixed rewrites and fixed fusion as essential baselines for any '
      'claimed selection gain. Candidate coverage, ranking quality and decision-time cost should be evaluated separately. The 7B '
      'and text-only pilots illustrate why plausible changes need paired measurements rather than assumptions. The current evidence '
-     'supports a qualified empirical contribution, with pending reranking and fresh confirmation kept separate from completed results.')
+     'supports a qualified empirical contribution. Fresh confirmation of any subsequently chosen upgrade remains separate from '
+     'the completed exploratory results.')
 
 heading('References')
 references = [
@@ -576,7 +602,7 @@ para('This draft uses the completed metrics stored under results/baselines, resu
      'The primary independent run is reproduced by notebooks/py_sources/18_heldout_frozen_selector.py; fixed fusion by '
      'scripts/evaluate_heldout_rrf.py. Fitted main weights are in results/models/targeted-ridge-weights.json. '
      'The report builder reads the source JSON directly and saves hashes in report_evidence.json. '
-     'This working draft will be revised after the pending reranking output and any fresh confirmation are validated.', size=8.5, indent=False)
+     'This working draft includes the validated Notebook 21 exploratory reranking result; any fresh confirmation will be recorded separately.', size=8.5, indent=False)
 
 destination = OUT / 'IR_Project_Report_Draft.docx'
 # End the two-column text with a continuous section so Word balances the last
@@ -585,8 +611,8 @@ end_section = doc.add_section(WD_SECTION.CONTINUOUS)
 end_columns = end_section._sectPr.find(qn('w:cols'))
 end_columns.set(qn('w:num'), '1')
 doc.save(destination)
-evidence = {'generated_date': '2026-12-02', 'format': 'IEEE-style two-column course-project draft',
-            'author': 'Jainil Patel', 'sources_sha256': EVIDENCE, 'reranking_status': 'pending; no quality result included',
+evidence = {'generated_date': '2026-12-03', 'format': 'IEEE-style two-column course-project draft',
+            'author': 'Jainil Patel', 'sources_sha256': EVIDENCE, 'reranking_status': 'completed exploratory batch-01 result; gain over RRF uncertain',
             'figures': ['paired_dcg_differences', 'heldout_candidate_coverage'], 'reference_count': len(references)}
 (OUT / 'report_evidence.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf-8')
 print('Built:', destination)

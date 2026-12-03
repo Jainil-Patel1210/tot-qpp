@@ -1,8 +1,33 @@
 # RRF semantic reranking — Notebook 21
 
-Prepared 2 December 2026. RRF is the strongest measured deployable system on batch 01 (DCG 0.263830, Success@10 0.292). The next hypothesis is that a query/document cross-encoder can improve the order of its top 100 candidates. This is a new exploratory extension on a batch already examined; reserve unused train qids 1001–1500 for confirmation of any chosen recipe.
+Completed 2 December and validated 3 December 2026. The experiment tests whether a query/document cross-encoder improves the order of fixed RRF's top 100 candidates. This is exploratory on an already examined batch; unused train qids 1001–1500 remain reserved for confirmation of any chosen recipe.
 
-## Current rerun status — version 3 fixed and real model tested
+## Completed result
+
+All four executed cells match the prepared code and contain no notebook error outputs. GPU preflight passed; the run scored 50,000 pairs for all 500 qids, with no recovered queries. The scoring/evaluation interval was 63.62 minutes on Tesla T4, excluding setup/model download.
+
+| Metric | Fixed RRF | RRF + cross-encoder | Difference | Paired 95% interval |
+|---|---|---|---|---|
+| DCG | 0.263830 | 0.270375 | +0.006545 | [-0.015646, 0.028878] |
+| RR | 0.178212 | 0.182867 | +0.004655 | [-0.022697, 0.032023] |
+| S@1 | 0.120 | 0.116 | -0.004 | [-0.036, 0.028] |
+| S@10 | 0.292 | 0.312 | +0.020 | [-0.016, 0.056] |
+| S@100 | 0.500 | 0.500 | 0 | [0, 0] |
+| S@1000 | 0.684 | 0.684 | 0 | [0, 0] |
+
+DCG improves on 110 queries, worsens on 108 and ties on 282. The point estimate is positive, but its interval includes zero; a reliable improvement over RRF is not established. S@10 has 48 gains and 38 losses (ten additional targets in the top ten overall), also with an interval including zero. Rank-one hits decrease from 60 to 58. The top-100 and top-1,000 candidate sets are identical by construction.
+
+Of 50,000 query/page pairs, **49,913 (99.826%)** exceed the 512-token budget. The actual experiment therefore scores leading-page text. This is a limitation, not evidence that truncation caused the observed losses. Qid 0537 moves from rank 90 to 1; qid 0728 moves from 1 to 62. Passage selection or a different reranker would need a new controlled comparison, with fresh confirmation if chosen after inspecting these results.
+
+`scripts/ingest_reranker_batch01.py` independently reconstructs all 500 RRF lists from the original three searches, verifies all 50,000 finite scores and deterministic permutations, checks all 500,000 ranked identifiers and unchanged tail positions, and recomputes every per-query/aggregate metric and all six paired bootstrap intervals. Model/tokenizer hashes match the real local test. Compact outputs and a validation record are under `results/heldout/`; checkpoints, full rankings and the raw native log are under ignored `runs/reranker/`. The executed notebook is under `notebooks/executed/`.
+
+The archive also contains a native JVM SIGSEGV log at approximately 3,844 seconds of JVM uptime. Its exact cause and timing relative to teardown are not established. The notebook records all four cells completing, and every final output validates independently; no completed ranking data are missing. The full log is retained locally, with its hash and a summary in the validation record. The private index and full train qrels are not local: target IDs are cross-checked using previously validated single-target ranks, while stored-page text hashes cannot be recomputed here.
+
+The notebook loads the full train-qrels file only after scoring, but computes outcomes for qids 0501–1000 only. Reserved qids are not evaluated or used to choose rankings. Interpret the immutable config's wording "no labels ... read here" as no use for scoring/evaluation/selection, rather than a claim that those lines of the source file were never parsed.
+
+The experiment is complete and can be reported as an uncertain incremental result. Keep fixed RRF as the simpler reference system; no repeat of Notebook 21 is needed to obtain these results. Fresh-batch confirmation remains necessary before a generalization claim about a newly selected reranking recipe.
+
+## Version 3 fix and real-model pre-run checks (history)
 
 Version 3 successfully loaded Pyserini 2.5.0 / Lucene 10.5.0, opened the private index, read a stored page, and loaded the pinned reranker on T4. It failed only at the notebook's direct access to the removed private attribute `model.config._commit_hash`. This was a notebook assertion bug. Original log: `results/failures/notebook21-v3-log.txt`.
 
@@ -51,4 +76,4 @@ Import the latest local Notebook 21 and use a **fresh Save & Run All** version w
 
 If the reranker helps, freeze this recipe and test it against RRF on unused qids 1001–1500 before a generalization claim. If it hurts, preserve the negative result and use its page/query evidence to decide whether long-document handling or model transfer deserves another controlled experiment. The completed frozen-selector results remain a separate checkpoint.
 
-Local verification: source/cell compilation, exact reconstruction of all 500 saved RRF lists, complete checkpoint recovery including a truncated trailing line, and evaluation against synthetic identity scores reproducing the actual RRF metrics. Real stored-page loading and GPU inference await Kaggle. No runtime or retrieval-quality improvement is claimed yet.
+Pre-run local verification covered source/cell compilation, reconstruction of all saved RRF lists, checkpoint recovery and real CPU model inference. The subsequent complete Kaggle run and independently validated quality results are recorded at the top of this document. The following historical rerun instructions do not imply another run is required.
