@@ -1,0 +1,83 @@
+{
+  "frozen_date": "2026-12-03",
+  "protocol": {
+    "experiment": "fresh-batch02-hybrid-confirmation-v1",
+    "development_qids": "0501-1000; recipes selected using that examined batch",
+    "confirmation_qids": "1001-1500",
+    "primary_comparison": "minmax_blend_alpha075 minus fixed_rrf_k60; mean DCG",
+    "secondary_comparisons": [
+      "equal_rank_fusion_k60 minus fixed_rrf_k60",
+      "cross_encoder_replace minus fixed_rrf_k60"
+    ],
+    "candidate_variants": [
+      "keywords",
+      "llm_keywords_normalized",
+      "llm_description"
+    ],
+    "retrieval": {
+      "k1": 0.9,
+      "b": 0.4,
+      "depth": 1000
+    },
+    "rrf": {
+      "k": 60,
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "tie_rule": "score descending then lexicographic docid"
+    },
+    "cross_encoder": {
+      "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "depth": 100,
+      "precision": "float32",
+      "pair_tokens": 512,
+      "truncation": "only_second"
+    },
+    "primary_fusion": {
+      "normalization": "per-query minmax of RRF scores and CE logits on the same top100; constant vector becomes zero",
+      "ce_weight": 0.75,
+      "rrf_weight": 0.25,
+      "tie_rule": "original RRF position",
+      "tail": "positions101-1000 unchanged"
+    },
+    "rank_fusion": {
+      "k": 60,
+      "weights": [
+        1,
+        1
+      ],
+      "pool": "same top100",
+      "tie_rule": "original RRF position",
+      "tail": "positions101-1000 unchanged"
+    },
+    "evaluation": {
+      "primary": "DCG",
+      "also_report": [
+        "RR",
+        "S@1",
+        "S@10",
+        "S@100",
+        "S@1000"
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 42,
+      "unit": "query"
+    },
+    "no_tuning": "No alpha, k, prompt, model, depth or tail changes after confirmation outcomes are seen."
+  },
+  "qid_sha256": "2125b8dc02bc7856b862fa321f6cab50519b23d07c160ade5f5d34016a70ff12",
+  "rewrite_model": "Qwen/Qwen2.5-3B-Instruct",
+  "rewrite_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "system_prompt": "You rewrite vague tip-of-the-tongue descriptions into search queries. Preserve concrete positive clues. Omit names mentioned only as exclusions, because lexical search may otherwise promote the excluded item. Do not answer the question or add facts not supported by the description. Output only the rewrite.",
+  "prompts": {
+    "llm_keywords": "Rewrite the description as a concise keyword search query of at most 35 words. Keep distinctive entities, events, dates, and relationships. Description:\n",
+    "llm_description": "Rewrite the description as one concise factual search sentence of at most 50 words. Remove memories, hedges, and requests for help, but preserve the concrete clues. Description:\n"
+  },
+  "do_sample": false,
+  "max_new_tokens": 96,
+  "notebook24_source_sha256": "5f12dc13c2eae9ad0a150b57e52fb07eafde05bf81e6f402a52af4f5d58f282e",
+  "development_metrics_sha256": "b79e876d3829492d8b96a471cc04e0e597663fd7bf5d5b9a6860a87a2c9e1a6d"
+}

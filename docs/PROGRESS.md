@@ -27,6 +27,8 @@ Current snapshot: 3 December 2026. This file is the quick status view. `docs/not
 | 20 — Model-size retrieval | Measure paired BM25 outcomes for the three generation conditions | Completed and validated; 300 outcomes, no fallbacks, all paired intervals recomputed | 7B INT8 DCG 0.4194 vs 3B FP16 0.3964, gain CI [-0.0376, 0.0823]; S@1000 0.87 vs 0.89. Upgrade not established; see `docs/MODEL_SIZE_PILOT.md` |
 | 21 — RRF semantic reranking | Test whether a fixed cross-encoder improves the top 100 pages after fusion | Completed and independently validated; 500 qids, 50,000 scores, 63.62 minutes on T4; source/model hashes and all ranked lists/metrics checked | DCG 0.270375 vs RRF 0.263830; gain CI [-0.015646, 0.028878] includes zero. S@10 0.312; S@1 0.116; S@1000 unchanged 0.684. See `docs/RRF_RERANKING.md` |
 | 22 — Text-only pre-retrieval selection | Test a one-search alternative using text features alone | Python implementation completed locally; fixed ridge, five grouped train folds, 27 features; wrapper notebook provided | Train OOF DCG 0.3890 vs fixed description 0.3940; gain CI [-0.01998, 0.00981], no improvement established; see `docs/TEXT_ONLY_SELECTOR.md` |
+| 23 — Saved-score fusion pilot | Combine RRF evidence with CE scores rather than replacing RRF; test constants and tails | Completed locally in about 14 seconds on saved lists/logits; all 11 configurations reported; independent calculations verified both main hybrids | Best explored blend (CE weight 0.75) DCG 0.313497, S@1 0.178, S@10 0.368, S@1000 0.684. Parameter search on examined batch 01; fresh confirmation required |
+| 24 — Fresh confirmation rewrites | Prepare unchanged variants for unused qids 1001–1500 | Kaggle GPU notebook prepared; same model revision/prompts/greedy decoding; checkpoint recovery and pinned-tokenizer/tiny-Qwen API checks passed | Run `tot-24-confirmation-llm-variants`; retrieval and frozen hybrid confirmation follow. No fresh quality outcomes yet |
 
 ## Current research status
 
@@ -50,10 +52,10 @@ The same content is available in `docs/report/latex/IR_Project_Report.tex` and i
 
 ## Next decisions
 
-1. Review and revise the saved IEEE-style draft as final experiments are validated. It already includes paired uncertainty, negative results, and success-cutoff tradeoffs; the 0.0126 dev DCG gain is not presented as established.
+1. **Report edits are paused at the user's request.** Keep the manuscript, LaTeX source and PDFs unchanged until the execution choices are finalized; continue updating experiment records.
 2. Independent batch-01 evaluation is complete; preserve the original weights and recorded primary/secondary results. No rerun of Notebooks 16–18 is required.
 3. Use fixed RRF as a strong three-search baseline for subsequent improvements. Any method chosen using batch-01 observations needs a fresh unused query set for confirmation; language transfer remains optional scope.
-4. Notebook 21 is complete. Its small, uncertain gain and added GPU cost do not establish an upgrade over RRF. The report can be finalized with this finding; any further passage/model recipe chosen using batch 01 needs unused-query confirmation before a generalization claim.
+4. Notebook 21 is complete. Saved-score hybrid fusion now gives a promising exploratory improvement on batch 01; the best explored 75/25 CE/RRF blend improves DCG by 0.049667 (unadjusted interval [0.030192, 0.069155]), but the method/weight was selected on examined queries. Freeze the recipe in `configs/confirmation_batch02.json`, generate fresh qids 1001–1500 with Notebook 24, then retrieve and confirm without retuning. Full-grid outputs are in `results/fusion-pilot/`.
 
 ## Recording rule for each next run
 

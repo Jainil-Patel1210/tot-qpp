@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "source_sha256": "5f12dc13c2eae9ad0a150b57e52fb07eafde05bf81e6f402a52af4f5d58f282e",
+  "packages": {
+    "torch": "2.11.0+cpu",
+    "transformers": "4.57.6",
+    "huggingface-hub": "0.36.0",
+    "tokenizers": "0.22.1",
+    "accelerate": "1.12.0"
+  },
+  "real_pinned_Qwen_tokenizer": true,
+  "formatted_prompts_checked": 1000,
+  "max_input_tokens": 409,
+  "tiny_actual_Qwen_generation_helper_passed": true,
+  "explicit_attention_mask_matches_previous_helper": true,
+  "checkpoint_recovery_and_wrong_recipe_rejection": true,
+  "tokenizer_files_sha256": {
+    "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+    "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "limits": "CPU tensor/API check using randomly initialized tiny Qwen, not the full 3B weights or CUDA. Prompt-length check uses saved whitespace-normalized original variants; raw Kaggle inputs are also asserted in Notebook24. No labels or retrieval outcomes for confirmation qids were used."
+}

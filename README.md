@@ -65,6 +65,8 @@ that later notebooks attach.
 | 19–20 | Model-size pilot and retrieval | Kaggle GPU, then CPU | completed: controlled 3B/7B and precision comparisons on 100 train queries |
 | 21 | RRF cross-encoder reranking | Kaggle GPU | completed: exploratory DCG 0.2704 vs RRF 0.2638; paired gain interval includes zero |
 | 22 | Text-only selector | Local CPU | completed: exploratory grouped train CV; no established quality gain |
+| 23 | `23_saved_fusion_pilot.ipynb` | Local CPU | completed: 11 saved-score/list configurations; hybrid fusion promising on examined batch01, round-robin tails hurt coverage |
+| 24 | `24_confirmation_llm_variants.ipynb` | Kaggle GPU | prepared: unchanged rewrites for fresh qids1001–1500, with frozen hybrid-confirmation protocol; attach only the private index Dataset |
 
 ## Results (dev, 500 queries)
 

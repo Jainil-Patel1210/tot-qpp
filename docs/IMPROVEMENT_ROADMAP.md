@@ -1,6 +1,28 @@
 # Improvement roadmap and interpretation
 
-Updated 1 December 2026. Scope: English NTCIR-19 tip-of-the-tongue (ToT) known-item retrieval. This is an experiment plan, not a claim that the proposed changes improve measured performance. The [official task](https://ntcir-tot.github.io/guidelines) ranks Wikipedia page IDs for a single target item; our primary outcome is mean DCG across queries, with RR and S@1/10/100/1000 reported alongside it. Results from TREC 2025 or other collections are motivation, not directly comparable scores.
+Updated 3 December 2026. Scope: English NTCIR-19 tip-of-the-tongue (ToT) known-item retrieval. This is an experiment plan, not a claim that the proposed changes improve measured performance. The [official task](https://ntcir-tot.github.io/guidelines) ranks Wikipedia page IDs for a single target item; our primary outcome is mean DCG across queries, with RR and S@1/10/100/1000 reported alongside it. Results from TREC 2025 or other collections are motivation, not directly comparable scores.
+
+## 3 December continuation: execution resumed, report held
+
+The user asked to continue improvement experiments and pause report editing. No manuscript/LaTeX/PDF changes are made in this phase. We have **not** run full-corpus dense retrieval: the current RRF fuses the ranks of three BM25 lists produced from rule keywords, normalized LLM keywords and a concise LLM description. Notebook 21's neural cross-encoder reranks an existing top100 pool; it does not find new corpus candidates. This distinction follows the [Sentence Transformers retrieve/rerank documentation](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html). RRF combines reciprocal ranks rather than raw BM25 scores ([original RRF paper](https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf)).
+
+`scripts/fusion_improvement_pilot.py` pre-recorded and evaluated 11 configurations on saved batch-01 lists/logits, taking about 14 seconds. The 75% CE / 25% minmax-normalized RRF blend reached DCG 0.313497, versus RRF 0.263830 and CE replacement 0.270375; equal-weight rank fusion reached 0.309503. Every hybrid preserves the same top100 set and tail900, so S@1000 stays 0.684. These are exploratory parameter-search results; their unadjusted intervals do not independently confirm a winner selected from the table. The full grid, per-query values, source hashes and independent calculation checks are in `results/fusion-pilot/`.
+
+Round-robin tails failed the proposed coverage goal: for k60, keeping RRF top200 and filling from the three lists recovered two targets but displaced eight, reducing S@1000 from 0.684 to 0.672. The scheme protects the prefix, not total coverage. Changing k to 20/100 did not improve DCG here. Preserve these outcomes rather than only the favorable hybrids.
+
+The next run is **Notebook 24**, `tot-24-confirmation-llm-variants`, on Kaggle T4 with only the private index Dataset and Internet. It generates the existing two rewrites for unused train qids1001–1500 and reads no qrels. Freeze `configs/confirmation_batch02.json` before this run: primary comparison is the 75/25 minmax blend versus fixed RRF60; equal-weight rank fusion and CE-only replacement are secondary. Retrieval and fixed reranking/fusion follow those outputs. Do not choose a new alpha, prompt, model or k after seeing the new outcomes. Generation alone is not a quality result.
+
+| Proposed direction | Current disposition |
+|---|---|
+| Blend CE with RRF | Executed on saved scores; promising, now confirm on fresh queries |
+| k20/60/100 and round-robin tail | Executed; constants show no DCG gain, tails reduce coverage |
+| Lead-only index plus full-text fusion | Feasible candidate-diversity study; needs corpus extraction/index building and new searches. Pilot on train before assuming a gain |
+| Small BM25 grid | Feasible without rebuilding the full-text index: `set_bm25` changes the search similarity. Repeated searches can still take hours here; begin with a fixed train sample and measure time |
+| New rewrite prompts | Pilot one or two clue-preserving styles on train; assess retrieval and marginal coverage, not fluency alone. Candidate-title guesses can add unsupported names and need separate evaluation |
+| Cache/profile snippets and compare rerankers | Worth profiling. Notebook21 fetches full stored pages, then tokenizes full pairs for length accounting and again for truncated input. We cannot attribute the 63.62 minutes to CPU/IO versus GPU without stage timings. Cache equivalent inputs before changing truncation/window semantics |
+| Full-corpus dense retrieval | Separate substantial embedding/index experiment; not the same as candidate-only neural reranking. It may improve coverage, but lexical variants/fields can also recover common misses. Test benefit rather than assuming dense is superior |
+
+The following tables retain the earlier plan/history.
 
 **2 December checkpoint:** The independent frozen test and fixed RRF analysis below are complete; RRF is the strongest measured system on batch 01 (DCG 0.2638). The 3B/7B pilot did not establish an upgrade. Notebook 21 now tests bounded semantic reranking on the existing RRF candidates; it is exploratory on this examined batch, with unused qids 1001–1500 reserved for confirmation. See `docs/RRF_RERANKING.md` and `docs/HELDOUT_BATCH_01_RESULTS.md`. The initial priority table below is retained as experiment history.
 

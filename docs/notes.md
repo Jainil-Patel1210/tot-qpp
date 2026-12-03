@@ -247,3 +247,27 @@ One entry per run: date, what ran, where, main number, anything odd.
 - Scoring/evaluation took 63.62 minutes on Tesla T4; no recovered queries or new BM25 searches. Of 50,000 pairs, 49,913 (99.826%) exceeded the 512-token budget. This establishes that the recipe uses leading-page evidence, not that truncation caused its losses. Qid 0537 improves 90 to 1; qid 0728 falls 1 to 62. No page-level causal labels are inferred.
 - The archive includes a native JVM SIGSEGV log near the end of the run. Exact cause/timing relative to teardown is unconfirmed; all four cell outputs and complete final files validate, so no ranking data are missing. Saved the full native log, checkpoints and rankings locally under ignored `runs/reranker/`; compact metrics/config/preflight/per-query/validation records and the executed notebook are tracked. Stored-page text hashes cannot be independently recomputed without the private index; target IDs are cross-checked from prior validated single-target ranks.
 - Updated report content and research records to include this completed uncertain result, with no change to the original frozen-selector weights or primary comparison. Fixed RRF remains the simpler reference system. Unused qids 1001–1500 remain reserved for confirmation if a later recipe is chosen; finalizing the report does not require another GPU run.
+
+## 2026-12-03 — Continued improvements; report edits paused
+
+- User requested further execution rather than report changes, and asked whether dense retrieval had already been used. Confirmed from code: all three RRF inputs are BM25 lists from different rewrites. RRF ignores their original score magnitudes and fuses reciprocal ranks. The MiniLM cross-encoder is candidate reranking, not a full-corpus dense search. No embedding index has been built.
+- Wrote a complete 11-method plan before evaluation: k20/60/100; CE replacement; two-order RRF60; per-query minmax CE weights 0.25/0.50/0.75; and top200-protected round-robin tails for each k. Executed locally using saved scores/lists in 13.83 seconds; no new retrieval/GPU inference. Reproduced both old baselines, checked top100/tail invariants, and independently reconstructed the two main hybrid rankings/target ranks for all 500 qids. Stored all methods and per-query results under `results/fusion-pilot/`; Notebook23 is a local wrapper already executed through its script.
+
+| Method | DCG | S@1 | S@10 | S@1000 |
+|---|---:|---:|---:|---:|
+| RRF60 | 0.263830 | 0.120 | 0.292 | 0.684 |
+| CE replacement | 0.270375 | 0.116 | 0.312 | 0.684 |
+| RRF20 | 0.262548 | 0.116 | 0.296 | 0.682 |
+| RRF100 | 0.263271 | 0.120 | 0.288 | 0.688 |
+| Equal-weight fusion of RRF/CE ranks | 0.309503 | 0.166 | 0.356 | 0.684 |
+| Minmax blend, CE0.25 | 0.288561 | 0.146 | 0.318 | 0.684 |
+| Minmax blend, CE0.50 | 0.310865 | 0.166 | 0.360 | 0.684 |
+| Minmax blend, CE0.75 | 0.313497 | 0.178 | 0.368 | 0.684 |
+| RRF20 prefix200 + round-robin | 0.261027 | 0.116 | 0.296 | 0.670 |
+| RRF60 prefix200 + round-robin | 0.262285 | 0.120 | 0.292 | 0.672 |
+| RRF100 prefix200 + round-robin | 0.261341 | 0.120 | 0.288 | 0.672 |
+
+- Best explored blend minus RRF: DCG +0.049667, unadjusted paired 95% interval [0.030192, 0.069155], 130 wins/66 losses/304 ties. S@1 gains29 queries overall and S@10 gains38; coverage unchanged by construction. Equal-rank fusion minus RRF: +0.045674, interval [0.029540, 0.061574], 147/40/313. These intervals are exploratory because the methods/weight were compared on observed batch01; they are not independent evidence for the selected winner. No new fresh-batch labels/outcomes were used.
+- The k60 round-robin tail recovers2 targets and loses8, so it does not preserve coverage. All k/tail outcomes remain saved. Future tests may examine corpus leads, BM25 settings, rewrite diversity and passage-aware reranking, but no quality gain or cheap runtime is assumed for those ideas.
+- Prepared Notebook24 for fresh qids1001–1500 with the exact original Qwen3B revision/prompts/greedy96-token cap, explicit FP16 GPU0, compatible pinned Transformers4 dependencies, public snapshot verification, per-row fsynced recovery and a recorded frozen confirmation protocol. Primary comparison is CE0.75/RRF0.25 per-query minmax fusion versus RRF60; equal-rank fusion and CE replacement are secondary. Notebook24 only generates text; subsequent CPU retrieval and GPU reranking/evaluation are still needed.
+- Local preparation checks compile all three code cells, verify exact original prompts/model settings, exercise checkpoint corruption/wrong-recipe rejection, tokenize all1000 prompt forms using the real pinned tokenizer (max409 tokens on whitespace-normalized source variants), and run the exact rewrite helper through an actual tiny Qwen generation class. The test uses random tiny weights and CPU, not the 3B checkpoint or CUDA. It does not establish rewrite/retrieval quality; the real GPU run remains necessary. The manuscript, LaTeX source and PDFs are deliberately unchanged.

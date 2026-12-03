@@ -6,3 +6,8 @@
 # Keep ingested experiment bytes intact for their recorded SHA-256 hashes.
 results/heldout/rrf-reranker-*.json -text
 results/heldout/rrf-reranker-*.jsonl -text
+results/fusion-pilot/*.json -text
+results/fusion-pilot/*.jsonl -text
+configs/confirmation_batch02.json -text
+scripts/fusion_improvement_pilot.py text eol=lf
+notebooks/py_sources/24_confirmation_llm_variants.py text eol=lf

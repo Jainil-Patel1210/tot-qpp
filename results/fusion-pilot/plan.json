@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-03",
+  "split": "already examined train qids 0501-1000; exploratory",
+  "methods": [
+    "rrf_k60",
+    "cross_encoder_replace",
+    "rrf_k20",
+    "rrf_k100",
+    "rrf_ce_rank_fusion_k60",
+    "rrf_ce_minmax_alpha025",
+    "rrf_ce_minmax_alpha050",
+    "rrf_ce_minmax_alpha075",
+    "rrf_k20_top200_roundrobin_tail",
+    "rrf_k60_top200_roundrobin_tail",
+    "rrf_k100_top200_roundrobin_tail"
+  ],
+  "variant_order": [
+    "keywords",
+    "llm_keywords_normalized",
+    "llm_description"
+  ],
+  "depth": 1000,
+  "reranker_depth": 100,
+  "rrf_constants": [
+    20,
+    60,
+    100
+  ],
+  "protected_tail_prefix": 200,
+  "roundrobin": "Keep RRF top200; repeatedly add one unseen page from each original list in fixed variant order. Coverage is not guaranteed.",
+  "rank_fusion": "Equal-weight RRF k60 between original and CE permutations of the SAME top100; append original ranks101-1000 unchanged.",
+  "score_fusion": "Per-query minmax normalize actual original RRF scores and saved CE logits on the same top100; alpha weights CE; ties retain original RRF order; tail unchanged.",
+  "selection_policy": "Report every method. Any development winner is a candidate for a separate frozen confirmation; no automatic adoption or report edits.",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 42,
+    "unit": "query",
+    "intervals": "unadjusted exploratory"
+  },
+  "sources_sha256": {
+    "lists": "81ac5c5c7909f6c796e845aee030b6ce180aa9c736eedb94991033a2d7a101bd",
+    "scores": "29479b269e4062f1f819831e20945cb78c6a9c9db800b1a045d11a69cea01fcc",
+    "labels": "0a2a8f3c24d4f765d8684d99c73d46ef0247ec27a9d8e42fbb2bf4fdbc0a4e7c"
+  },
+  "script_sha256": "acf3cfbaaa81fe92bbd4a4a8d20c097b3c08e96c2c6b5f794efaaf78102280e1"
+}
