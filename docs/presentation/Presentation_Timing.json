@@ -1,0 +1,122 @@
+[
+  {
+    "slide": 1,
+    "title": "Cover",
+    "seconds": 20,
+    "cues": [
+      "My project asks how to retrieve an item when the user remembers clues but cannot recall its name. I compare choosing one query rewrite with combining the rankings of several rewrites."
+    ]
+  },
+  {
+    "slide": 2,
+    "title": "Finding an item from an incomplete memory",
+    "seconds": 50,
+    "cues": [
+      "Use the example as an illustration, not as a query from the evaluated collection. A user might remember a film involving shared dreams and a spinning top but forget the title. The task is to return the correct Wikipedia page. Exact titles are missing, clues can be vague, and false memories or exclusions can mislead lexical matching. The research question is whether rewriting removes enough noise, and whether QPP can identify the most useful rewrite for each individual query."
+    ]
+  },
+  {
+    "slide": 3,
+    "title": "Research basis and project question",
+    "seconds": 50,
+    "cues": [
+      "Arabzadeh and colleagues provide the main variant-selection framing: predict usefulness without relevance labels and compare with fixed variants and an oracle. Mukhopadhyay and colleagues motivate LLM reformulation followed by multistage retrieval for ToT. I transfer that framing to English NTCIR-19, compare label-free QPP with a supervised selector, and test fixed rank fusion as a strong alternative. I do not compare their numerical results with mine because the collections and metrics differ."
+    ]
+  },
+  {
+    "slide": 4,
+    "title": "Dataset and evaluation protocol",
+    "seconds": 45,
+    "cues": [
+      "The corpus contains exactly 6,407,814 pages. The collection offers 4,000 training queries and 500 development queries. I fit the selector on only the first 500 training queries, grouping all variants of a query together in cross-validation. After freezing the fitted weights, I test on a separate 500-query batch from public train. This is a public-training holdout, not the official hidden test. All systems return up to 1,000 pages."
+    ]
+  },
+  {
+    "slide": 5,
+    "title": "System architecture",
+    "seconds": 70,
+    "cues": [
+      "Follow the top row from the original query to three variants: deterministic keywords, normalized Qwen keywords, and a concise Qwen description. Each variant searches the same Lucene BM25 index. The post-retrieval selector uses features from all three searches and returns one list. RRF instead combines rank positions from the lists. The optional MiniLM stage scores the fused top 100 pages using the concise description. We compare pure reranking with blending lexical and semantic scores. We have not built a full-corpus dense embedding index. Labels enter offline ridge training and final evaluation only."
+    ]
+  },
+  {
+    "slide": 6,
+    "title": "How the selection and fusion methods differ",
+    "seconds": 55,
+    "cues": [
+      "QPP means query performance prediction. Pre-retrieval methods use term statistics such as IDF and simplified clarity. Post-retrieval methods use score spreads, top scores and score gaps. The supervised version adds variant identity and length features, standardizes 17 features, and fits ridge regression to observed training DCG. Five grouped folds select the model. RRF uses no fitted relevance weights: a high document rank contributes one divided by sixty plus its rank. A page supported by several rewrites can move upward. Both the main post-retrieval selector and RRF already require all three searches."
+    ]
+  },
+  {
+    "slide": 7,
+    "title": "Metrics reward early target placement",
+    "seconds": 40,
+    "cues": [
+      "DCG stands for discounted cumulative gain. For a target at rank r, DCG is one over log base two of r plus one. Reciprocal rank is one over r. I average these per-query values. Success at k is the fraction of queries with the target at or above rank k. DCG rewards moving targets upward, while Success at 1,000 measures retained coverage. Confidence intervals use paired bootstrap samples of complete queries, so every sampled query contributes both systems’ scores."
+    ]
+  },
+  {
+    "slide": 8,
+    "title": "Rewriting gives the largest development gain",
+    "seconds": 55,
+    "cues": [
+      "Compare all bars within this development set. The original query reaches only 0.0728 DCG. Rule keywords already reach 0.2170, and the fixed concise LLM description reaches 0.2882, about four times the original. RM3 pseudo-relevance feedback performs worse at 0.0338. It expands from initially retrieved documents, so poor initial rankings can introduce unhelpful terms, although rank changes alone do not prove that cause. Normalizing separators in LLM keywords also helps. Rewriting gives the clearest gain, before asking whether per-query selection adds value."
+    ]
+  },
+  {
+    "slide": 9,
+    "title": "Frozen selection helps one baseline; RRF is stronger",
+    "seconds": 60,
+    "cues": [
+      "These are different queries from the previous slide. The fixed model improves DCG over its predeclared description baseline by 0.0149, and the paired interval excludes zero. However, normalized keywords become the strongest fixed type on this batch. The selector’s advantage over that type remains uncertain. It also loses seven targets at depth 1,000 compared with descriptions. Fixed RRF reaches 0.2638 and improves over the selector using the same three searches. This shows why comparing only with the original noisy query would overstate the benefit of selection."
+    ]
+  },
+  {
+    "slide": 10,
+    "title": "Combining RRF and neural scores looks promising",
+    "seconds": 65,
+    "cues": [
+      "The fixed MiniLM cross-encoder alone gives only a small uncertain gain over RRF. Combining evidence is more effective on this examined batch. Equal-weight fusion of the two orderings reaches 0.3095. A blend with seventy-five percent normalized cross-encoder score and twenty-five percent normalized RRF score reaches 0.3135. Its unadjusted paired gain interval excludes zero, but I selected the method and weight on this batch, so that interval cannot independently validate the winner. Top-1 and top-10 success rise, while top-1,000 coverage remains fixed because only the same top 100 reorder. No new-query confirmation result appears in this presentation."
+    ]
+  },
+  {
+    "slide": 11,
+    "title": "Coverage and document evidence limit further gains",
+    "seconds": 45,
+    "cues": [
+      "RRF contains the target for 342 of 500 queries. The union of the three lists contains 383, so truncating fusion to 1,000 loses 41 targets that exist somewhere in the union. All three lists miss another 117 targets. The simple round-robin tail did not fix this: it gained two targets and displaced eight. Almost all cross-encoder page pairs exceeded the 512-token budget, so it mostly judged page beginnings. That does not prove truncation caused errors. These limits separate candidate generation from ranking and motivate controlled passage-level and retrieval experiments."
+    ]
+  },
+  {
+    "slide": 12,
+    "title": "Conclusions and future work",
+    "seconds": 45,
+    "cues": [
+      "The clearest completed result is that fixed rewrites substantially improve lexical retrieval. The unsupervised predictors I tested do not beat strong fixed rewrites. Supervised selection improves one baseline but remains sensitive to the comparison and the cutoff. Fixed RRF is a strong alternative, and lexical-semantic score fusion is a promising exploratory extension. The next scientific step is independent confirmation of the selected recipe. Beyond that, I would test passage-aware reranking, training-only BM25 or lead-index pilots, and diverse rewrites. Full-corpus dense retrieval remains future work. I will stop here and welcome questions."
+    ]
+  },
+  {
+    "slide": 13,
+    "title": "Backup: main references",
+    "seconds": 0,
+    "cues": [
+      "Use for questions about prior work. The report contains the complete six-paper bibliography."
+    ]
+  },
+  {
+    "slide": 14,
+    "title": "Backup: larger-model and precision pilot",
+    "seconds": 0,
+    "cues": [
+      "The 7B result is numerically higher but uncertain. The same-precision gain is 0.0102 with interval minus0.0559 to0.0760. Against existing3B FP16 the interval also crosses zero. This does not prove that larger models fail, or that quantization preserves quality. I retain the original3B recipe rather than assume a model-size upgrade."
+    ]
+  },
+  {
+    "slide": 15,
+    "title": "Backup: implementation and interpretation",
+    "seconds": 0,
+    "cues": [
+      "The learned model is a fitted standardized ridge regressor, not a fine-tuned language model. The saved JSON contains17 coefficients, intercept, feature order and scaler values. Pretrained Qwen generates text and pretrained MiniLM scores query-page pairs. RRF merges three BM25 rankings; the project has no full-corpus dense index. Grouped folds prevent variants of one query from crossing training and validation folds. Bootstrap intervals condition on fitted models and this query pool. Reported parameter-search intervals do not confirm the winning configuration."
+    ]
+  }
+]

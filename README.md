@@ -88,6 +88,12 @@ that later notebooks attach.
 | Targeted score-only QPP: mean-normalized score spread | 0.2849 | 0.1994 | 0.304 | 0.514 |
 | Targeted supervised selector: ridge chosen by train CV | 0.3008 | 0.2147 | 0.308 | 0.536 |
 
+## Ten-minute presentation
+
+The [editable PowerPoint](docs/presentation/IR_Project_Presentation_Final.pptx) and [PDF](docs/presentation/IR_Project_Presentation_Final.pdf) contain 12 main slides for a ten-minute talk, followed by three backup slides for questions. They cover the problem, main papers, dataset and protocol, architecture, methods, metrics, results, limitations and future work. Native speaker notes include talking points, slide timings and evidence sources. Completed fusion pilots are explicitly exploratory; Notebook 24 is excluded. The report is unchanged.
+
+Build source: `scripts/build_presentation.mjs`; PowerPoint PDF/render export: `scripts/render_presentation.ps1`; timing plan: `docs/presentation/Presentation_Timing.json`.
+
 ## Final report
 
 The submission version is the [final IEEE PDF](docs/report/final/IR_Project_Report.pdf) and [self-contained LaTeX source](docs/report/final/IR_Project_Report.tex). It includes Jainil Patel's student ID 202301205, the repository link at the top, six main research-paper references, and a native TikZ architecture diagram. Report dates and model-revision hashes are omitted. Completed fusion-pilot results are explicitly exploratory; queued Notebook 24 and its confirmation results are excluded.

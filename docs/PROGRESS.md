@@ -52,6 +52,10 @@ The IEEE-style course-project draft is saved as `docs/report/IR_Project_Report_D
 
 The same content is available in `docs/report/latex/IR_Project_Report.tex` and its compiled six-page PDF. The self-contained IEEEtran source includes the figures and references. All six LaTeX pages were checked for clipping/overlap; there are no unresolved references, and its fonts are embedded. Conversion/source/output hashes and the small internal column-balancing warning are in `conversion_verification.json`.
 
+## Final presentation
+
+Prepared `docs/presentation/IR_Project_Presentation_Final.pptx` and its PDF for a ten-minute academic talk. Twelve main slides total 600 seconds in the speaking plan, followed by three backup slides on references, the model-size pilot and implementation. The plain white/Arial theme uses native editable charts, tables and architecture shapes. Speaker notes contain timing, talking points and sources. The presentation distinguishes development, frozen public-train holdout and later exploratory fusion results; it excludes Notebook 24. The report remains unchanged.
+
 ## Next decisions
 
 1. The user finalized report scope using completed work and excluded queued Notebook24. Use the final report and diagram package under `docs/report/final/`; do not wait for that job or add unvalidated confirmation claims.
